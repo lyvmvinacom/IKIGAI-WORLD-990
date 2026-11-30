@@ -8,12 +8,13 @@ export async function mountJftPractice(host, {classLink, jftAccount, signal, onS
   const view = host.shadowRoot ?? host.attachShadow({mode:'open'});
   const stylesheet = new URL('./styles.css?v=question-editor-20261126', import.meta.url).href;
   view.innerHTML = `<link rel="stylesheet" href="${stylesheet}">
-    <link rel="stylesheet" href="${new URL('./simulation.css?v=3', import.meta.url).href}"><link rel="stylesheet" href="${new URL('./practice.css?v=20261201-compact-1', import.meta.url).href}"><main id="main" tabindex="-1"><p>Đang mở phòng luyện thi…</p></main>
+    <link rel="stylesheet" href="${new URL('./simulation.css?v=3', import.meta.url).href}"><link rel="stylesheet" href="${new URL('./practice.css?v=20261201-image-fit-2', import.meta.url).href}"><main id="main" tabindex="-1"><p>Đang mở phòng luyện thi…</p></main>
     <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
     <div class="toast" id="toast" role="status" hidden></div>`;
   const $ = (id) => view.getElementById(id);
   const main = $('main');
   const dialog = $('dialog');
+  let dismissPracticeImage;
   const roomPanel=host.closest('.world-jft-panel');
   const roomBar=roomPanel?.querySelector('.world-jft-bar');
   const layoutObserver=new ResizeObserver(syncMobileSimulation);
@@ -39,7 +40,15 @@ export async function mountJftPractice(host, {classLink, jftAccount, signal, onS
     if(!question)return;
     let body=question.querySelector(':scope > .practice-question-body');
     if(!main.classList.contains('practice-compact')){
-      if(body)body.replaceWith(...body.childNodes);
+      if(body){
+        const details=body.querySelector(':scope > .practice-picture-details');
+        if(details){
+          const figure=body.querySelector(':scope > .figure');
+          details.replaceWith(...details.childNodes);
+          body.insertBefore(figure,body.querySelector(':scope > .choices'));
+        }
+        body.replaceWith(...body.childNodes);
+      }
       return;
     }
     if(!body){
@@ -53,6 +62,12 @@ export async function mountJftPractice(host, {classLink, jftAccount, signal, onS
     }
     const figure=body.querySelector(':scope > .figure');
     question.classList.toggle('practice-picture-question',!!figure&&!body.querySelector('.listen,.passage,.source-view'));
+    if(question.classList.contains('practice-picture-question')&&!body.querySelector(':scope > .practice-picture-details')){
+      const details=document.createElement('div');
+      details.className='practice-picture-details';
+      for(const node of Array.from(body.children))if(node!==figure)details.append(node);
+      body.append(details);
+    }
     question.classList.toggle('practice-listening-question',!!body.querySelector('.listen'));
     question.classList.toggle('practice-listening-picture',!!figure&&!!body.querySelector('.listen'));
     question.classList.toggle('practice-passage-question',!!body.querySelector(':scope > .passage')&&!figure);
@@ -205,6 +220,7 @@ export async function mountJftPractice(host, {classLink, jftAccount, signal, onS
   }
 
   function lobby(preserveView=false) {
+    dismissPracticeImage?.(false);
     window.IKIGAI_DIARY?.study(null);
     stopAudio();
     screen = 'lobby';
@@ -466,7 +482,44 @@ export async function mountJftPractice(host, {classLink, jftAccount, signal, onS
     $('timer').classList.toggle('urgent', seconds <= 300);
   }
 
+  function showPracticeFigure(src) {
+    dismissPracticeImage?.(false);
+    const previousFocus=view.activeElement;
+    const wasInert=main.inert;
+    const viewer=document.createElement('section');
+    viewer.className='practice-image-viewer';
+    viewer.setAttribute('role','dialog');
+    viewer.setAttribute('aria-modal','true');
+    viewer.setAttribute('aria-label','Xem ảnh câu hỏi');
+    viewer.innerHTML=`<header><strong>Ảnh câu hỏi</strong><button class="ghost" id="dismiss" aria-label="Đóng hình">Đóng hình ×</button></header><div class="practice-image-stage"><img class="zoom-image" src="${esc(src)}" alt="Hình gốc của câu hỏi"></div>`;
+    // Keep the viewer inside the rotated game canvas: native dialog top layers escape it.
+    host.classList.add('jft-practice-image-open');
+    main.inert=true;
+    view.append(viewer);
+    const close=viewer.querySelector('#dismiss');
+    dismissPracticeImage=(restoreFocus=true)=>{
+      viewer.remove();
+      host.classList.remove('jft-practice-image-open');
+      main.inert=wasInert;
+      dismissPracticeImage=null;
+      if(restoreFocus&&previousFocus?.isConnected)previousFocus.focus({preventScroll:true});
+    };
+    close.onclick=()=>dismissPracticeImage?.();
+    viewer.onkeydown=(event)=>{
+      if(event.key==='Escape'){
+        event.preventDefault();event.stopPropagation();dismissPracticeImage?.();
+      }else if(event.key==='Tab'){
+        event.preventDefault();close.focus({preventScroll:true});
+      }
+    };
+    close.focus({preventScroll:true});
+  }
+
   function showFigure(src,poster=false) {
+    if(screen==='exam'&&active?.record.mode==='practice'){
+      showPracticeFigure(src);
+      return;
+    }
     showDialog('Hình minh họa và bố cục đề gốc',
       `<div class="figure-scroll"><img class="zoom-image${poster ? ' poster-zoom' : ''}" src="${esc(src)}" alt="Hình gốc của câu hỏi"></div>`,
       '<button class="ghost" id="dismiss" autofocus>Đóng hình</button>', true);
@@ -496,6 +549,7 @@ export async function mountJftPractice(host, {classLink, jftAccount, signal, onS
   }
 
   function exam() {
+    dismissPracticeImage?.(false);
     window.IKIGAI_DIARY?.study('Thi thử JFT · '+active.test.title,host);
     screen = 'exam';
     const {test, record} = active;
@@ -631,6 +685,7 @@ export async function mountJftPractice(host, {classLink, jftAccount, signal, onS
 
   function finish(expired) {
     if (!active || active.record.status === 'done') return;
+    dismissPracticeImage?.(false);
     if (dialog.open) dialog.close();
     stopAudio();
     const saved = active.record.attemptId ? readLocal(active.test.id) : null;
@@ -849,6 +904,7 @@ export async function mountJftPractice(host, {classLink, jftAccount, signal, onS
   }
 
   function result(preserveScroll = false) {
+    dismissPracticeImage?.(false);
     window.IKIGAI_DIARY?.study(null);
     screen = 'result';
     main.classList.remove('simulation');
@@ -1233,6 +1289,7 @@ export async function mountJftPractice(host, {classLink, jftAccount, signal, onS
     try{if(await refreshCatalog())if(!signal.aborted&&screen==='lobby')lobby(true);}catch{}
   },5000);
   signal.addEventListener('abort', () => {
+    dismissPracticeImage?.(false);
     clearInterval(clock);
     clearInterval(catalogClock);
     clearTimeout(toastTimer);
