@@ -33,6 +33,8 @@ def check(browser,name,width,height):
     compact=name!='desktop'
     if compact:
         expect(page.locator('.practice-compact')).to_be_visible()
+        print('practice geometry',name,page.locator('main').evaluate('(e)=>({main:[e.clientHeight,e.scrollHeight],body:[e.querySelector(".practice-question-body").clientHeight,e.querySelector(".practice-question-body").scrollHeight],image:e.querySelector(".figure img").getBoundingClientRect().toJSON()})'),flush=True)
+        page.screenshot(path=f'/tmp/jft-browser-practice-{name}-initial.png')
         assert page.locator('#palette').get_attribute('open') is None
         assert page.locator('.world-jft-bar').evaluate('(e)=>e.offsetHeight') <= 28
         assert page.locator('main').evaluate('(e)=>e.scrollHeight<=e.clientHeight+2'), 'practice main must fit the canvas'
