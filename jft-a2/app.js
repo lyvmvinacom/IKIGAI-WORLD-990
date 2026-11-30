@@ -8,7 +8,7 @@ export async function mountJftPractice(host, {classLink, jftAccount, signal, onS
   const view = host.shadowRoot ?? host.attachShadow({mode:'open'});
   const stylesheet = new URL('./styles.css?v=question-editor-20261126', import.meta.url).href;
   view.innerHTML = `<link rel="stylesheet" href="${stylesheet}">
-    <link rel="stylesheet" href="${new URL('./simulation.css?v=3', import.meta.url).href}"><main id="main" tabindex="-1"><p>Đang mở phòng luyện thi…</p></main>
+    <link rel="stylesheet" href="${new URL('./simulation.css?v=3', import.meta.url).href}"><link rel="stylesheet" href="${new URL('./practice.css?v=20261201-compact-1', import.meta.url).href}"><main id="main" tabindex="-1"><p>Đang mở phòng luyện thi…</p></main>
     <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
     <div class="toast" id="toast" role="status" hidden></div>`;
   const $ = (id) => view.getElementById(id);
@@ -24,8 +24,41 @@ export async function mountJftPractice(host, {classLink, jftAccount, signal, onS
     const compact=sim&&frame.clientHeight<=540&&frame.clientWidth>frame.clientHeight;
     main.classList.toggle('sim-compact',compact);
     if(roomBar)roomBar.hidden=compact;
+    const practiceCompact=main.classList.contains('practice')&&!sim&&frame.clientHeight<=540&&frame.clientWidth>frame.clientHeight;
+    if(practiceCompact&&!main.classList.contains('practice-compact'))paletteOpen=false;
+    main.classList.toggle('practice-compact',practiceCompact);
+    main.classList.toggle('practice-short',practiceCompact&&frame.clientHeight<=360);
+    roomPanel?.classList.toggle('jft-practice-compact',practiceCompact);
+    host.classList.toggle('jft-practice-compact',practiceCompact);
+    if(practiceCompact)main.style.setProperty('--practice-height',host.clientHeight+'px');
+    syncPracticeQuestionLayout();
+  }
+  function syncPracticeQuestionLayout(){
+    if(!main.classList.contains('practice'))return;
+    const question=main.querySelector('.question');
+    if(!question)return;
+    let body=question.querySelector(':scope > .practice-question-body');
+    if(!main.classList.contains('practice-compact')){
+      if(body)body.replaceWith(...body.childNodes);
+      return;
+    }
+    if(!body){
+      body=document.createElement('div');
+      body.className='practice-question-body';
+      const footer=question.querySelector(':scope > .q-bottom');
+      for(const node of Array.from(question.children)){
+        if(!node.classList.contains('q-top')&&node!==footer)body.append(node);
+      }
+      question.insertBefore(body,footer);
+    }
+    const figure=body.querySelector(':scope > .figure');
+    question.classList.toggle('practice-picture-question',!!figure&&!body.querySelector('.listen,.passage,.source-view'));
+    question.classList.toggle('practice-listening-question',!!body.querySelector('.listen'));
+    question.classList.toggle('practice-listening-picture',!!figure&&!!body.querySelector('.listen'));
+    question.classList.toggle('practice-passage-question',!!body.querySelector(':scope > .passage')&&!figure);
   }
   layoutObserver.observe(roomPanel??host);
+  if(roomPanel)layoutObserver.observe(host);
   const sections = ['Chữ viết & từ vựng', 'Hội thoại & diễn đạt', 'Nghe hiểu', 'Đọc hiểu'];
   const jaSections = ['文字と語彙', '会話と表現', '聴解', '読解'];
   const icons = {
@@ -176,6 +209,7 @@ export async function mountJftPractice(host, {classLink, jftAccount, signal, onS
     stopAudio();
     screen = 'lobby';
     main.classList.remove('simulation');
+    main.classList.remove('practice');
     syncMobileSimulation();
     active = null;
     const tests = classLink ? examAccess ? classTests : [demo, ...classTests] : [demo, ...library];
@@ -470,6 +504,7 @@ export async function mountJftPractice(host, {classLink, jftAccount, signal, onS
     const audioName = q.listen && audioKey(test, record.index + 1);
     const sim = record.mode === 'simulation';
     main.classList.toggle('simulation',sim);
+    main.classList.toggle('practice',!sim);
     syncMobileSimulation();
     const sectionNames = ['Scri…','Co…','List…','Rea…'];
     const sectionName = ['Script and Vocabulary','Conversation and Expression','Listening Comprehension','Reading Comprehension'][q.section];
@@ -493,6 +528,7 @@ export async function mountJftPractice(host, {classLink, jftAccount, signal, onS
       stopAudio();
       openQuestionEditor({dialog, question:q, examId:test.id, number:record.index+1, account:jftAccount, signal, showDialog, onApplied:()=>{exam();toast('Đã lưu câu hỏi.');}});
     };
+    syncPracticeQuestionLayout();
     $('leave').onclick = lobby;
     $('palette').ontoggle = (event) => { paletteOpen = event.currentTarget.open; };
     if(sim) {
@@ -532,7 +568,7 @@ export async function mountJftPractice(host, {classLink, jftAccount, signal, onS
       $('flag').querySelector('span').textContent = flagged ? 'Đã đánh dấu' : 'Đánh dấu';
       updateAnswerCount();
     };
-    main.querySelectorAll('[data-jump]').forEach((button) => { button.onclick = () => jump(Number(button.dataset.jump)); });
+    main.querySelectorAll('[data-jump]').forEach((button) => { button.onclick = () => {if(main.classList.contains('practice-compact'))paletteOpen=false;jump(Number(button.dataset.jump));}; });
     main.querySelectorAll('[data-answer]').forEach((button) => {
       button.onclick = () => {
         if(syncSimulationState())return;
@@ -571,7 +607,7 @@ export async function mountJftPractice(host, {classLink, jftAccount, signal, onS
     exam();
     if (screen === 'exam' && active.record.mode!=='simulation') {
       $('q-heading').focus({preventScroll:true});
-      $('q-heading').scrollIntoView({block:'center'});
+      $('q-heading').scrollIntoView({block:'nearest'});
     }
   }
 
@@ -816,6 +852,7 @@ export async function mountJftPractice(host, {classLink, jftAccount, signal, onS
     window.IKIGAI_DIARY?.study(null);
     screen = 'result';
     main.classList.remove('simulation');
+    main.classList.remove('practice');
     syncMobileSimulation();
     const {test, record} = active;
     const score = calculate(test, record.answers);
@@ -1201,6 +1238,8 @@ export async function mountJftPractice(host, {classLink, jftAccount, signal, onS
     clearTimeout(toastTimer);
     stopAudio();
     layoutObserver.disconnect();
+    roomPanel?.classList.remove('jft-practice-compact');
+    host.classList.remove('jft-practice-compact');
     if(roomBar)roomBar.hidden=false;
     view.replaceChildren();
   }, {once:true});

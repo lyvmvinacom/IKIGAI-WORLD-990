@@ -1,0 +1,120 @@
+/* Practice-only, based on the local game canvas. Simulation has no matching class. */
+:host(.jft-practice-compact){overflow:hidden!important}
+main.practice.practice-compact{
+  width:100%;height:100%;min-height:0;margin:0;padding:4px 8px;
+  display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:32px minmax(0,1fr);
+  gap:4px 8px;overflow:hidden;-webkit-text-size-adjust:100%;text-size-adjust:100%;
+}
+.practice.practice-compact .exam-head{grid-column:1;grid-row:1;min-width:0;align-self:center;margin:0}
+.practice.practice-compact .exam-head h1{font-size:14px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.practice.practice-compact .exam-head>.muted{display:none}
+.practice.practice-compact .exam-top{grid-column:2;grid-row:1;margin:0;gap:6px;align-self:center}
+.practice.practice-compact .exam-tools{gap:5px}
+.practice.practice-compact .exam-top .btn,.practice.practice-compact .exam-top .ghost{min-height:28px;padding:4px 8px;font-size:11px;border-radius:6px;gap:4px}
+.practice.practice-compact #leave{font-size:0;width:28px;min-width:28px;padding:4px;gap:0}
+.practice.practice-compact #leave .icon{width:16px;height:16px}
+.practice.practice-compact .timer{min-height:28px;padding:3px 6px;gap:4px;font-size:12px;line-height:1.2;border-radius:6px}
+.practice.practice-compact .timer .icon{width:14px;height:14px}
+.practice.practice-compact .exam-grid{
+  grid-column:1/-1;grid-row:2;position:relative;min-width:0;min-height:0;
+  display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:28px minmax(0,1fr);gap:4px;
+  align-items:stretch;overflow:visible;
+}
+.practice.practice-compact .palette{grid-column:1;grid-row:1;position:relative;top:auto;padding:0 8px;min-width:0;height:28px;z-index:4;border-radius:7px;box-shadow:none}
+.practice.practice-compact .palette details{min-width:0}
+.practice.practice-compact .palette summary{min-height:26px;height:26px;font-size:11px;line-height:1.1;gap:6px}
+.practice.practice-compact .palette summary .muted{font-size:10px;line-height:1.1;margin-left:auto}
+.practice.practice-compact .palette summary::after{font-size:17px}
+.practice.practice-compact .palette details[open]{
+  position:absolute;inset:0 -1px auto;background:#fff;border:1px solid var(--line);border-radius:7px;
+  padding:0 8px 8px;max-height:calc(var(--practice-height,360px) - 44px);overflow:auto;
+  overscroll-behavior:contain;box-shadow:0 6px 18px #10244222;
+}
+.practice.practice-compact .palette h3{margin:6px 0 3px;font-size:10px}
+.practice.practice-compact .palette .numbers{grid-template-columns:repeat(auto-fill,minmax(32px,1fr));gap:4px}
+.practice.practice-compact .palette .num{min-height:28px;height:28px;font-size:11px}
+.practice.practice-compact .palette .btn{display:none}
+.practice.practice-compact .palette .progress{height:3px}
+.practice.practice-compact .palette .legend{margin-top:6px;font-size:9px;gap:6px}
+.practice.practice-compact .question{
+  grid-column:1;grid-row:2;position:relative;display:flex;flex-direction:column;align-self:stretch;
+  min-width:0;min-height:0;padding:6px 8px;overflow:hidden;border-radius:9px;box-shadow:none;
+}
+.practice.practice-compact .q-top{flex:none;min-height:28px;margin:0 0 3px;gap:6px}
+.practice.practice-compact .q-top>div{display:flex;align-items:center;gap:8px;min-width:0}
+.practice.practice-compact .q-top .badge{font-size:9px;line-height:1.2;padding:3px 6px}
+.practice.practice-compact .q-heading{font-size:15px;line-height:1.2;margin:0;white-space:nowrap}
+.practice.practice-compact #flag{min-height:28px;min-width:30px;padding:4px;font-size:0;gap:0;border-radius:6px}
+.practice.practice-compact #flag .icon{height:16px;width:16px}
+.practice.practice-compact .practice-question-body{
+  flex:1;min-height:0;min-width:0;overflow:auto;overscroll-behavior:contain;scroll-padding:4px;
+  -webkit-overflow-scrolling:touch;padding:1px 2px 3px;
+}
+.practice.practice-compact .instruction{font-size:12px;line-height:1.4;margin:0 0 4px}
+.practice.practice-compact .prompt{font-size:17px;line-height:1.5;margin:3px 0 7px}
+.practice.practice-compact .passage{font-size:16px;line-height:1.55;margin:3px 0 6px;padding:6px 9px}
+.practice.practice-compact .choices{gap:4px;margin:4px 0 0;min-width:0}
+.practice.practice-compact .choice{min-height:34px;padding:4px 7px;grid-template-columns:22px minmax(0,1fr);gap:7px;border-radius:7px;font-size:16px;line-height:1.4}
+.practice.practice-compact .choice-letter{width:22px;height:22px;border-radius:5px;font-size:11px}
+.practice.practice-compact .figure{margin:2px auto;max-width:100%;min-width:0}
+.practice.practice-compact .figure img{max-width:100%;width:auto;height:auto;max-height:min(190px,max(72px,calc(var(--practice-height,360px) - 155px)));object-fit:contain}
+.practice.practice-compact .q-bottom{flex:none;margin:4px 0 0;padding-top:4px;border-top:1px solid var(--line);gap:6px}
+.practice.practice-compact .q-bottom .btn,.practice.practice-compact .q-bottom .ghost{min-height:30px;min-width:0;padding:5px 9px;font-size:12px;border-radius:6px;gap:5px}
+.practice.practice-compact .q-bottom .icon{height:15px;width:15px}
+.practice.practice-compact .furigana-open,.practice.practice-compact .source-view{font-size:11px;min-height:28px;padding:4px 7px;margin:2px 0 4px}
+.practice.practice-compact .listen{margin:3px 0 5px;padding:6px 8px;border-radius:7px}
+.practice.practice-compact .listen-question{padding-bottom:4px;margin-bottom:4px}
+.practice.practice-compact .listen-label{display:none}
+.practice.practice-compact .listen-question p{font-size:13px;line-height:1.4}
+.practice.practice-compact .listen-head{gap:5px}
+.practice.practice-compact .listen-head .btn,.practice.practice-compact .listen-head .ghost{min-height:30px;font-size:11px;padding:4px 7px;border-radius:6px;gap:4px}
+.practice.practice-compact .listen-head .badge{font-size:10px;padding:3px 6px}
+.practice.practice-compact .listen .muted{font-size:10px;line-height:1.3;margin-top:3px}
+.practice.practice-compact .practice-picture-question .practice-question-body{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:3px 10px;align-content:start;align-items:center}
+.practice.practice-compact .practice-picture-question .instruction,.practice.practice-compact .practice-picture-question .prompt{grid-column:1/-1}
+.practice.practice-compact .practice-picture-question .figure{grid-column:1}
+.practice.practice-compact .practice-picture-question .choices{grid-column:2;align-self:center;margin:0}
+.practice.practice-compact .practice-picture-question .furigana-open{grid-column:1/-1}
+.practice.practice-compact .practice-listening-picture .practice-question-body{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:3px 10px;align-content:start;align-items:start}
+.practice.practice-compact .practice-listening-picture .instruction{grid-column:1/-1;grid-row:1}
+.practice.practice-compact .practice-listening-picture .prompt{grid-column:1/-1;grid-row:2}
+.practice.practice-compact .practice-listening-picture .figure{grid-column:1;grid-row:3/span 2}
+.practice.practice-compact .practice-listening-picture .listen{grid-column:2;grid-row:3}
+.practice.practice-compact .practice-listening-picture .choices{grid-column:2;grid-row:4}
+.practice.practice-compact .practice-listening-picture .furigana-open,.practice.practice-compact .practice-listening-picture .source-view{grid-column:1/-1}
+.practice.practice-compact .poster-question .practice-question-body,.practice.practice-compact .practice-passage-question .practice-question-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 10px;align-content:start;align-items:start}
+.practice.practice-compact .poster-question .poster-side{grid-column:1;grid-row:1/span 4;min-width:0}
+.practice.practice-compact .poster-question .instruction,.practice.practice-compact .poster-question .prompt,.practice.practice-compact .poster-question .choices{grid-column:2;min-width:0}
+.practice.practice-compact .poster-question .figure.poster{max-width:100%;width:100%;margin:0}
+.practice.practice-compact .poster-question .figure.poster img{width:100%;max-height:min(210px,max(90px,calc(var(--practice-height,360px) - 145px)))}
+.practice.practice-compact .poster-question .poster-text{margin:4px 0 0;padding:4px 6px;font-size:11px}
+.practice.practice-compact .poster-question .furigana-open,.practice.practice-compact .poster-question .source-view{grid-column:1/-1}
+.practice.practice-compact .practice-passage-question .instruction{grid-column:1/-1;grid-row:1}
+.practice.practice-compact .practice-passage-question .passage{grid-column:1;grid-row:2/span 3;min-width:0}
+.practice.practice-compact .practice-passage-question .prompt,.practice.practice-compact .practice-passage-question .choices{grid-column:2;min-width:0}
+.practice.practice-compact .practice-passage-question .furigana-open,.practice.practice-compact .practice-passage-question .source-view{grid-column:1/-1}
+
+.practice.practice-compact .practice-picture-question .figure img{max-height:min(170px,max(64px,calc(var(--practice-height,360px) - 240px)))}
+.practice.practice-compact .poster-question .figure.poster img{max-height:min(200px,max(90px,calc(var(--practice-height,360px) - 205px)))}
+.practice.practice-compact .practice-listening-question:not(.practice-listening-picture) .practice-question-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 10px;align-content:start;align-items:start}
+.practice.practice-compact .practice-listening-question:not(.practice-listening-picture) .instruction,.practice.practice-compact .practice-listening-question:not(.practice-listening-picture) .prompt,.practice.practice-compact .practice-listening-question:not(.practice-listening-picture) .furigana-open{grid-column:1/-1}
+.practice.practice-compact .practice-listening-question:not(.practice-listening-picture) .listen{grid-column:1;margin-top:0}
+.practice.practice-compact .practice-listening-question:not(.practice-listening-picture) .choices{grid-column:2;margin-top:0}
+
+.practice.practice-compact .poster-question .prompt{font-size:16px;line-height:1.4;margin:0 0 4px}
+.practice.practice-compact.practice-short{grid-template-rows:28px minmax(0,1fr);gap:3px 6px}
+.practice.practice-compact.practice-short .exam-grid{grid-template-rows:26px minmax(0,1fr);gap:3px}
+.practice.practice-compact.practice-short .palette{height:26px}
+.practice.practice-compact.practice-short .palette summary{height:24px;min-height:24px}
+.practice.practice-compact.practice-short .question{padding:4px 6px}
+.practice.practice-compact.practice-short .q-top{min-height:24px;margin-bottom:2px}
+.practice.practice-compact.practice-short #flag{min-height:24px}
+.practice.practice-compact.practice-short .q-bottom{margin-top:2px;padding-top:2px}
+.practice.practice-compact.practice-short .q-bottom .btn,.practice.practice-compact.practice-short .q-bottom .ghost{min-height:28px;padding:4px 8px}
+.practice.practice-compact.practice-short .practice-picture-question .instruction{grid-column:1;grid-row:1;font-size:11px;line-height:1.3}
+.practice.practice-compact.practice-short .practice-picture-question .prompt{grid-column:1;grid-row:2;font-size:16px;line-height:1.35;margin:0 0 4px}
+.practice.practice-compact.practice-short .practice-picture-question .figure{grid-column:1;grid-row:3}
+.practice.practice-compact.practice-short .practice-picture-question .choices{grid-column:2;grid-row:1/span 3}
+.practice.practice-compact.practice-short .poster-question .choices{grid-template-columns:repeat(2,minmax(0,1fr))}
+.practice.practice-compact.practice-short .poster-question .choice{grid-template-columns:18px minmax(0,1fr);gap:4px;padding:4px;font-size:15px;min-height:32px}
+.practice.practice-compact.practice-short .poster-question .choice-letter{width:18px;height:18px;font-size:10px}
