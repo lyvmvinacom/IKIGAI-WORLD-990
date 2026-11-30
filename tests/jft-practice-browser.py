@@ -39,13 +39,36 @@ def check(browser,name,width,height):
         assert page.locator('.world-jft-bar').evaluate('(e)=>e.offsetHeight') <= 28
         assert page.locator('main').evaluate('(e)=>e.scrollHeight<=e.clientHeight+2'), 'practice main must fit the canvas'
         assert page.locator('.practice-question-body').evaluate('(e)=>e.scrollHeight<=e.clientHeight+2'), 'picture question and choices should fit together'
-        assert page.locator('.figure').evaluate('(e)=>e.offsetLeft') < page.locator('.choices').evaluate('(e)=>e.offsetLeft')
+        assert page.locator('.figure').evaluate('(e)=>e.offsetLeft') < page.locator('.practice-picture-details').evaluate('(e)=>e.offsetLeft')
         assert page.locator('.choice').first.evaluate('(e)=>e.offsetHeight') <= 44
         assert page.locator('.q-bottom').evaluate('(e)=>e.offsetTop+e.offsetHeight<=e.parentElement.clientHeight+1'), 'navigation must stay inside question'
         page.screenshot(path=f'/tmp/jft-browser-practice-{name}-picture.png')
     else:
         expect(page.locator('.practice-question-body')).to_have_count(0)
         expect(page.locator('.jft-practice-compact')).to_have_count(0)
+    # Wide pictures fill the available left frame, without cropping or distortion.
+    if compact:
+        assert page.locator('.figure').evaluate('(e)=>Math.abs(e.clientHeight-e.parentElement.clientHeight)<=6')
+        assert page.locator('.figure img').evaluate('(e)=>e.clientHeight>140&&getComputedStyle(e).objectFit==="contain"')
+    page.locator('[data-figure]').click()
+    expect(page.locator('.practice-image-viewer')).to_be_visible()
+    assert not page.locator('#dialog').evaluate('(e)=>e.open'), 'practice zoom must stay out of the native top layer'
+    assert page.locator('#main').evaluate('(e)=>e.inert')
+    assert page.locator('.practice-image-viewer').evaluate('(e)=>Math.abs(e.offsetWidth-e.getRootNode().host.clientWidth)<=1&&Math.abs(e.offsetHeight-e.getRootNode().host.clientHeight)<=1')
+    # A rotated game must rotate both the overlay and its image, keeping their axes aligned.
+    assert page.locator('.zoom-image').evaluate('(e)=>{const a=e.getBoundingClientRect(),h=e.getRootNode().host.getBoundingClientRect();return (a.width>a.height)===(h.width>h.height)}')
+    assert page.locator('.zoom-image').evaluate('(e)=>{const s=e.parentElement;return Math.abs(e.clientWidth-s.clientWidth)<=1&&Math.abs(e.clientHeight-s.clientHeight)<=1&&getComputedStyle(e).objectFit==="contain"}')
+    page.screenshot(path=f'/tmp/jft-browser-practice-{name}-zoom.png')
+    page.keyboard.press('Escape')
+    expect(page.locator('.practice-image-viewer')).to_have_count(0)
+    assert not page.locator('#main').evaluate('(e)=>e.inert')
+    assert page.locator('[data-figure]').evaluate('(e)=>e.getRootNode().activeElement===e')
+    if compact:
+        page.set_viewport_size({'width':1280,'height':800})
+        expect(page.locator('.practice-question-body')).to_have_count(0)
+        assert page.locator('.figure').evaluate('(e)=>e.previousElementSibling.matches(".prompt,.instruction")&&e.nextElementSibling.matches(".choices")')
+        page.set_viewport_size({'width':width,'height':height})
+        expect(page.locator('.practice-picture-details')).to_have_count(1)
     page.locator('[data-answer="0"]').click()
     page.locator('#next').click()
     page.locator('#previous').click()
@@ -88,8 +111,10 @@ def check(browser,name,width,height):
     assert page.locator('.world-jft-bar').evaluate('(e)=>e.offsetHeight') > 28
     page.locator('#hero-start').click()
     expect(page.locator('#q-heading')).to_contain_text('Câu 1')
+    page.locator('[data-figure]').click()
     page.locator('#back').click()
     expect(page.locator('#main')).to_have_count(0)
+    expect(page.locator('.jft-practice-image-open')).to_have_count(0)
     expect(page.locator('.jft-practice-compact')).to_have_count(0)
     assert not errors,errors
     print(f'PASS practice {name}: compact controls, picture/listening/poster fit, fixed navigation, zoom, answers, resize, cleanup',flush=True)
