@@ -1,5 +1,5 @@
 /* PWA UI only: never change room, map, login authentication or exam layout. */
-#ikPwaSplash{position:fixed;inset:0;display:grid;place-items:center;overflow:hidden;pointer-events:none;z-index:2147483647;background:radial-gradient(ellipse at 50% 40%,#fff 0%,#eaf9fa 46%,#9ddde3 100%);color:#0b2d51;text-align:center;font-family:system-ui,sans-serif;animation:ikPwaExit 3.2s both}
+#ikPwaSplash{position:fixed;inset:0;display:grid;place-items:center;overflow:hidden;pointer-events:auto;z-index:2147483647;background:radial-gradient(ellipse at 50% 40%,#fff 0%,#eaf9fa 46%,#9ddde3 100%);color:#0b2d51;text-align:center;font-family:system-ui,sans-serif;animation:ikPwaExit 3.2s both}
 #ikPwaSplash .ik-splash-light{position:absolute;inset:-50%;background:linear-gradient(120deg,transparent 38%,#fff8 49%,transparent 60%);animation:ikPwaShine 1.8s ease-out both}
 #ikPwaSplash .ik-splash-brand,#ikPwaSplash .ik-splash-product{position:absolute;width:94%;max-width:840px;padding:10px;box-sizing:border-box}
 #ikPwaSplash .ik-splash-brand{animation:ikPwaBrand 3.2s both}

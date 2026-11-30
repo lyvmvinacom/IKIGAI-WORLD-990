@@ -1,7 +1,7 @@
 {
-  "release": "2026.12.01-1",
+  "release": "2026.12.01-2",
   "pwa": "1.0.0",
   "game": "10.5.10",
   "date": "2026-12-01",
-  "notes": "Cài đặt ứng dụng, màn hình khởi động thương hiệu, kiểm tra cập nhật an toàn."
+  "notes": "Ổn định màn hình đăng nhập và bàn phím điện thoại, tránh chạm xuyên màn hình khởi động."
 }

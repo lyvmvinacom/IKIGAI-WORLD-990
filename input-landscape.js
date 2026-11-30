@@ -11,6 +11,7 @@
   let frame = 0;
   let settleTimer;
   let fontRestore = null;
+  let revealTimer;
 
   function editable(node) {
     return node instanceof HTMLElement && (node.isContentEditable ||
@@ -25,21 +26,29 @@
       // recreating form nodes or losing the player's current game state.
       const entry = mobile && (!!focused || closingKeyboard || (login && !login.hidden));
       const viewport = window.visualViewport;
-      const keyboard = mobile && !!focused && (!viewport || Math.abs(viewport.scale - 1) < 0.05);
+      // Blur happens before a tap produces its click. Keep the keyboard layout
+      // through that tap instead of expanding/recentring the form underneath it.
+      const keyboard = mobile && (!!focused || closingKeyboard) && (!viewport || Math.abs(viewport.scale - 1) < 0.05);
       root.classList.toggle('native-entry', !!entry);
       root.classList.toggle('keyboard-open', keyboard);
       root.style.setProperty('--input-viewport-height', `${keyboard && viewport ? viewport.height : innerHeight}px`);
       root.style.setProperty('--input-viewport-top', `${keyboard && viewport ? viewport.offsetTop : 0}px`);
       root.style.setProperty('--input-viewport-width', `${innerWidth}px`);
-      if (keyboard && focused?.isConnected) {
-        const rect = focused.getBoundingClientRect();
-        const top = viewport?.offsetTop || 0;
-        const bottom = top + (viewport?.height || innerHeight);
-        if (rect.top < top + 12 || rect.bottom > bottom - 12) {
-          focused.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'instant' });
-        }
-      }
     });
+  }
+  function revealInput() {
+    clearTimeout(revealTimer);
+    revealTimer = setTimeout(() => {
+      if (!focused?.isConnected || !login?.contains(focused) || login.hidden) return;
+      const input = focused.getBoundingClientRect();
+      const bounds = login.getBoundingClientRect();
+      // Scroll only the form and only enough to expose the input. Calling
+      // scrollIntoView on every visualViewport scroll also pans Safari's
+      // viewport, which feeds another scroll event back into the layout.
+      const delta = input.bottom > bounds.bottom - 16 ? input.bottom - bounds.bottom + 16 :
+        input.top < bounds.top + 16 ? input.top - bounds.top - 16 : 0;
+      if (delta) login.scrollTop += delta;
+    }, 150);
   }
   if (login) new MutationObserver(sync).observe(login, { attributes: true, attributeFilter: ['hidden'] });
   document.addEventListener('focusin', event => {
@@ -59,6 +68,7 @@
       };
     }
     sync();
+    revealInput();
     clearTimeout(settleTimer);
     settleTimer = setTimeout(sync, 350);
   });
@@ -67,6 +77,7 @@
     fontRestore?.();
     fontRestore = null;
     focused = null;
+    clearTimeout(revealTimer);
     closingKeyboard = true;
     clearTimeout(settleTimer);
     sync();
@@ -75,7 +86,7 @@
   window.addEventListener('resize', sync);
   window.addEventListener('orientationchange', sync);
   screen.orientation?.addEventListener('change', sync);
-  window.visualViewport?.addEventListener('resize', sync);
+  window.visualViewport?.addEventListener('resize', () => { sync(); revealInput(); });
   window.visualViewport?.addEventListener('scroll', sync);
   window.addEventListener('pageshow', sync);
   sync();

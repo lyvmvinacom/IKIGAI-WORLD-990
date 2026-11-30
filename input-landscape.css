@@ -35,6 +35,30 @@ html.keyboard-open .chatbox {
   max-height: calc(var(--input-viewport-height) - 16px) !important;
   overflow-y: auto !important;
 }
+/* Login has one scroll container and one fixed top edge, including before JS
+   starts. Focus/blur, install hints and the keyboard must not recenter it. */
+@media (pointer: coarse), (max-width: 900px) {
+  html:has(#login:not([hidden])) #game {
+    position: fixed !important; inset: auto !important;
+    top: var(--input-viewport-top, 0px) !important; left: 0 !important;
+    width: var(--input-viewport-width, 100vw) !important;
+    height: var(--input-viewport-height, 100dvh) !important;
+    min-width: 0 !important; min-height: 0 !important;
+    max-width: none !important; max-height: none !important;
+    transform: none !important; -webkit-transform: none !important;
+  }
+  #game #login.login {
+    display: block; overflow-y: auto !important;
+    overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
+    padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right))
+      max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+    scroll-padding: 16px;
+  }
+  html #game #login .login-card {
+    width: min(450px, 100%) !important; margin: 0 auto;
+    max-height: none !important; overflow: visible !important;
+  }
+}
 @media (pointer: coarse) {
   input:not([type=range]):not([type=checkbox]):not([type=radio]), textarea, select {
     font-size: 16px !important;
