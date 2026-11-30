@@ -1,0 +1,32 @@
+/* PWA UI only: never change room, map, login authentication or exam layout. */
+#ikPwaSplash{position:fixed;inset:0;display:grid;place-items:center;overflow:hidden;pointer-events:none;z-index:2147483647;background:radial-gradient(ellipse at 50% 40%,#fff 0%,#eaf9fa 46%,#9ddde3 100%);color:#0b2d51;text-align:center;font-family:system-ui,sans-serif;animation:ikPwaExit 3.2s both}
+#ikPwaSplash .ik-splash-light{position:absolute;inset:-50%;background:linear-gradient(120deg,transparent 38%,#fff8 49%,transparent 60%);animation:ikPwaShine 1.8s ease-out both}
+#ikPwaSplash .ik-splash-brand,#ikPwaSplash .ik-splash-product{position:absolute;width:94%;max-width:840px;padding:10px;box-sizing:border-box}
+#ikPwaSplash .ik-splash-brand{animation:ikPwaBrand 3.2s both}
+#ikPwaSplash .ik-splash-product{animation:ikPwaProduct 3.2s both}
+#ikPwaSplash .ik-splash-mark{position:relative;width:clamp(130px,34vmin,260px);aspect-ratio:2/1;margin:0 auto 10px;overflow:hidden;border-radius:12px;background:#fff}
+#ikPwaSplash .ik-splash-mark img{position:absolute;left:50%;top:50%;width:120%;height:auto;max-width:none;transform:translate(-50%,-37%)}
+#ikPwaSplash .ik-brand-name{font-size:clamp(20px,5vmin,38px);font-weight:400;letter-spacing:.045em}
+#ikPwaSplash .ik-brand-slogan{font-size:clamp(8px,1.9vmin,14px);margin-top:10px;letter-spacing:.035em}
+#ikPwaSplash .ik-splash-presents{font-size:clamp(9px,2vmin,15px);letter-spacing:.19em}
+#ikPwaSplash .ik-splash-name{font-size:clamp(30px,9vmin,78px);font-weight:900;line-height:1.15;margin:8px 0 14px;letter-spacing:.015em;text-shadow:0 2px 8px #fff8}
+#ikPwaSplash .ik-splash-name::after{content:"";display:block;width:52%;height:3px;margin:10px auto 0;background:#11afa8;border-radius:50%}
+#ikPwaSplash .ik-splash-productby{font-size:clamp(11px,2.5vmin,19px)}
+#ikPwaSplash .ik-splash-orient{display:none;font-size:clamp(10px,2.1vmin,14px);margin-top:22px;color:#285768}
+@media(orientation:portrait) and (max-width:900px){#ikPwaSplash .ik-splash-orient{display:block}}
+@keyframes ikPwaBrand{0%{opacity:0;transform:scale(.94)}12%,38%{opacity:1;transform:scale(1)}52%,100%{opacity:0;transform:scale(1.04)}}
+@keyframes ikPwaProduct{0%,40%{opacity:0;transform:scale(.96)}55%,89%{opacity:1;transform:scale(1)}100%{opacity:0}}
+@keyframes ikPwaExit{0%,88%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
+@keyframes ikPwaShine{from{transform:translateX(-40%)}to{transform:translateX(40%)}}
+@media(prefers-reduced-motion:reduce){#ikPwaSplash{animation-duration:.6s}#ikPwaSplash .ik-splash-light,#ikPwaSplash .ik-splash-brand{display:none}#ikPwaSplash .ik-splash-product{animation:none}}
+#game .ik-pwa-login{margin:8px 0}
+#game .ik-pwa-login button{display:inline-flex;align-items:center;justify-content:center;padding:7px 11px;border:1px solid #0c8086;border-radius:9px;color:#fff;background:#0c747a;font-size:12px;line-height:1.25;font-weight:750}
+#game .ik-pwa-settings{display:grid;gap:6px;border-top:1px solid #b8d4c855;margin-top:10px;padding-top:8px}
+#game .ik-pwa-settings button{width:100%;padding:7px 8px;min-height:32px;border:1px solid #a8d3cb;border-radius:8px;color:#fff;background:#245367;font-weight:700;font-size:12px;text-align:left}
+#game .ik-pwa-settings .ik-pwa-meta{display:grid;gap:3px}
+#game .ik-pwa-settings .ik-pwa-meta small{font-size:10px;color:#c7dedc}
+#game .ik-pwa-status{font-size:11px;line-height:1.45;white-space:normal;margin:3px 0 0}
+#game .ik-pwa-login .ik-pwa-status{color:#31575c}
+#game .ik-pwa-settings .ik-pwa-status{color:#e1fff1}
+#game .ik-pwa-status:empty{display:none}
+#game .ik-pwa-install[hidden]{display:none!important}
