@@ -1190,12 +1190,12 @@ html, body {
 #game .online-dot {width:8px;height:8px;flex:none;border-radius:50%;background:#25a87c;box-shadow:0 0 0 3px #25a87c20}
 #game .map-settings[hidden],#game .map-settings button[hidden] {display:none!important}
 #game .map-settings {
- position:absolute;z-index:95;right:12px;top:110px;left:auto;bottom:auto;
- width:min(260px,calc(100% - 24px));max-height:calc(100% - 122px);overflow:auto;
+ position:absolute;z-index:95;right:auto;top:10px;left:10px;bottom:auto;
+ width:min(260px,calc(100% - 20px));max-height:calc(100% - 20px);overflow:auto;overscroll-behavior:contain;
  padding:10px;border:1px solid #b8d4c8;border-radius:16px;
  background:#153b48f5;color:#fff3d4;box-shadow:0 12px 32px #061d3699;
 }
-#game .map-settings[data-mode=room] {top:58px;max-height:calc(100% - 70px)}
+#game .map-settings header {position:sticky;top:-10px;z-index:1;background:#153b48}
 #game .map-settings header {display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 2px 8px;font-size:14px}
 #game #closeSettings {border:0;background:transparent;color:#fff3d4;font-size:24px;min-width:32px;min-height:32px;cursor:pointer}
 #game .map-settings-actions {display:grid;gap:8px}

@@ -127,6 +127,36 @@ function renderMembers(){
 }
 function closeMembers(returnFocus=false){$('memberbox').classList.remove('open');$('onlineToggle').setAttribute('aria-expanded','false');if(returnFocus)$('onlineToggle').focus();}
 let settingsTrigger=null;
+// All placement is in #game's local coordinates, including its portrait 90deg rotation.
+function settingsPlacement(view,button,panel,rotated){
+ const pad=10,gap=10,w=view.width,h=view.height,b=view.bounds;
+ const sx=w/(rotated?b.height:b.width),sy=h/(rotated?b.width:b.height);
+ const anchor=rotated?{
+  left:(button.top-b.top)*sx,right:(button.bottom-b.top)*sx,
+  top:(b.right-button.right)*sy,bottom:(b.right-button.left)*sy
+ }:{
+  left:(button.left-b.left)*sx,right:(button.right-b.left)*sx,
+  top:(button.top-b.top)*sy,bottom:(button.bottom-b.top)*sy
+ };
+ const rightSpace=w-pad-anchor.right-gap,leftSpace=anchor.left-pad-gap;
+ const preferred=rightSpace>=panel.width||rightSpace>=leftSpace?anchor.right+gap:anchor.left-gap-panel.width;
+ return {left:Math.max(pad,Math.min(preferred,w-pad-panel.width)),
+  top:Math.max(pad,Math.min(anchor.top,h-pad-panel.height))};
+}
+function positionSettings(){
+ const panel=$('mapSettings'),game=$('game');
+ if(panel.hidden||!settingsTrigger?.isConnected)return;
+ const width=game.clientWidth,height=game.clientHeight,bounds=game.getBoundingClientRect();
+ if(!width||!height||!bounds.width||!bounds.height)return;
+ const transform=getComputedStyle(game).transform;
+ const rotated=transform!=='none'&&Math.abs(new DOMMatrix(transform).b)>.5;
+ panel.style.maxHeight=Math.max(0,height-20)+'px';
+ const point=settingsPlacement({width,height,bounds},settingsTrigger.getBoundingClientRect(),
+  {width:panel.offsetWidth,height:panel.offsetHeight},rotated);
+ panel.style.left=point.left+'px';panel.style.top=point.top+'px';
+}
+window.addEventListener('resize',positionSettings);
+if(typeof ResizeObserver==='function')new ResizeObserver(positionSettings).observe($('game'));
 function closeSettings(returnFocus=false){$('mapSettings').hidden=true;document.querySelectorAll('[aria-controls="mapSettings"]').forEach(n=>n.setAttribute('aria-expanded','false'));if(returnFocus&&settingsTrigger?.isConnected)settingsTrigger.focus();}
 function toggleSettings(trigger){
  const opening=$('mapSettings').hidden||settingsTrigger!==trigger;
@@ -137,7 +167,7 @@ function toggleSettings(trigger){
  $('mapSettings').dataset.mode=inRoom?'room':'map';
  $('logoutBtn').hidden=inRoom;$('settingsBackMap').hidden=!inRoom;
  restoreMusicToggle();$('mapSettings').hidden=false;
- trigger.setAttribute('aria-expanded','true');$('musicToggle').focus();
+ trigger.setAttribute('aria-expanded','true');positionSettings();$('musicToggle').focus({preventScroll:true});
 }
 function openMembers(){closeSettings();$('chatbox').classList.remove('open');renderMembers();$('memberbox').classList.add('open');$('onlineToggle').setAttribute('aria-expanded','true');$('closeMembers').focus();}
 $('onlineToggle').onclick=()=>{$('memberbox').classList.contains('open')?closeMembers():openMembers()};
