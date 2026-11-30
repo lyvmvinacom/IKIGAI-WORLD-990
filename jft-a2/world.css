@@ -22,3 +22,8 @@
 #game #roomScene .jft-music-slot{display:flex;align-items:center;flex:none}
 #game #roomScene .jft-music-slot #musicToggle{position:static!important;inset:auto!important;transform:none!important;z-index:auto!important;min-height:32px;height:32px;min-width:0;max-width:100%;padding:4px 8px;font-size:10px;box-shadow:none;margin:0;white-space:nowrap}
 #game #roomScene .jft-music-slot #musicToggle .music-toggle-icon{font-size:14px}
+
+/* Only the compact PRACTICE runner uses a thin outer room bar. */
+.world-jft-panel.jft-practice-compact > .world-jft-bar{flex:none;height:28px;min-height:28px;padding:2px 8px;gap:6px}
+.world-jft-panel.jft-practice-compact > .world-jft-bar strong{font-size:10px;line-height:1.1;letter-spacing:.025em;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.world-jft-panel.jft-practice-compact > .world-jft-bar button{min-height:24px;height:24px;padding:2px 7px;font-size:11px;line-height:1.1;border-radius:6px}

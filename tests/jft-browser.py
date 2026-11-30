@@ -77,6 +77,7 @@ def checks(browser,name,width,height):
     page.locator('#palette').evaluate('(e)=>e.open=true')
     page.locator('[data-jump="4"]').click()
     expect(page.locator('#q-heading')).to_contain_text('Câu 5')
+    page.locator('#palette').evaluate('(e)=>e.open=true')
     page.locator('[data-jump="0"]').click()
     expect(page.locator('#q-heading')).to_contain_text('Câu 1')
     assert not errors, errors
