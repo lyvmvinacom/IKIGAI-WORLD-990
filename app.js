@@ -957,7 +957,7 @@ let closeN4Practice=null;
 async function openN4Practice(){
  if(role==='guest'||!user||user.is_anonymous){info('Cần đăng nhập','Học viên đăng nhập tài khoản IKIGAI để thi thử N4.');return}
  closeN4Practice?.();closeN5Practice?.();closeJftDrills?.();window.IKIGAI_AUDIO?.suspend();
- try{const [{mountN4},{createN4Adapter}]=await Promise.all([import('./n4/app.js?v=shared-jlpt-2'),import('./n4/adapter.js?v=shared-jlpt-2')]);closeN4Practice=await mountN4({host:$('activity'),adapter:createN4Adapter(client),nickname,canEdit:role==='teacher',onClose:()=>window.IKIGAI_AUDIO?.resume()})}catch(e){window.IKIGAI_AUDIO?.resume();info('Chưa mở được thi thử N4',safe(e.message))}
+ try{const [{mountN4},{createN4Adapter}]=await Promise.all([import('./n4/app.js?v=20261130-n4-de04'),import('./n4/adapter.js?v=shared-jlpt-2')]);closeN4Practice=await mountN4({host:$('activity'),adapter:createN4Adapter(client),nickname,canEdit:role==='teacher',onClose:()=>window.IKIGAI_AUDIO?.resume()})}catch(e){window.IKIGAI_AUDIO?.resume();info('Chưa mở được thi thử N4',safe(e.message))}
 }
 let closeN5Practice=null;
 async function openN5Practice(){
