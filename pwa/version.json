@@ -1,7 +1,7 @@
 {
-  "release": "2026.12.01-2",
-  "pwa": "1.0.0",
+  "release": "2026.12.01-3",
+  "pwa": "1.0.1",
   "game": "10.5.10",
   "date": "2026-12-01",
-  "notes": "Ổn định màn hình đăng nhập và bàn phím điện thoại, tránh chạm xuyên màn hình khởi động."
+  "notes": "Logo trung tâm nền trong suốt nguyên vẹn; mở đầu hai chặng giữ 3 giây mỗi màn, có hoạt ảnh, bỏ qua và xem lại."
 }

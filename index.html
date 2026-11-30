@@ -52,7 +52,26 @@
 #game #mapScene .map-hud #onlineToggle{position:static!important;min-height:28px;padding:3px 5px;font-size:inherit;flex:none}
 #game #mapScene .map-hud #progressSource{display:none}
 </style>
-<meta name="application-name" content="IKIGAI WORLD"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="IKIGAI WORLD"><link rel="manifest" href="manifest.webmanifest?v=1"><link rel="apple-touch-icon" sizes="180x180" href="pwa/icon-180.png"><link rel="icon" type="image/png" href="pwa/icon-192.png"><link rel="stylesheet" href="pwa/client.css?v=2-login-stable"><script defer src="pwa/client.js?v=2-login-stable"></script></head><body><div id="ikPwaSplash" aria-hidden="true"><div class="ik-splash-light"></div><div class="ik-splash-brand"><div class="ik-splash-mark"><img src="pwa/icon-192.png" alt="" width="192" height="192"></div><div class="ik-brand-name"><b>IKIGAI</b> EDUCATION</div><div class="ik-brand-slogan">TỰ MÌNH DẤN THÂN - CHẠM VÀO LẼ SỐNG</div></div><div class="ik-splash-product"><div class="ik-splash-presents">IKIGAI EDUCATION PRESENTS</div><div class="ik-splash-name">IKIGAI WORLD</div><div class="ik-splash-productby">Sản phẩm của IKIGAI EDUCATION</div><div class="ik-splash-orient">↻ Xoay ngang điện thoại để trải nghiệm tốt nhất</div></div></div>
+<meta name="application-name" content="IKIGAI WORLD"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="IKIGAI WORLD"><link rel="manifest" href="manifest.webmanifest?v=1"><link rel="apple-touch-icon" sizes="180x180" href="pwa/icon-180.png"><link rel="icon" type="image/png" href="pwa/icon-192.png"><link rel="preload" as="image" href="pwa/brand-emblem.png"><link rel="stylesheet" href="pwa/client.css?v=3-brand-intro"><script defer src="pwa/client.js?v=3-brand-intro"></script></head><body><div id="ikPwaSplash" aria-hidden="true">
+  <div class="ik-intro-aura ik-intro-aura-one"></div><div class="ik-intro-aura ik-intro-aura-two"></div>
+  <div class="ik-intro-orbit"><i></i><i></i><i></i></div>
+  <div class="ik-intro-petals"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="ik-splash-brand">
+    <img class="ik-splash-logo" src="pwa/brand-emblem.png" alt="Logo vô cực và hoa anh đào IKIGAI EDUCATION" width="1774" height="887" fetchpriority="high" decoding="async">
+    <div class="ik-intro-logo-fallback" hidden aria-hidden="true"><b>∞</b></div>
+    <div class="ik-brand-name"><b>IKIGAI</b><span>EDUCATION</span></div>
+    <div class="ik-brand-slogan">TỰ MÌNH DẤN THÂN - CHẠM VÀO LẼ SỐNG</div>
+  </div>
+  <div class="ik-splash-product">
+    <div class="ik-splash-presents">IKIGAI EDUCATION PRESENTS</div>
+    <div class="ik-splash-name"><span>IKIGAI</span><strong>WORLD</strong></div>
+    <div class="ik-intro-rule"></div>
+    <div class="ik-splash-productby">Sản phẩm của IKIGAI EDUCATION</div>
+    <div class="ik-splash-orient">↻ Xoay ngang điện thoại để khám phá</div>
+  </div>
+  <div class="ik-intro-footer"><span>KHÁM PHÁ · HỌC TẬP · KẾT NỐI</span><div class="ik-intro-track"><i></i></div></div>
+  <button type="button" class="ik-intro-skip" aria-label="Bỏ qua màn mở đầu">Bỏ qua <span>→</span></button>
+</div>
 <main id="game">
 <section id="mapScene" class="map-scene">
  <div class="map-world-stage">
@@ -91,7 +110,7 @@
  <div class="chatbox" id="chatbox"><header>💬 Trò chuyện IKIGAI <button id="closeChat">×</button></header><div id="messages" class="messages"><p class="system-msg">🌸 Chào mừng đến IKIGAI WORLD!</p></div><form id="chatForm"><input id="chatInput" maxlength="240" placeholder="Nhắn tin với mọi người..."><button>➤</button></form></div>
  <section class="memberbox" id="memberbox" role="dialog" aria-labelledby="onlineTitle" tabindex="-1"><header><span id="onlineTitle">🟢 Đang online · <b id="memberCount">0</b></span><button type="button" id="closeMembers" aria-label="Đóng danh sách online">×</button></header><p id="onlineStatus" class="online-status" role="status"></p><div id="members"></div></section>
 
-<section id="mapSettings" class="map-settings" role="dialog" aria-labelledby="settingsTitle" hidden><header><strong id="settingsTitle">⚙️ Cài đặt</strong><button type="button" id="closeSettings" aria-label="Đóng cài đặt">×</button></header><div class="map-settings-actions"><button id="musicToggle" class="music-toggle" type="button" aria-pressed="true" aria-label="Tắt nhạc nền"><span class="music-toggle-icon">♫</span><span class="music-toggle-label">NHẠC: BẬT</span></button><button type="button" id="settingsBackMap" hidden>↩ Về bản đồ</button><button type="button" id="logoutBtn">↪ Thoát tài khoản</button></div><div id="ikPwaSettings" class="ik-pwa-settings"><div class="ik-pwa-meta"><strong>IKIGAI WORLD</strong><small id="ikPwaVersion">PWA 1.0.0 · 2026.12.01-2</small><small id="ikPwaMode"></small></div><button type="button" id="ikPwaInstallSettings" class="ik-pwa-install">📲 Cài đặt ứng dụng</button><button type="button" id="ikPwaCheck">↻ Kiểm tra cập nhật</button><button type="button" id="ikPwaReload">Tải lại phiên bản</button><p id="ikPwaStatus" class="ik-pwa-status" role="status" aria-live="polite"></p></div></section>
+<section id="mapSettings" class="map-settings" role="dialog" aria-labelledby="settingsTitle" hidden><header><strong id="settingsTitle">⚙️ Cài đặt</strong><button type="button" id="closeSettings" aria-label="Đóng cài đặt">×</button></header><div class="map-settings-actions"><button id="musicToggle" class="music-toggle" type="button" aria-pressed="true" aria-label="Tắt nhạc nền"><span class="music-toggle-icon">♫</span><span class="music-toggle-label">NHẠC: BẬT</span></button><button type="button" id="settingsBackMap" hidden>↩ Về bản đồ</button><button type="button" id="logoutBtn">↪ Thoát tài khoản</button></div><div id="ikPwaSettings" class="ik-pwa-settings"><div class="ik-pwa-meta"><strong>IKIGAI WORLD</strong><small id="ikPwaVersion">PWA 1.0.1 · 2026.12.01-3</small><small id="ikPwaMode"></small></div><button type="button" id="ikPwaInstallSettings" class="ik-pwa-install">📲 Cài đặt ứng dụng</button><button type="button" id="ikPwaReplay">▷ Xem lại màn mở đầu</button><button type="button" id="ikPwaCheck">↻ Kiểm tra cập nhật</button><button type="button" id="ikPwaReload">Tải lại phiên bản</button><p id="ikPwaStatus" class="ik-pwa-status" role="status" aria-live="polite"></p></div></section>
 <div id="worldLeaderboard" class="world-rank-modal" hidden>
  <div class="world-rank-panel" role="dialog" aria-modal="true" aria-labelledby="rankTitle">
   <header class="hall-header">

@@ -2,14 +2,65 @@
 (() => {
   "use strict";
   const ROOT=new URL("../",document.currentScript.src);
-  const CURRENT="2026.12.01-2";
+  const CURRENT="2026.12.01-3";
   const $=id=>document.getElementById(id);
   const standaloneMedia=window.matchMedia("(display-mode: standalone)");
   const installed=()=>standaloneMedia.matches||navigator.standalone===true;
   const ios=()=>/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
   let prompt=null,registration=null,checking=false;
-  const splash=$("ikPwaSplash");
-  if(splash){const remove=()=>splash.remove();splash.addEventListener("animationend",e=>{if(e.target===splash)remove()});setTimeout(remove,4000)}
+  const splashTemplate=$("ikPwaSplash")?.cloneNode(true);
+  let closeIntro=null;
+  function playIntro(){
+    closeIntro?.();
+    if(!splashTemplate)return;
+    const splash=$("ikPwaSplash")||splashTemplate.cloneNode(true);
+    if(!splash.isConnected)document.body.append(splash);
+    const logo=splash.querySelector(".ik-splash-logo");
+    const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const hold=3000;
+    const changeAt=(reduced?250:650)+hold;
+    const exitAt=changeAt+(reduced?250:850)+hold;
+    const finishAt=exitAt+350;
+    splash.style.setProperty('--ik-intro-duration',finishAt+'ms');
+    let frame=0,last=null,elapsed=0,closed=false,starting=false;
+    const paused=()=>{last=null;splash.classList.toggle("ik-intro-paused",document.hidden)};
+    const remove=()=>{
+      closed=true;cancelAnimationFrame(frame);splash.remove();
+      document.removeEventListener("visibilitychange",paused);
+      if(closeIntro===remove)closeIntro=null;
+    };
+    closeIntro=remove;
+    splash.querySelector(".ik-intro-skip")?.addEventListener("click",remove);
+    document.addEventListener("visibilitychange",paused);
+    function tick(now){
+      if(closed)return;
+      if(!document.hidden){
+        if(last!==null)elapsed+=now-last;
+        last=now;
+        if(elapsed>=changeAt)splash.classList.add("ik-intro-world");
+        if(elapsed>=exitAt)splash.classList.add("ik-intro-exit");
+        if(elapsed>=finishAt){remove();return}
+      }else last=null;
+      frame=requestAnimationFrame(tick);
+    }
+    function start(){
+      if(closed||starting)return;
+      starting=true;paused();
+      // Start after decoding and two painted frames, not during HTML parsing.
+      // iOS can spend most of a CSS-only intro loading the rest of the page.
+      frame=requestAnimationFrame(()=>{frame=requestAnimationFrame(()=>{
+        if(closed)return;
+        splash.classList.add("ik-intro-running");
+        frame=requestAnimationFrame(tick);
+      })});
+    }
+    const fallback=()=>{if(closed)return;logo.hidden=true;splash.querySelector(".ik-intro-logo-fallback").hidden=false};
+    logo.addEventListener("error",fallback,{once:true});
+    const decoded=logo.decode?logo.decode().catch(()=>{if(logo.complete&&!logo.naturalWidth)fallback()}):Promise.resolve();
+    Promise.race([decoded,new Promise(resolve=>setTimeout(resolve,1500))]).then(start);
+  }
+  playIntro();
+  $("ikPwaReplay")?.addEventListener("click",playIntro);
   function syncInstall(){
     for(const id of ["ikPwaInstallLogin","ikPwaInstallSettings"]){const e=$(id);if(e)e.hidden=installed()}
     if($("ikPwaMode"))$("ikPwaMode").textContent=installed()?"Chế độ ứng dụng PWA":"Chế độ trình duyệt";
