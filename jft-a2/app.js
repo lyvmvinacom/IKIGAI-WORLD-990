@@ -27,6 +27,7 @@ export async function mountJftPractice(host, {classLink, jftAccount, signal, onS
     const practiceCompact=main.classList.contains('practice')&&!sim&&frame.clientHeight<=540&&frame.clientWidth>frame.clientHeight;
     if(practiceCompact&&!main.classList.contains('practice-compact'))paletteOpen=false;
     main.classList.toggle('practice-compact',practiceCompact);
+    main.classList.toggle('practice-short',practiceCompact&&frame.clientHeight<=360);
     roomPanel?.classList.toggle('jft-practice-compact',practiceCompact);
     host.classList.toggle('jft-practice-compact',practiceCompact);
     if(practiceCompact)main.style.setProperty('--practice-height',host.clientHeight+'px');

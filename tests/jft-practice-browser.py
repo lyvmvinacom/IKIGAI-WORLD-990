@@ -54,11 +54,14 @@ def check(browser,name,width,height):
         page.locator('#palette').evaluate('(e)=>e.open=true')
         page.locator(f'[data-jump="{index}"]').click()
     jump(4)
+    print('listening geometry',name,page.locator('.practice-question-body').evaluate('(e)=>[e.clientHeight,e.scrollHeight]') if compact else [],flush=True)
     expect(page.locator('#play')).to_be_visible()
     if compact:
         assert page.locator('#palette').get_attribute('open') is None
         assert page.locator('.practice-question-body').evaluate('(e)=>e.scrollHeight<=e.clientHeight+2'), 'listening controls and choices should fit'
     jump(6)
+    print('poster geometry',name,page.locator('.practice-question-body').evaluate('(e)=>[e.clientHeight,e.scrollHeight]') if compact else [],flush=True)
+    page.screenshot(path=f'/tmp/jft-browser-practice-{name}-poster-check.png')
     expect(page.locator('[data-figure]')).to_be_visible()
     if compact:
         assert page.locator('.practice-question-body').evaluate('(e)=>e.scrollHeight<=e.clientHeight+2'), 'poster and choices should fit'
