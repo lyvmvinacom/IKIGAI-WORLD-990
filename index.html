@@ -1,4 +1,57 @@
-<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#17313b"><title>IKIGAI EDUCATION 10.5.10</title><link rel="stylesheet" href="style.css?v=map-tools-horizontal-20261128"><link rel="stylesheet" href="classroom.css?v=10.5.0-character-selection"><script src="jft-a2/class-link.js?v=20261127-jft-bulk"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><link rel="stylesheet" href="arena.css?v=10.5.11"><link rel="stylesheet" href="hall-of-fame.css?v=hall-equal-20261119-5"><link rel="stylesheet" href="room-questions.css?v=10.5.13"><link rel="stylesheet" href="grammar-tests.css?editor=1&v=20261111-vocab18-3"><link rel="stylesheet" href="jft-a2/world.css?v=jft-room-transparent-5"><link rel="stylesheet" href="input-landscape.css?v=3"><link rel="stylesheet" href="n4/style.css?v=20261112-text-1"><link rel="stylesheet" href="classroom-arena.css?v=1"><link rel="stylesheet" href="learning-diary.css?v=2-live"><link rel="stylesheet" href="shop/world.css?v=20261116-layout-2"><link rel="stylesheet" href="n4/kanji-trap.css?v=square-3"><link rel="stylesheet" href="account-approval.css?v=2-delete"><link rel="stylesheet" href="teacher-exam-history.css?v=1"></head><body>
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#17313b"><title>IKIGAI EDUCATION 10.5.10</title><link rel="stylesheet" href="style.css?v=map-tools-horizontal-20261128"><link rel="stylesheet" href="classroom.css?v=10.5.0-character-selection"><script src="jft-a2/class-link.js?v=20261127-jft-bulk"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><link rel="stylesheet" href="arena.css?v=10.5.11"><link rel="stylesheet" href="hall-of-fame.css?v=hall-equal-20261119-5"><link rel="stylesheet" href="room-questions.css?v=10.5.13"><link rel="stylesheet" href="grammar-tests.css?editor=1&v=20261111-vocab18-3"><link rel="stylesheet" href="jft-a2/world.css?v=jft-room-transparent-5"><link rel="stylesheet" href="input-landscape.css?v=3"><link rel="stylesheet" href="n4/style.css?v=20261112-text-1"><link rel="stylesheet" href="classroom-arena.css?v=1"><link rel="stylesheet" href="learning-diary.css?v=2-live"><link rel="stylesheet" href="shop/world.css?v=20261116-layout-2"><link rel="stylesheet" href="n4/kanji-trap.css?v=square-3"><link rel="stylesheet" href="account-approval.css?v=2-delete"><link rel="stylesheet" href="teacher-exam-history.css?v=1">
+<style id="compact-map-hud">
+/* Map-only HUD: restore the full 16:9 art area; no reserved toolbar strip. */
+#game #mapScene {container-type:size}
+#game #mapScene .map-world-stage {
+ width:min(100cqw,calc(100cqh * 1672 / 941))!important;
+ height:auto!important;top:50%!important;left:50%!important;
+ aspect-ratio:1672/941!important;transform:translate(-50%,-50%)!important;
+ container-type:size;
+}
+#game #mapScene .map-world-stage > .map-tools {
+ position:absolute!important;inset:auto auto auto 1%!important;top:50%!important;
+ transform:translateY(-50%)!important;width:10.5%!important;max-width:100px!important;
+ max-height:76%;display:flex;flex-direction:column!important;flex-wrap:nowrap!important;
+ align-items:stretch;justify-content:flex-start!important;gap:clamp(2px,1cqh,7px);
+ padding:2px;margin:0;overflow-y:auto;scrollbar-width:none;z-index:24!important;
+ pointer-events:auto;
+}
+#game #mapScene .map-world-stage > .map-tools::-webkit-scrollbar{display:none}
+#game #mapScene .map-world-stage > .map-tools > button {
+ flex:0 0 auto!important;width:100%!important;max-width:none!important;
+ height:clamp(34px,12cqh,68px)!important;min-height:0!important;
+ padding:2px!important;margin:0!important;display:flex;flex-direction:column;
+ align-items:center;justify-content:center;gap:1px;
+ font-size:clamp(9px,2.65cqh,14px)!important;line-height:1.08;
+ border-radius:9px!important;background:rgba(17,48,60,.78)!important;
+ overflow-wrap:anywhere;
+}
+#game #mapScene .map-world-stage > .map-tools > button[hidden]{display:none!important}
+#game #mapScene .map-world-stage > .map-tools > button > span[aria-hidden="true"]{font-size:clamp(15px,5cqh,27px);line-height:1}
+#game #mapScene .map-world-stage > .map-tools > button > small{font-size:inherit}
+#game #mapScene #openWorldLeaderboard{order:-3}
+#game #mapScene #chatToggle{order:-2}
+#game #mapScene #settingsToggle{order:-1}
+#game #mapScene .map-world-stage > .ik-shop-dock{
+ --ik-map-control-size:clamp(34px,13cqh,68px);
+ --ik-map-control-gap:clamp(4px,2cqh,10px);
+ right:1.7%!important;top:50%!important;z-index:25!important;
+}
+#game #mapScene .map-world-stage > .map-hud{
+ min-height:0!important;padding:2px 4px!important;inset:1% 1% auto!important;
+ display:flex;align-items:center;gap:4px;
+}
+#game #mapScene .map-hud .identity{min-width:0!important;max-width:30%!important;padding:0!important;gap:3px}
+#game #mapScene .map-hud .identity > span:last-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#game #mapScene .map-hud .identity > span:first-child{width:clamp(24px,9cqh,43px);height:clamp(24px,9cqh,43px);flex:none}
+#game #mapScene #hudAvatar img{max-width:100%;max-height:100%;object-fit:contain}
+#game #mapScene .map-hud .identity b{font-size:clamp(10px,3cqh,15px)}
+#game #mapScene .map-hud .identity small{font-size:clamp(7px,2.1cqh,10px)}
+#game #mapScene .map-hud .resources{margin-left:auto;min-width:0;max-width:68%;gap:clamp(3px,1.6cqh,10px);padding:0!important;font-size:clamp(9px,2.7cqh,15px);flex-wrap:nowrap;align-items:center}
+#game #mapScene .map-hud #onlineToggle{position:static!important;min-height:28px;padding:3px 5px;font-size:inherit;flex:none}
+#game #mapScene .map-hud #progressSource{display:none}
+</style>
+</head><body>
 <main id="game">
 <section id="mapScene" class="map-scene">
  <div class="map-world-stage">
@@ -29,8 +82,8 @@
  </div>
  <canvas id="ambientCanvas" class="ambient-canvas" aria-hidden="true"></canvas>
  <div class="map-hud"><div class="identity"><span id="hudAvatar">🌸</span><span><b id="hudName">Học viên</b><small id="hudRole">IKIGAI WORLD</small></span></div><div class="resources"><span>⭐ <b id="xp">0</b> XP</span><span>🪙 <b id="coins">0</b></span><span>🏅 Lv.<b id="level">1</b></span><button type="button" id="onlineToggle" class="online" aria-controls="memberbox" aria-expanded="false" aria-label="Xem danh sách đang online">🟢 <b id="onlineCount">—</b> Online ▾</button><small id="progressSource">Chưa đồng bộ</small></div></div>
+ <div class="map-tools" role="group" aria-label="Chức năng bản đồ"><button type="button" id="openAccountApproval" hidden>Duyệt tài khoản <span id="approvalCount" hidden>0</span></button><button type="button" id="openLearningDiary" title="Nhật ký học tập" aria-label="Nhật ký học tập" hidden>📖 Nhật ký</button><button type="button" id="openExamHistory" hidden>Lịch sử thi</button><button type="button" id="openQuestionManager" title="Nạp / sửa câu hỏi" aria-label="Nạp / sửa câu hỏi" hidden>📚 Câu hỏi</button><button id="openWorldLeaderboard" class="rank-map-button" aria-label="Xếp hạng"><span aria-hidden="true">🏆</span><small>Xếp hạng</small></button><button id="chatToggle" aria-label="Trò chuyện"><span aria-hidden="true">💬</span><small>Chat</small></button><button type="button" id="settingsToggle" aria-controls="mapSettings" aria-expanded="false" aria-label="Cài đặt"><span aria-hidden="true">⚙️</span><small>Cài đặt</small></button></div>
  </div>
- <div class="map-tools" role="group" aria-label="Chức năng bản đồ"><button type="button" id="openAccountApproval" hidden>Duyệt tài khoản <span id="approvalCount" hidden>0</span></button><button type="button" id="openLearningDiary" title="Nhật ký học tập" aria-label="Nhật ký học tập" hidden>📖 Nhật ký</button><button type="button" id="openExamHistory" hidden>Lịch sử thi</button><button type="button" id="openQuestionManager" title="Nạp / sửa câu hỏi" aria-label="Nạp / sửa câu hỏi" hidden>📚 Câu hỏi</button><button id="openWorldLeaderboard" class="rank-map-button">🏆 Xếp hạng</button><button id="chatToggle">💬 Trò chuyện</button><button type="button" id="settingsToggle" aria-controls="mapSettings" aria-expanded="false">⚙️ Cài đặt</button></div>
  <div class="map-hint">Chạm vào công trình để khám phá · Người chơi chỉ xuất hiện bên trong phòng</div>
 </section>
 <section id="roomScene" class="room-scene" hidden></section>
@@ -100,6 +153,6 @@
     <div id="examHistoryResults"></div>
     <footer><button type="button" id="examHistoryPrevious" disabled>Trang trước</button><button type="button" id="examHistoryNext" disabled>Trang sau</button></footer>
   </div>
-</section><script src="teacher-exam-history.js?v=1"></script></main><script src="account-approval.js?v=2-delete"></script><script src="learning-diary.js?v=2-live"></script><script src="room-questions.js?v=kanji-bomb-1"></script><script src="shop/reward-sizing.js?v=1"></script><script src="shop/world.js?v=event-rewards-20261126"></script><script src="completion-rewards.js?v=1"></script><script src="teacher-login.js?v=1"></script><script src="app.js?jlpt=shared-2&v=20261130-n4-de04"></script><script src="grammar-tests.js?v=20261121-verified-grading"></script><script src="ambient-effects.js?v=10.5.0-character-selection"></script><script src="audio-manager.js?v=culture-20261117-5"></script><script src="input-landscape.js?v=3"></script><script src="shop/map-entry.js?v=event-rewards-20261126"></script><script src="learning-tasks-progress-v3.js?v=20261121-2138"></script><script src="jft-listening-v4.js?v=20261119-10"></script></body></html>
+</section><script src="teacher-exam-history.js?v=1"></script></main><script src="account-approval.js?v=2-delete"></script><script src="learning-diary.js?v=2-live"></script><script src="room-questions.js?v=kanji-bomb-1"></script><script src="shop/reward-sizing.js?v=1"></script><script src="shop/world.js?v=event-rewards-20261126"></script><script src="completion-rewards.js?v=1"></script><script src="teacher-login.js?v=1"></script><script src="app.js?jlpt=shared-2&v=20261130-n4-de04"></script><script src="grammar-tests.js?v=20261121-verified-grading"></script><script src="ambient-effects.js?v=10.5.0-character-selection"></script><script src="audio-manager.js?v=culture-20261117-5"></script><script src="input-landscape.js?v=3"></script><script src="shop/map-entry.js?v=event-rewards-20261126"></script><script>(()=>{const map=document.getElementById("mapScene");const stage=map?.querySelector(".map-world-stage");const dock=map?.querySelector(".ik-shop-dock");if(stage&&dock)stage.append(dock);})();</script><script src="learning-tasks-progress-v3.js?v=20261121-2138"></script><script src="jft-listening-v4.js?v=20261119-10"></script></body></html>
 
 
