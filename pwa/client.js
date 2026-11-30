@@ -44,7 +44,7 @@
   $("ikPwaCheck")?.addEventListener("click",()=>check(true));
   function visible(el){return !!el&&!el.hidden&&getComputedStyle(el).display!=="none"&&getComputedStyle(el).visibility!=="hidden"}
   $("ikPwaReload")?.addEventListener("click",()=>{
-    const safe=visible($("mapScene"))&&!visible($("roomScene"))&&!visible($("activity"))&&!visible($("jftPractice"))&&!visible($("ik-shop-overlay"))&&!visible($("worldLeaderboard"))&&!visible($("learningDiary"))&&!visible($("accountApproval"))&&!visible($("examHistory"));
+    const safe=visible($("mapScene"))&&!visible($("roomScene"))&&!visible($("activity"))&&!visible($("jftPractice"))&&!visible($("ik-shop-overlay"))&&!visible($("worldLeaderboard"))&&!visible($("learningDiary"))&&!visible($("accountApproval"))&&!visible($("teacherExamHistory"))&&!visible($("placeModal"))&&!visible($("login"));
     if(!safe){status("Hãy hoàn thành bài học/bài thi và trở về bản đồ trước khi cập nhật.");return}
     if(!window.confirm("Tải lại IKIGAI WORLD? Hãy chắc chắn bạn đã hoàn thành và lưu mọi hoạt động."))return;
     const url=new URL(location.href);url.searchParams.set("refresh",String(Date.now()));location.replace(url.href);
