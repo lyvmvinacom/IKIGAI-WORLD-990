@@ -1,0 +1,91 @@
+{
+  "version": "2026.12.01-quick-bank-1",
+  "total": 1175,
+  "grammar": 0,
+  "jft_imported": 340,
+  "skipped_jft": [
+    {
+      "id": "jft-k-1-1-052",
+      "word": "みず",
+      "reason": "not a complete standalone Kanji word"
+    },
+    {
+      "id": "jft-k-2-1-005",
+      "word": "客様",
+      "reason": "not a complete standalone Kanji word"
+    },
+    {
+      "id": "jft-k-2-1-048",
+      "word": "申し",
+      "reason": "not a complete standalone Kanji word"
+    }
+  ],
+  "maps": [
+    {
+      "map": 0,
+      "level": "N5",
+      "vocabulary_minna": [
+        1,
+        8
+      ],
+      "vocabulary": 100,
+      "kanji": 58,
+      "total": 158
+    },
+    {
+      "map": 1,
+      "level": "N5",
+      "vocabulary_minna": [
+        9,
+        16
+      ],
+      "vocabulary": 100,
+      "kanji": 88,
+      "total": 188
+    },
+    {
+      "map": 2,
+      "level": "N5",
+      "vocabulary_minna": [
+        17,
+        25
+      ],
+      "vocabulary": 100,
+      "kanji": 89,
+      "total": 189
+    },
+    {
+      "map": 3,
+      "level": "N4",
+      "vocabulary_minna": [
+        26,
+        33
+      ],
+      "vocabulary": 100,
+      "kanji": 114,
+      "total": 214
+    },
+    {
+      "map": 4,
+      "level": "N4",
+      "vocabulary_minna": [
+        34,
+        41
+      ],
+      "vocabulary": 100,
+      "kanji": 113,
+      "total": 213
+    },
+    {
+      "map": 5,
+      "level": "N4",
+      "vocabulary_minna": [
+        42,
+        50
+      ],
+      "vocabulary": 100,
+      "kanji": 113,
+      "total": 213
+    }
+  ]
+}

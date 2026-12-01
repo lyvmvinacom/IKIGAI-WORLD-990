@@ -1,5 +1,11 @@
 # IKIGAI Arena — integrated account equipment
 
+## Quick question bank
+
+Only vocabulary and Kanji are selected: 1,175 entries (600 vocabulary, 575 Kanji), no grammar. A 30-question deck draws 15 from each category. The existing 15-second timer is unchanged. N5 retains 300 Minna vocabulary questions and 235 Kanji questions. N4 retains 300 Minna vocabulary questions and uses 340 short reading questions from the current teacher-edited JFT A2 bank, distributed 114/113/113 across three explicit groups. JFT groups are displayed separately from Minna lesson ranges; no fictitious Minna lesson is assigned to them.
+
+`jft-kanji-source.json` is a read-only export of the 19 JFT Kanji sets (371 source rows) on 2026-12-01. Duplicate words are merged; the kana-only row and two incomplete fragments are excluded. Multiple verified readings are merged and removed from distractors, leaving one valid offered answer. The JFT source in the database is unchanged. `tools/build-arena-quick-bank.py` rebuilds the arena snapshot deterministically and writes `question-bank-report.json`. `node --test tests/arena-question-bank.test.mjs` validates lengths, choices, source answers, map coverage, category filtering and balanced sampling.
+
 Replaces the old arena entry with the tested six-map renderer (N5 Minna 1–25, N4 26–50). Uses the existing approved World login through a same-origin gate. No auth token is passed to the iframe.
 
 ## Equipment

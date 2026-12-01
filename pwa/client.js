@@ -2,7 +2,7 @@
 (() => {
   "use strict";
   const ROOT=new URL("../",document.currentScript.src);
-  const CURRENT="2026.12.01-arena-hours-1";
+  const CURRENT="2026.12.01-arena-bank-1";
   const $=id=>document.getElementById(id);
   const standaloneMedia=window.matchMedia("(display-mode: standalone)");
   const installed=()=>standaloneMedia.matches||navigator.standalone===true;

@@ -1,0 +1,5716 @@
+{
+  "exportedAt": "2026-12-01",
+  "source": "public.ikigai_jft_drill_sets",
+  "sets": [
+    {
+      "id": "kanji-1-1-1",
+      "position": 1,
+      "title": "Kanji 1.1 · Đề 1",
+      "questions": [
+        {
+          "id": "jft-k-1-1-001",
+          "n": 1,
+          "prompt": "去年",
+          "options": [
+            "きょねん",
+            "せんねん",
+            "けねん",
+            "さくねん"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "去年：きょねん　Năm ngoái"
+        },
+        {
+          "id": "jft-k-1-1-002",
+          "n": 2,
+          "prompt": "学生",
+          "options": [
+            "がくせい",
+            "がくせ",
+            "かくせい",
+            "がくぜい"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: がくせい。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-1-003",
+          "n": 3,
+          "prompt": "学校",
+          "options": [
+            "がっこう",
+            "がこう",
+            "かっこう",
+            "がっごう"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: がっこう。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-1-004",
+          "n": 4,
+          "prompt": "生活",
+          "options": [
+            "せいかつ",
+            "せかつ",
+            "せいかっつ",
+            "しょうかつ"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: せいかつ。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-1-005",
+          "n": 5,
+          "prompt": "仕事",
+          "options": [
+            "しごと",
+            "しこと",
+            "じごと",
+            "しんごと"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: しごと。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-1-006",
+          "n": 6,
+          "prompt": "元気",
+          "options": [
+            "げんき",
+            "けんき",
+            "げんぎ",
+            "がんき"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: げんき。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-1-007",
+          "n": 7,
+          "prompt": "忙しい",
+          "options": [
+            "いそがしい",
+            "いそがいしい",
+            "いそがさい",
+            "おそがしい"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: いそがしい。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-1-008",
+          "n": 8,
+          "prompt": "働く",
+          "options": [
+            "はたらく",
+            "はたらい",
+            "はたがく",
+            "はだらく"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: はたらく。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-1-009",
+          "n": 9,
+          "prompt": "作る",
+          "options": [
+            "つくる",
+            "つづくる",
+            "つっくる",
+            "づくる"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: つくる。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-1-010",
+          "n": 10,
+          "prompt": "英語",
+          "options": [
+            "えいご",
+            "えご",
+            "えいこ",
+            "えいごう"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: えいご。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-1-011",
+          "n": 11,
+          "prompt": "二人",
+          "options": [
+            "にひと",
+            "ふたり",
+            "ににん",
+            "にじん"
+          ],
+          "accepted": [
+            1
+          ],
+          "note": "Cách đọc: ふたり。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-1-012",
+          "n": 12,
+          "prompt": "犬",
+          "options": [
+            "いぬ",
+            "ねこ",
+            "いぬ",
+            "ゆう"
+          ],
+          "accepted": [
+            0,
+            2
+          ],
+          "note": "Cách đọc: いぬ。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-1-013",
+          "n": 13,
+          "prompt": "夕方",
+          "options": [
+            "ゆうがた",
+            "ゆがた",
+            "ゆうかた",
+            "ゆうほう"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: ゆうがた。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-1-014",
+          "n": 14,
+          "prompt": "音楽",
+          "options": [
+            "おんがく",
+            "おんかく",
+            "おんがっく",
+            "あんがく"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: おんがく。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-1-015",
+          "n": 15,
+          "prompt": "払う",
+          "options": [
+            "たらう",
+            "たろう",
+            "はらう",
+            "ならう"
+          ],
+          "accepted": [
+            2
+          ],
+          "note": "Cách đọc: はらう。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-1-016",
+          "n": 16,
+          "prompt": "話す",
+          "options": [
+            "はなす",
+            "はなし",
+            "はなず",
+            "はなあす"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: はなす。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-1-017",
+          "n": 17,
+          "prompt": "家族",
+          "options": [
+            "かぞく",
+            "かじょく",
+            "だぞく",
+            "かじょく"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: かぞく。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-1-018",
+          "n": 18,
+          "prompt": "出かける",
+          "options": [
+            "でかける",
+            "でがける",
+            "でがける",
+            "だかげる"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: でかける。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-1-019",
+          "n": 19,
+          "prompt": "季節",
+          "options": [
+            "きせつ",
+            "きぜつ",
+            "きぎつ",
+            "けせつ"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: きせつ。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-1-020",
+          "n": 20,
+          "prompt": "春",
+          "options": [
+            "はる",
+            "なつ",
+            "あき",
+            "ふゆ"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: はる。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        }
+      ]
+    },
+    {
+      "id": "kanji-1-1-2",
+      "position": 2,
+      "title": "Kanji 1.1 · Đề 2",
+      "questions": [
+        {
+          "id": "jft-k-1-1-021",
+          "n": 21,
+          "prompt": "夏",
+          "options": [
+            "なつ",
+            "はる",
+            "あき",
+            "ふゆ"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: なつ。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-1-022",
+          "n": 22,
+          "prompt": "秋",
+          "options": [
+            "あき",
+            "はる",
+            "なつ",
+            "ふゆ"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: あき。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-1-023",
+          "n": 23,
+          "prompt": "冬",
+          "options": [
+            "ふゆ",
+            "はる",
+            "なつ",
+            "あき"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: ふゆ。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-1-024",
+          "n": 24,
+          "prompt": "花",
+          "options": [
+            "はな",
+            "はね",
+            "ばな",
+            "ばな"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: はな。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-1-025",
+          "n": 25,
+          "prompt": "同じ",
+          "options": [
+            "おなじ",
+            "おなし",
+            "おないじ",
+            "あなじ"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: おなじ。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-1-026",
+          "n": 26,
+          "prompt": "暑い",
+          "options": [
+            "あつい",
+            "おつい",
+            "あつ",
+            "おつい"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: あつい。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-1-027",
+          "n": 27,
+          "prompt": "寒い",
+          "options": [
+            "さむい",
+            "さむこ",
+            "さびい",
+            "せもい"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: さむい。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-1-028",
+          "n": 28,
+          "prompt": "昨日",
+          "options": [
+            "きのう",
+            "きの",
+            "きのうう",
+            "きにょう"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: きのう。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-1-029",
+          "n": 29,
+          "prompt": "明日",
+          "options": [
+            "あした",
+            "おす",
+            "あしたあ",
+            "あす"
+          ],
+          "accepted": [
+            0,
+            3
+          ],
+          "note": "あした và あす đều đúng"
+        },
+        {
+          "id": "jft-k-1-1-030",
+          "n": 30,
+          "prompt": "毎日",
+          "options": [
+            "まいにち",
+            "まいねん",
+            "まいしゅう",
+            "まいじつ"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: まいにち。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-1-031",
+          "n": 31,
+          "prompt": "今",
+          "options": [
+            "いま",
+            "こん",
+            "ま",
+            "きょ"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: いま。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-1-032",
+          "n": 32,
+          "prompt": "強い",
+          "options": [
+            "つよい",
+            "つよく",
+            "つよよい",
+            "ちょい"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: つよい。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-1-033",
+          "n": 33,
+          "prompt": "天気",
+          "options": [
+            "てんき",
+            "てんそ",
+            "てんぎ",
+            "てんけい"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: てんき。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-1-034",
+          "n": 34,
+          "prompt": "晴れ",
+          "options": [
+            "はれ",
+            "はね",
+            "ばれ",
+            "ぱれ"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: はれ。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-1-035",
+          "n": 35,
+          "prompt": "雨",
+          "options": [
+            "あめ",
+            "あま",
+            "あめめ",
+            "めめ"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: あめ。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-1-036",
+          "n": 36,
+          "prompt": "雪",
+          "options": [
+            "ゆき",
+            "ゆうき",
+            "ゆぎ",
+            "よき"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: ゆき。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-1-037",
+          "n": 37,
+          "prompt": "風",
+          "options": [
+            "かぜ",
+            "がぜ",
+            "かぜえ",
+            "かぜい"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: かぜ。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-1-038",
+          "n": 38,
+          "prompt": "町",
+          "options": [
+            "まち",
+            "みち",
+            "もち",
+            "まちい"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: まち。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-1-039",
+          "n": 39,
+          "prompt": "店",
+          "options": [
+            "みせ",
+            "てん",
+            "めせ",
+            "みぜ"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": ""
+        },
+        {
+          "id": "jft-k-1-1-040",
+          "n": 40,
+          "prompt": "食堂",
+          "options": [
+            "しょくどう",
+            "じょくどう",
+            "しょくどつ",
+            "しょくどー"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: しょくどう。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        }
+      ]
+    },
+    {
+      "id": "kanji-1-1-3",
+      "position": 3,
+      "title": "Kanji 1.1 · Đề 3",
+      "questions": [
+        {
+          "id": "jft-k-1-1-041",
+          "n": 41,
+          "prompt": "便利",
+          "options": [
+            "べんり",
+            "べんりい",
+            "ぼんり",
+            "べんりう"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: べんり。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-1-042",
+          "n": 42,
+          "prompt": "不便",
+          "options": [
+            "ふべん",
+            "ぶべん",
+            "ふべんい",
+            "ふべ"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: ふべん。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-1-043",
+          "n": 43,
+          "prompt": "静か",
+          "options": [
+            "しずか",
+            "じずか",
+            "しずが",
+            "しずがい"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: しずか。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-1-044",
+          "n": 44,
+          "prompt": "有名",
+          "options": [
+            "ゆうめい",
+            "ゆめい",
+            "ゆうめえ",
+            "ゆうべい"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: ゆうめい。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-1-045",
+          "n": 45,
+          "prompt": "多い",
+          "options": [
+            "おおい",
+            "あおい",
+            "おおいん",
+            "おおり"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: おおい。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-1-046",
+          "n": 46,
+          "prompt": "少ない",
+          "options": [
+            "すくない",
+            "ずくない",
+            "すこない",
+            "すくなない"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: すくない。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-1-047",
+          "n": 47,
+          "prompt": "遠い",
+          "options": [
+            "とおい",
+            "とい",
+            "どおい",
+            "とお"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: とおい。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-1-048",
+          "n": 48,
+          "prompt": "社員",
+          "options": [
+            "しゃいん",
+            "ぜんじゃ",
+            "しんじゃ",
+            "じんしゃ"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: しゃいん。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-1-049",
+          "n": 49,
+          "prompt": "道",
+          "options": [
+            "みち",
+            "どう",
+            "まち",
+            "ど"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": ""
+        },
+        {
+          "id": "jft-k-1-1-050",
+          "n": 50,
+          "prompt": "公園",
+          "options": [
+            "こうえん",
+            "こえん",
+            "ごうえん",
+            "こういん"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: こうえん。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-1-051",
+          "n": 51,
+          "prompt": "お寺",
+          "options": [
+            "おてら",
+            "お寺ら",
+            "おてらん",
+            "おちらん"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: おてら。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-1-052",
+          "n": 52,
+          "prompt": "みず",
+          "options": [
+            "みず",
+            "ひだり",
+            "みぎ",
+            "う"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: みず。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-1-053",
+          "n": 53,
+          "prompt": "近く",
+          "options": [
+            "ちかく",
+            "ちがく",
+            "ちかくつ",
+            "ちがくつ"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: ちかく。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-1-054",
+          "n": 54,
+          "prompt": "送る",
+          "options": [
+            "おくる",
+            "おぐる",
+            "おくろ",
+            "おくら"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: おくる。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-1-055",
+          "n": 55,
+          "prompt": "銀行",
+          "options": [
+            "ぎんこう",
+            "ぎんごう",
+            "ぎんこ",
+            "げんこう"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: ぎんこう。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-1-056",
+          "n": 56,
+          "prompt": "時間",
+          "options": [
+            "じかん",
+            "じがん",
+            "じかんん",
+            "じけん"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: じかん。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-1-057",
+          "n": 57,
+          "prompt": "電車",
+          "options": [
+            "でんしゃ",
+            "てんしゃ",
+            "でんさ",
+            "でんじゃ"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: でんしゃ。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-1-058",
+          "n": 58,
+          "prompt": "場所",
+          "options": [
+            "ばしょ",
+            "ばよしょ",
+            "ばしよう",
+            "ばしょよ"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: ばしょ。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-1-059",
+          "n": 59,
+          "prompt": "駅",
+          "options": [
+            "えき",
+            "うき",
+            "えぎ",
+            "えきい"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: えき。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-1-060",
+          "n": 60,
+          "prompt": "夕方",
+          "options": [
+            "ゆうがた",
+            "ううがた",
+            "ゆがた",
+            "ゆうかた"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: ゆうがた。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        }
+      ]
+    },
+    {
+      "id": "kanji-1-1-4",
+      "position": 4,
+      "title": "Kanji 1.1 · Đề 4",
+      "questions": [
+        {
+          "id": "jft-k-1-1-061",
+          "n": 61,
+          "prompt": "止まる",
+          "options": [
+            "とまる",
+            "とどまる",
+            "こまる",
+            "とめる"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": ""
+        },
+        {
+          "id": "jft-k-1-1-062",
+          "n": 62,
+          "prompt": "着く",
+          "options": [
+            "つく",
+            "きく",
+            "おく",
+            "づく"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: つく。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-1-063",
+          "n": 63,
+          "prompt": "急ぐ",
+          "options": [
+            "いそぐ",
+            "いそく",
+            "いそい",
+            "いそご"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: いそぐ。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-1-064",
+          "n": 64,
+          "prompt": "受付",
+          "options": [
+            "うけつけ",
+            "うけづけ",
+            "おけつけ",
+            "うけつげ"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: うけつけ。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-1-065",
+          "n": 65,
+          "prompt": "円",
+          "options": [
+            "えん",
+            "ほん",
+            "まん",
+            "かど"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: えん。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-1-066",
+          "n": 66,
+          "prompt": "博物館",
+          "options": [
+            "はくぶつかん",
+            "ばくぶつかん",
+            "はくぶつがん",
+            "ばくぶつこう"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: はくぶつかん。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-1-067",
+          "n": 67,
+          "prompt": "動物園",
+          "options": [
+            "どうぶつえん",
+            "どうぶつえ",
+            "どうぶえん",
+            "どうぶつちん"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: どうぶつえん。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-1-068",
+          "n": 68,
+          "prompt": "試合",
+          "options": [
+            "しあい",
+            "じあい",
+            "しあ",
+            "しあう"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: しあい。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-1-069",
+          "n": 69,
+          "prompt": "食事",
+          "options": [
+            "しょくじ",
+            "じょくじ",
+            "しょくし",
+            "しょくぜ"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: しょくじ。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-1-070",
+          "n": 70,
+          "prompt": "お金",
+          "options": [
+            "おかね",
+            "おがね",
+            "かな",
+            "おかねえ"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: おかね。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-1-071",
+          "n": 71,
+          "prompt": "楽しい",
+          "options": [
+            "たのしい",
+            "たのじい",
+            "たのしいい",
+            "だのしい"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: たのしい。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-1-072",
+          "n": 72,
+          "prompt": "〜店",
+          "options": [
+            "〜でん",
+            "〜てん",
+            "〜みせ",
+            "〜めん"
+          ],
+          "accepted": [
+            1
+          ],
+          "note": "Cách đọc: 〜てん。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-1-073",
+          "n": 73,
+          "prompt": "難しい",
+          "options": [
+            "むずかしい",
+            "むすかしい",
+            "むずがしい",
+            "もずかしい"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: むずかしい。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-1-074",
+          "n": 74,
+          "prompt": "登る",
+          "options": [
+            "のぼる",
+            "あがる",
+            "どぼる",
+            "のほる"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: のぼる。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-1-075",
+          "n": 75,
+          "prompt": "練習",
+          "options": [
+            "れんしゅう",
+            "れんしゅ",
+            "れんじゅう",
+            "ぜんしゅう"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: れんしゅう。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-1-076",
+          "n": 76,
+          "prompt": "漢字",
+          "options": [
+            "かんじ",
+            "かんせ",
+            "かんじい",
+            "かんし"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: かんじ。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-1-077",
+          "n": 77,
+          "prompt": "大学",
+          "options": [
+            "だいがく",
+            "たいがく",
+            "だいかく",
+            "だいこく"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: だいがく。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-1-078",
+          "n": 78,
+          "prompt": "高校",
+          "options": [
+            "こうこう",
+            "ここう",
+            "ごうこう",
+            "こうどう"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: こうこう。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-1-079",
+          "n": 79,
+          "prompt": "説明する",
+          "options": [
+            "せつめいする",
+            "せつめする",
+            "ぜつめいする",
+            "しょうめいする"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: せつめいする。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-1-080",
+          "n": 80,
+          "prompt": "無料",
+          "options": [
+            "むりょう",
+            "むりょく",
+            "もりょう",
+            "ぶりょう"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: むりょう。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        }
+      ]
+    },
+    {
+      "id": "kanji-1-1-5",
+      "position": 5,
+      "title": "Kanji 1.1 · Đề 5",
+      "questions": [
+        {
+          "id": "jft-k-1-1-081",
+          "n": 81,
+          "prompt": "言う",
+          "options": [
+            "いう",
+            "おう",
+            "い",
+            "ゆう"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: いう。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-1-082",
+          "n": 82,
+          "prompt": "書く",
+          "options": [
+            "かく",
+            "まく",
+            "く",
+            "ぼく"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: かく。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-1-083",
+          "n": 83,
+          "prompt": "貸す",
+          "options": [
+            "かす",
+            "かえす",
+            "けす",
+            "がす"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: かす。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-1-084",
+          "n": 84,
+          "prompt": "教える",
+          "options": [
+            "おしえる",
+            "おしえ",
+            "おぜえる",
+            "あしえる"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: おしえる。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-1-085",
+          "n": 85,
+          "prompt": "午前",
+          "options": [
+            "ごぜん",
+            "こぜん",
+            "ごぜね",
+            "でぜ"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: ごぜん。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-1-086",
+          "n": 86,
+          "prompt": "午後",
+          "options": [
+            "ごご",
+            "こご",
+            "ごこ",
+            "ごごう"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: ごご。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-1-087",
+          "n": 87,
+          "prompt": "先生",
+          "options": [
+            "せんせい",
+            "せんせ",
+            "ぜんせい",
+            "でんせい"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: せんせい。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-1-088",
+          "n": 88,
+          "prompt": "教科書",
+          "options": [
+            "きょうかしょ",
+            "きょかしょ",
+            "きょうかじょ",
+            "きょうかしょ"
+          ],
+          "accepted": [
+            0,
+            3
+          ],
+          "note": "Cách đọc: きょうかしょ。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-1-089",
+          "n": 89,
+          "prompt": "教室",
+          "options": [
+            "きょうしつ",
+            "きょしつ",
+            "きょうじつ",
+            "ぎょうしつ"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: きょうしつ。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-1-090",
+          "n": 90,
+          "prompt": "全部",
+          "options": [
+            "ぜんぶ",
+            "せんぶ",
+            "ぜんぶ",
+            "ぜんぷん"
+          ],
+          "accepted": [
+            0,
+            2
+          ],
+          "note": "Cách đọc: ぜんぶ。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-1-091",
+          "n": 91,
+          "prompt": "〜回",
+          "options": [
+            "〜かい",
+            "〜がい",
+            "〜まい",
+            "〜さい"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: 〜かい。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-1-092",
+          "n": 92,
+          "prompt": "参加する",
+          "options": [
+            "さんかする",
+            "ざんかする",
+            "しんかする",
+            "さんがする"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: さんかする。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-1-093",
+          "n": 93,
+          "prompt": "用意する",
+          "options": [
+            "よういする",
+            "よいする",
+            "じょういする",
+            "ゆういする"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: よういする。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-1-094",
+          "n": 94,
+          "prompt": "飲み物",
+          "options": [
+            "のみもの",
+            "のみも",
+            "のみぼの",
+            "のみもん"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: のみもの。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-1-095",
+          "n": 95,
+          "prompt": "牛肉",
+          "options": [
+            "ぎゅうにく",
+            "きゅうにく",
+            "ぎゅにく",
+            "ぎゅうにき"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: ぎゅうにく。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-1-096",
+          "n": 96,
+          "prompt": "豚肉",
+          "options": [
+            "ぶたにく",
+            "ふたにく",
+            "ぶだにく",
+            "ぶたにき"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: ぶたにく。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-1-097",
+          "n": 97,
+          "prompt": "持って行く",
+          "options": [
+            "もっていく",
+            "もちいく",
+            "もていく",
+            "まっていく"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: もっていく。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-1-098",
+          "n": 98,
+          "prompt": "お茶",
+          "options": [
+            "おちゃ",
+            "おじゃ",
+            "おざ",
+            "おち"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: おちゃ。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        }
+      ]
+    },
+    {
+      "id": "kanji-1-2-1",
+      "position": 6,
+      "title": "Kanji 1.2 · Đề 1",
+      "questions": [
+        {
+          "id": "jft-k-1-2-001",
+          "n": 1,
+          "prompt": "お酒",
+          "options": [
+            "おさけ",
+            "おさげ",
+            "おさけい",
+            "おしゃけ"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: おさけ。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-2-002",
+          "n": 2,
+          "prompt": "材料",
+          "options": [
+            "さいりょう",
+            "さいりょう",
+            "ざいりょう",
+            "さいりょ"
+          ],
+          "accepted": [
+            2
+          ],
+          "note": "Cách đọc: ざいりょう。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-2-003",
+          "n": 3,
+          "prompt": "野菜",
+          "options": [
+            "やさい",
+            "やさしい",
+            "じさい",
+            "よさい"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: やさい。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-2-004",
+          "n": 4,
+          "prompt": "皿",
+          "options": [
+            "さら",
+            "ざら",
+            "しお",
+            "はら"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: さら。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-2-005",
+          "n": 5,
+          "prompt": "売る",
+          "options": [
+            "うる",
+            "おる",
+            "きる",
+            "する"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: うる。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-2-006",
+          "n": 6,
+          "prompt": "料理",
+          "options": [
+            "りょうり",
+            "りょり",
+            "しょうり",
+            "りょうりい"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: りょうり。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-2-007",
+          "n": 7,
+          "prompt": "調理方法",
+          "options": [
+            "ちょうりほうほう",
+            "ちょうりほうほ",
+            "しょうりほうほう",
+            "ちょうりほほう"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: ちょうりほうほう。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-2-008",
+          "n": 8,
+          "prompt": "少し",
+          "options": [
+            "すこし",
+            "すこしい",
+            "すごい",
+            "すくし"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: すこし。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-2-009",
+          "n": 9,
+          "prompt": "卵",
+          "options": [
+            "たまご",
+            "だまご",
+            "たまこ",
+            "たまごう"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: たまご。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-2-010",
+          "n": 10,
+          "prompt": "お湯",
+          "options": [
+            "おゆ",
+            "よく",
+            "ゆ",
+            "あゆ"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: おゆ。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-2-011",
+          "n": 11,
+          "prompt": "味",
+          "options": [
+            "あじ",
+            "あし",
+            "しじ",
+            "あじい"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: あじ。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-2-012",
+          "n": 12,
+          "prompt": "甘い",
+          "options": [
+            "あまい",
+            "みみ",
+            "うまい",
+            "からい"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: あまい。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-2-013",
+          "n": 13,
+          "prompt": "辛い",
+          "options": [
+            "からい",
+            "がらい",
+            "あまい",
+            "づらい"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": ""
+        },
+        {
+          "id": "jft-k-1-2-014",
+          "n": 14,
+          "prompt": "苦手（な）",
+          "options": [
+            "にがて",
+            "にかて",
+            "にがで",
+            "みがて"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: にがて。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-2-015",
+          "n": 15,
+          "prompt": "電気",
+          "options": [
+            "でんき",
+            "てんき",
+            "でんぎ",
+            "でんけい"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: でんき。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-2-016",
+          "n": 16,
+          "prompt": "音",
+          "options": [
+            "おと",
+            "おど",
+            "お",
+            "ね"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": ""
+        },
+        {
+          "id": "jft-k-1-2-017",
+          "n": 17,
+          "prompt": "動く",
+          "options": [
+            "うごく",
+            "おそく",
+            "こうさ",
+            "うごぐ"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: うごく。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-2-018",
+          "n": 18,
+          "prompt": "都合",
+          "options": [
+            "つごう",
+            "つこ",
+            "づごう",
+            "つごぅ"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: つごう。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-2-019",
+          "n": 19,
+          "prompt": "数字",
+          "options": [
+            "すうじ",
+            "ずじ",
+            "ずうじ",
+            "ずうし"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: すうじ。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-2-020",
+          "n": 20,
+          "prompt": "コピー機",
+          "options": [
+            "こぴーき",
+            "こーぎ",
+            "こぴも",
+            "こびーき"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: こぴーき。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        }
+      ]
+    },
+    {
+      "id": "kanji-1-2-2",
+      "position": 7,
+      "title": "Kanji 1.2 · Đề 2",
+      "questions": [
+        {
+          "id": "jft-k-1-2-021",
+          "n": 21,
+          "prompt": "机",
+          "options": [
+            "つくえ",
+            "つくいん",
+            "つぐえ",
+            "くつえ"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: つくえ。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-2-022",
+          "n": 22,
+          "prompt": "悪い",
+          "options": [
+            "わるい",
+            "わる",
+            "おるい",
+            "わるいい"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: わるい。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-2-023",
+          "n": 23,
+          "prompt": "使う",
+          "options": [
+            "つかう",
+            "つきう",
+            "つこう",
+            "づかう"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: つかう。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-2-024",
+          "n": 24,
+          "prompt": "終わる",
+          "options": [
+            "おわる",
+            "おわ",
+            "あわる",
+            "わわるる"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: おわる。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-2-025",
+          "n": 25,
+          "prompt": "お願いします",
+          "options": [
+            "おねがいします",
+            "おねがします",
+            "あねがいします",
+            "おねがいじます"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: おねがいします。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-2-026",
+          "n": 26,
+          "prompt": "用事",
+          "options": [
+            "ようじ",
+            "よじ",
+            "ゆうじ",
+            "ようし"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: ようじ。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-2-027",
+          "n": 27,
+          "prompt": "連絡先",
+          "options": [
+            "れんらくさき",
+            "ねんらくさき",
+            "れんらふく",
+            "ぜんらくさき"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: れんらくさき。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-2-028",
+          "n": 28,
+          "prompt": "氏名",
+          "options": [
+            "しめい",
+            "しめ",
+            "じめい",
+            "しんめい"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: しめい。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-2-029",
+          "n": 29,
+          "prompt": "理由",
+          "options": [
+            "りゆう",
+            "りゆ",
+            "りゅう",
+            "じゅう"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: りゆう。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-2-030",
+          "n": 30,
+          "prompt": "別",
+          "options": [
+            "べつ",
+            "べつに",
+            "べっ",
+            "べつに"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: べつ。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-2-031",
+          "n": 31,
+          "prompt": "早く",
+          "options": [
+            "はやく",
+            "ばやく",
+            "おやく",
+            "はやい"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: はやく。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-2-032",
+          "n": 32,
+          "prompt": "吸う",
+          "options": [
+            "すう",
+            "そ",
+            "そう",
+            "ずう"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: すう。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-2-033",
+          "n": 33,
+          "prompt": "取る",
+          "options": [
+            "とる",
+            "どる",
+            "てる",
+            "とどる"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: とる。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-2-034",
+          "n": 34,
+          "prompt": "帰る",
+          "options": [
+            "かえる",
+            "かいる",
+            "かえるる",
+            "がえる"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: かえる。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-2-035",
+          "n": 35,
+          "prompt": "伝える",
+          "options": [
+            "つたえる",
+            "つだえる",
+            "すだえる",
+            "つたえ"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: つたえる。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-2-036",
+          "n": 36,
+          "prompt": "病気",
+          "options": [
+            "びょうき",
+            "びょうぎ",
+            "びょうさ",
+            "ひょうき"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: びょうき。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-2-037",
+          "n": 37,
+          "prompt": "住所",
+          "options": [
+            "じゅうしょ",
+            "じゅしょく",
+            "じゅうじょ",
+            "しゅうしょ"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: じゅうしょ。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-2-038",
+          "n": 38,
+          "prompt": "熱",
+          "options": [
+            "ねつ",
+            "ねっつ",
+            "てつ",
+            "れつ"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: ねつ。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-2-039",
+          "n": 39,
+          "prompt": "薬",
+          "options": [
+            "くすり",
+            "ぐすり",
+            "ぐすり",
+            "くす"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: くすり。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-2-040",
+          "n": 40,
+          "prompt": "病院",
+          "options": [
+            "びょういん",
+            "びょうえん",
+            "びょおいん",
+            "びょいん"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: びょういん。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        }
+      ]
+    },
+    {
+      "id": "kanji-1-2-3",
+      "position": 8,
+      "title": "Kanji 1.2 · Đề 3",
+      "questions": [
+        {
+          "id": "jft-k-1-2-041",
+          "n": 41,
+          "prompt": "医者",
+          "options": [
+            "いしゃ",
+            "いじゃ",
+            "いさ",
+            "いっしゃ"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: いしゃ。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-2-042",
+          "n": 42,
+          "prompt": "〜才",
+          "options": [
+            "さい",
+            "ざい",
+            "せい",
+            "ぞい"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: さい。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-2-043",
+          "n": 43,
+          "prompt": "痛い",
+          "options": [
+            "いたい",
+            "いたじい",
+            "いたい",
+            "おたい"
+          ],
+          "accepted": [
+            0,
+            2
+          ],
+          "note": "Cách đọc: いたい。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-2-044",
+          "n": 44,
+          "prompt": "眠い",
+          "options": [
+            "ねむい",
+            "ねむ",
+            "めむい",
+            "ねまい"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: ねむい。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-2-045",
+          "n": 45,
+          "prompt": "寝る",
+          "options": [
+            "ねる",
+            "ぬる",
+            "める",
+            "ねろる"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: ねる。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-2-046",
+          "n": 46,
+          "prompt": "退院する",
+          "options": [
+            "たいいんする",
+            "だいいんする",
+            "たいいんすろ",
+            "たいにんする"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: たいいんする。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-2-047",
+          "n": 47,
+          "prompt": "体",
+          "options": [
+            "からだ",
+            "からた",
+            "がらだ",
+            "からた"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: からだ。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-2-048",
+          "n": 48,
+          "prompt": "顔",
+          "options": [
+            "かお",
+            "がお",
+            "がおう",
+            "かおん"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: かお。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-2-049",
+          "n": 49,
+          "prompt": "目",
+          "options": [
+            "め",
+            "み",
+            "に",
+            "も"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: め。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-2-050",
+          "n": 50,
+          "prompt": "耳",
+          "options": [
+            "みみ",
+            "みみい",
+            "ぴび",
+            "みび"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: みみ。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-2-051",
+          "n": 51,
+          "prompt": "頭",
+          "options": [
+            "あたま",
+            "あだま",
+            "あたまあ",
+            "あたまん"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: あたま。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-2-052",
+          "n": 52,
+          "prompt": "足",
+          "options": [
+            "あし",
+            "おし",
+            "はし",
+            "あじ"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: あし。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-2-053",
+          "n": 53,
+          "prompt": "手",
+          "options": [
+            "て",
+            "で",
+            "た",
+            "け"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: て。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-2-054",
+          "n": 54,
+          "prompt": "口",
+          "options": [
+            "くち",
+            "ぐち",
+            "こ",
+            "くちい"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: くち。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-2-055",
+          "n": 55,
+          "prompt": "起きる",
+          "options": [
+            "おきる",
+            "あきる",
+            "おきるる",
+            "おぎる"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: おきる。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-2-056",
+          "n": 56,
+          "prompt": "歩く",
+          "options": [
+            "あるく",
+            "はるく",
+            "あるき",
+            "あるぐ"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: あるく。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-2-057",
+          "n": 57,
+          "prompt": "走る",
+          "options": [
+            "はしる",
+            "ばしる",
+            "はじる",
+            "はしるる"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: はしる。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-2-058",
+          "n": 58,
+          "prompt": "運動する",
+          "options": [
+            "うんどうする",
+            "うんとうする",
+            "えんどうする",
+            "うんどう"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: うんどうする。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-2-059",
+          "n": 59,
+          "prompt": "男",
+          "options": [
+            "おとこ",
+            "おとこし",
+            "おとこと",
+            "いちうと"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: おとこ。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-2-060",
+          "n": 60,
+          "prompt": "お兄さん",
+          "options": [
+            "おにいさん",
+            "おねえさん",
+            "おにさん",
+            "おにいぎさん"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: おにいさん。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        }
+      ]
+    },
+    {
+      "id": "kanji-1-2-4",
+      "position": 9,
+      "title": "Kanji 1.2 · Đề 4",
+      "questions": [
+        {
+          "id": "jft-k-1-2-061",
+          "n": 61,
+          "prompt": "姉",
+          "options": [
+            "あね",
+            "あにこ",
+            "いもうと",
+            "おとうと"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: あね。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-2-062",
+          "n": 62,
+          "prompt": "お姉さん",
+          "options": [
+            "おねえさん",
+            "おにいさん",
+            "おねえざん",
+            "おねねさん"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: おねえさん。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-2-063",
+          "n": 63,
+          "prompt": "弟",
+          "options": [
+            "おとうと",
+            "いもうと",
+            "あに",
+            "あね"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: おとうと。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-2-064",
+          "n": 64,
+          "prompt": "妹",
+          "options": [
+            "いもうと",
+            "おとうと",
+            "あね",
+            "あに"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: いもうと。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-2-065",
+          "n": 65,
+          "prompt": "夫",
+          "options": [
+            "おっと",
+            "おと",
+            "つま",
+            "おっとお"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: おっと。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-2-066",
+          "n": 66,
+          "prompt": "妻",
+          "options": [
+            "つま",
+            "おっと",
+            "すま",
+            "づま"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: つま。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-2-067",
+          "n": 67,
+          "prompt": "両親",
+          "options": [
+            "りょうしん",
+            "りょしん",
+            "りょうじん",
+            "じょうしん"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: りょうしん。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-2-068",
+          "n": 68,
+          "prompt": "お父さん",
+          "options": [
+            "おとうさん",
+            "おかあさん",
+            "おじさん",
+            "おとさん"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: おとうさん。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-2-069",
+          "n": 69,
+          "prompt": "お母さん",
+          "options": [
+            "おかあさん",
+            "おとうさん",
+            "おかさん",
+            "おかあざん"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: おかあさん。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-2-070",
+          "n": 70,
+          "prompt": "男の子",
+          "options": [
+            "おとこのこ",
+            "おんなのこ",
+            "おとこの",
+            "おとこのこお"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: おとこのこ。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-2-071",
+          "n": 71,
+          "prompt": "女の子",
+          "options": [
+            "おんなのこ",
+            "おとこのこ",
+            "おんなの",
+            "おんなのこお"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: おんなのこ。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-2-072",
+          "n": 72,
+          "prompt": "お祝い",
+          "options": [
+            "おいわい",
+            "おいわ",
+            "おいわり",
+            "あいわい"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: おいわい。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-2-073",
+          "n": 73,
+          "prompt": "誕生日",
+          "options": [
+            "たんじょうび",
+            "たんじょび",
+            "だんじょうび",
+            "たんじょうぴ"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: たんじょうび。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-2-074",
+          "n": 74,
+          "prompt": "結婚",
+          "options": [
+            "けっこん",
+            "けこん",
+            "げっこん",
+            "けっこう"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: けっこん。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-2-075",
+          "n": 75,
+          "prompt": "時計",
+          "options": [
+            "とけい",
+            "とけ",
+            "どけい",
+            "とっけい"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: とけい。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-2-076",
+          "n": 76,
+          "prompt": "幸せ（な）",
+          "options": [
+            "しあわせ",
+            "しあわせで",
+            "ちあわせ",
+            "しあわせえ"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: しあわせ。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-2-077",
+          "n": 77,
+          "prompt": "思う",
+          "options": [
+            "おもう",
+            "おも",
+            "おもうう",
+            "あもう"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: おもう。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-2-078",
+          "n": 78,
+          "prompt": "選ぶ",
+          "options": [
+            "えらぶ",
+            "えらむ",
+            "えうぶ",
+            "えらぷ"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: えらぶ。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-2-079",
+          "n": 79,
+          "prompt": "合格する",
+          "options": [
+            "ごうかくする",
+            "ごうがくする",
+            "ごかくする",
+            "ごうかくる"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: ごうかくする。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-1-2-080",
+          "n": 80,
+          "prompt": "生まれる",
+          "options": [
+            "うまれる",
+            "うまれ",
+            "おまれる",
+            "うまれえる"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: うまれる。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        }
+      ]
+    },
+    {
+      "id": "kanji-2-1-1",
+      "position": 10,
+      "title": "Kanji 2.1 · Đề 1",
+      "questions": [
+        {
+          "id": "jft-k-2-1-001",
+          "n": 1,
+          "prompt": "意味",
+          "options": [
+            "いみ",
+            "いき",
+            "いみん",
+            "いめ"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: いみ。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-1-002",
+          "n": 2,
+          "prompt": "海",
+          "options": [
+            "まわ",
+            "あみ",
+            "うみ",
+            "いみ"
+          ],
+          "accepted": [
+            2
+          ],
+          "note": "Cách đọc: うみ。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-1-003",
+          "n": 3,
+          "prompt": "島",
+          "options": [
+            "はやし",
+            "とう",
+            "しま",
+            "やま"
+          ],
+          "accepted": [
+            2
+          ],
+          "note": "Cách đọc: しま。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-1-004",
+          "n": 4,
+          "prompt": "森",
+          "options": [
+            "はやし",
+            "き",
+            "もり",
+            "もりん"
+          ],
+          "accepted": [
+            2
+          ],
+          "note": "Cách đọc: もり。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-1-005",
+          "n": 5,
+          "prompt": "客様",
+          "options": [
+            "かく",
+            "きゃくさま",
+            "ぎゃく",
+            "きゃくさん"
+          ],
+          "accepted": [
+            1
+          ],
+          "note": "Cách đọc: きゃくさま。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-1-006",
+          "n": 6,
+          "prompt": "経験",
+          "options": [
+            "けいげん",
+            "けけん",
+            "けいせん",
+            "けいけん"
+          ],
+          "accepted": [
+            3
+          ],
+          "note": "Cách đọc: けいけん。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-1-007",
+          "n": 7,
+          "prompt": "上手",
+          "options": [
+            "じょうず",
+            "しょうず",
+            "じまず",
+            "じょうす"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: じょうず。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-1-008",
+          "n": 8,
+          "prompt": "明るい",
+          "options": [
+            "あかるい",
+            "あけるい",
+            "あかろい",
+            "おかるい"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: あかるい。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-1-009",
+          "n": 9,
+          "prompt": "歌手",
+          "options": [
+            "かしゅ",
+            "かすで",
+            "がいじゅ",
+            "かいじゅ"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: かしゅ。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-1-010",
+          "n": 10,
+          "prompt": "写真",
+          "options": [
+            "しゃんしん",
+            "さんしん",
+            "しゃしん",
+            "じゃんしん"
+          ],
+          "accepted": [
+            2
+          ],
+          "note": "Cách đọc: しゃしん。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-1-011",
+          "n": 11,
+          "prompt": "長い",
+          "options": [
+            "ながい",
+            "ながいん",
+            "たかい",
+            "みじかい"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: ながい。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-1-012",
+          "n": 12,
+          "prompt": "短い",
+          "options": [
+            "みじい",
+            "みじかい",
+            "たかい",
+            "ひくい"
+          ],
+          "accepted": [
+            1
+          ],
+          "note": "Cách đọc: みじかい。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-1-013",
+          "n": 13,
+          "prompt": "会計",
+          "options": [
+            "かいげ",
+            "かいけい",
+            "がいけい",
+            "かいけけ"
+          ],
+          "accepted": [
+            1
+          ],
+          "note": "Cách đọc: かいけい。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-1-014",
+          "n": 14,
+          "prompt": "電話番号",
+          "options": [
+            "でんわばんご",
+            "でんわばこ",
+            "でんわばんごう",
+            "でんわはんごう"
+          ],
+          "accepted": [
+            2
+          ],
+          "note": "Cách đọc: でんわばんごう。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-1-015",
+          "n": 15,
+          "prompt": "牛乳",
+          "options": [
+            "ぎゅうにゅ",
+            "ぎゅうにゅう",
+            "きゅうにゅう",
+            "ぎゅうにょ"
+          ],
+          "accepted": [
+            1
+          ],
+          "note": "Cách đọc: ぎゅうにゅう。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-1-016",
+          "n": 16,
+          "prompt": "自由",
+          "options": [
+            "じゆう",
+            "じゆ",
+            "じゅう",
+            "じじゅ"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: じゆう。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-1-017",
+          "n": 17,
+          "prompt": "注文",
+          "options": [
+            "ちゅうもん",
+            "ちゅもん",
+            "じゅうもん",
+            "ちゅうぶん"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: ちゅうもん。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-1-018",
+          "n": 18,
+          "prompt": "予約",
+          "options": [
+            "やく",
+            "ゆやく",
+            "よやく",
+            "よあく"
+          ],
+          "accepted": [
+            2
+          ],
+          "note": "Cách đọc: よやく。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-1-019",
+          "n": 19,
+          "prompt": "人数",
+          "options": [
+            "〜にんずう",
+            "〜ぎさん",
+            "〜にんず",
+            "〜うち"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: 〜にんずう。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-1-020",
+          "n": 20,
+          "prompt": "禁煙",
+          "options": [
+            "きんえん",
+            "けんえん",
+            "きんねん",
+            "ぎんえん"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: きんえん。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        }
+      ]
+    },
+    {
+      "id": "kanji-2-1-2",
+      "position": 11,
+      "title": "Kanji 2.1 · Đề 2",
+      "questions": [
+        {
+          "id": "jft-k-2-1-021",
+          "n": 21,
+          "prompt": "満足",
+          "options": [
+            "まんぞく",
+            "まんえく",
+            "ばんぞく",
+            "めんぞく"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: まんぞく。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-1-022",
+          "n": 22,
+          "prompt": "塩",
+          "options": [
+            "さとう",
+            "しお",
+            "しょう",
+            "あぶら"
+          ],
+          "accepted": [
+            1
+          ],
+          "note": "Cách đọc: しお。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-1-023",
+          "n": 23,
+          "prompt": "油",
+          "options": [
+            "あぶら",
+            "おぶら",
+            "しお",
+            "みず"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: あぶら。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-1-024",
+          "n": 24,
+          "prompt": "用意",
+          "options": [
+            "ようい",
+            "よいい",
+            "りょう",
+            "じょう"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: ようい。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-1-025",
+          "n": 25,
+          "prompt": "一緒に",
+          "options": [
+            "いっそうに",
+            "いそう",
+            "いっしょに",
+            "いっさ"
+          ],
+          "accepted": [
+            2
+          ],
+          "note": "Cách đọc: いっしょに。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-1-026",
+          "n": 26,
+          "prompt": "焼く",
+          "options": [
+            "たく",
+            "やく",
+            "ぎく",
+            "いく"
+          ],
+          "accepted": [
+            1
+          ],
+          "note": "Cách đọc: やく。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-1-027",
+          "n": 27,
+          "prompt": "出発する",
+          "options": [
+            "しゅぱつする",
+            "しゅっぱする",
+            "しゅっぱつする",
+            "じゅっぱつする"
+          ],
+          "accepted": [
+            2
+          ],
+          "note": "Cách đọc: しゅっぱつする。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-1-028",
+          "n": 28,
+          "prompt": "計画",
+          "options": [
+            "けいかく",
+            "けがく",
+            "けいかっか",
+            "げいかく"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: けいかく。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-1-029",
+          "n": 29,
+          "prompt": "旅館",
+          "options": [
+            "りょかん",
+            "りょかん",
+            "りょうかん",
+            "ろかん"
+          ],
+          "accepted": [
+            0,
+            1
+          ],
+          "note": "Cách đọc: りょかん。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-1-030",
+          "n": 30,
+          "prompt": "自然",
+          "options": [
+            "しぜん",
+            "じぜん",
+            "しぜん",
+            "しぜ"
+          ],
+          "accepted": [
+            0,
+            2
+          ],
+          "note": "Cách đọc: しぜん。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-1-031",
+          "n": 31,
+          "prompt": "自転車",
+          "options": [
+            "じてんしゃ",
+            "してんしゃ",
+            "じでんしゃ",
+            "じてんき"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: じてんしゃ。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-1-032",
+          "n": 32,
+          "prompt": "交通",
+          "options": [
+            "こうつう",
+            "こうつ",
+            "こつう",
+            "きょうつう"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: こうつう。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-1-033",
+          "n": 33,
+          "prompt": "船",
+          "options": [
+            "ふね",
+            "ふねん",
+            "ふうね",
+            "ぶね"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: ふね。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-1-034",
+          "n": 34,
+          "prompt": "週末",
+          "options": [
+            "しゅまつ",
+            "しゅうまつ",
+            "じゅうまつ",
+            "じゅうまず"
+          ],
+          "accepted": [
+            1
+          ],
+          "note": "Cách đọc: しゅうまつ。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-1-035",
+          "n": 35,
+          "prompt": "到着する",
+          "options": [
+            "とうちゃくする",
+            "どちゃくする",
+            "とちゃくする",
+            "とうじゃくする"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: とうちゃくする。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-1-036",
+          "n": 36,
+          "prompt": "運転",
+          "options": [
+            "うんてん",
+            "うんでん",
+            "えんてん",
+            "うんぜん"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: うんてん。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-1-037",
+          "n": 37,
+          "prompt": "事故",
+          "options": [
+            "じこ",
+            "しこ",
+            "じご",
+            "ずこ"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: じこ。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-1-038",
+          "n": 38,
+          "prompt": "故障",
+          "options": [
+            "こじょう",
+            "ごしょう",
+            "こしょう",
+            "ごぞう"
+          ],
+          "accepted": [
+            2
+          ],
+          "note": "Cách đọc: こしょう。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-1-039",
+          "n": 39,
+          "prompt": "指定席",
+          "options": [
+            "していせき",
+            "していせきさ",
+            "じせいせき",
+            "していせく"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: していせき。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-1-040",
+          "n": 40,
+          "prompt": "空",
+          "options": [
+            "そら",
+            "うみ",
+            "くも",
+            "やま"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: そら。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        }
+      ]
+    },
+    {
+      "id": "kanji-2-1-3",
+      "position": 12,
+      "title": "Kanji 2.1 · Đề 3",
+      "questions": [
+        {
+          "id": "jft-k-2-1-041",
+          "n": 41,
+          "prompt": "泳ぐ",
+          "options": [
+            "およぐ",
+            "およく",
+            "およんぐ",
+            "あよぐ"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: およぐ。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-1-042",
+          "n": 42,
+          "prompt": "お知らせ",
+          "options": [
+            "おしらせ",
+            "おちうせ",
+            "おしうぜ",
+            "おしらり"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: おしらせ。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-1-043",
+          "n": 43,
+          "prompt": "工事",
+          "options": [
+            "こうじ",
+            "ごうじ",
+            "こうし",
+            "きょうじ"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: こうじ。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-1-044",
+          "n": 44,
+          "prompt": "条件",
+          "options": [
+            "じょうけん",
+            "しょうけん",
+            "じょけん",
+            "じょうげん"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: じょうけん。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-1-045",
+          "n": 45,
+          "prompt": "以上",
+          "options": [
+            "いじよ",
+            "じょうじょう",
+            "いじょう",
+            "いしょう"
+          ],
+          "accepted": [
+            2
+          ],
+          "note": "Cách đọc: いじょう。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-1-046",
+          "n": 46,
+          "prompt": "水道",
+          "options": [
+            "ずいとう",
+            "すいとう",
+            "すいどう",
+            "さいどう"
+          ],
+          "accepted": [
+            2
+          ],
+          "note": "Cách đọc: すいどう。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-1-047",
+          "n": 47,
+          "prompt": "広場",
+          "options": [
+            "ひろば",
+            "ひろま",
+            "こうば",
+            "ひろは"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: ひろば。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-1-048",
+          "n": 48,
+          "prompt": "申し",
+          "options": [
+            "もうし",
+            "ちゃゅうし",
+            "しゃゅう",
+            "じゅうし"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: もうし。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-1-049",
+          "n": 49,
+          "prompt": "今月",
+          "options": [
+            "こんげつ",
+            "こんがつ",
+            "こんげつつ",
+            "らいげつ"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: こんげつ。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-1-050",
+          "n": 50,
+          "prompt": "禁止",
+          "options": [
+            "きんし",
+            "きし",
+            "ぎんし",
+            "けんし"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: きんし。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-1-051",
+          "n": 51,
+          "prompt": "会場",
+          "options": [
+            "かいじょう",
+            "かいぞう",
+            "かいじょ",
+            "かいじょお"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: かいじょう。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-1-052",
+          "n": 52,
+          "prompt": "体験",
+          "options": [
+            "たいけん",
+            "だいけん",
+            "たいげん",
+            "ていけん"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: たいけん。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-1-053",
+          "n": 53,
+          "prompt": "世界",
+          "options": [
+            "せかい",
+            "せかいい",
+            "ぜかい",
+            "せっかい"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: せかい。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-1-054",
+          "n": 54,
+          "prompt": "始まる",
+          "options": [
+            "はじまる",
+            "はしまる",
+            "はじめる",
+            "あじまる"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: はじまる。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-1-055",
+          "n": 55,
+          "prompt": "申し込む",
+          "options": [
+            "もしこむ",
+            "もうしこむ",
+            "もうしごむ",
+            "もじこむ"
+          ],
+          "accepted": [
+            1
+          ],
+          "note": "Cách đọc: もうしこむ。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-1-056",
+          "n": 56,
+          "prompt": "特別",
+          "options": [
+            "とくべつ",
+            "どくべつ",
+            "どくべつ",
+            "とくべず"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: とくべつ。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-1-057",
+          "n": 57,
+          "prompt": "文化",
+          "options": [
+            "ぶんか",
+            "ぶんかあ",
+            "ぶんげ",
+            "ぼんか"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: ぶんか。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-1-058",
+          "n": 58,
+          "prompt": "今年",
+          "options": [
+            "ことし",
+            "こんねん",
+            "らいねん",
+            "きねん"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": ""
+        },
+        {
+          "id": "jft-k-2-1-059",
+          "n": 59,
+          "prompt": "昨年",
+          "options": [
+            "きょねん",
+            "さくねん",
+            "さくねね",
+            "さらいねん"
+          ],
+          "accepted": [
+            1
+          ],
+          "note": "Cách đọc: さくねん。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-1-060",
+          "n": 60,
+          "prompt": "正月",
+          "options": [
+            "しょうがつ",
+            "しょうげつ",
+            "じょうがつ",
+            "せいがつ"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: しょうがつ。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        }
+      ]
+    },
+    {
+      "id": "kanji-2-1-4",
+      "position": 13,
+      "title": "Kanji 2.1 · Đề 4",
+      "questions": [
+        {
+          "id": "jft-k-2-1-061",
+          "n": 61,
+          "prompt": "週間",
+          "options": [
+            "しゅかん",
+            "しゅうかん",
+            "しゅうがん",
+            "じゅうかん"
+          ],
+          "accepted": [
+            1
+          ],
+          "note": "Cách đọc: しゅうかん。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-1-062",
+          "n": 62,
+          "prompt": "全員",
+          "options": [
+            "ぜんいん",
+            "ぜんしゃん",
+            "ぜんえん",
+            "ぜんい"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: ぜんいん。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-1-063",
+          "n": 63,
+          "prompt": "入院する",
+          "options": [
+            "にゅういんする",
+            "にゅいんする",
+            "にゅえんんする",
+            "にゅういする"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: にゅういんする。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-1-064",
+          "n": 64,
+          "prompt": "自分",
+          "options": [
+            "じぶん",
+            "じぷん",
+            "じふん",
+            "ぶうん"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: じぶん。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-1-065",
+          "n": 65,
+          "prompt": "普通",
+          "options": [
+            "ふつ",
+            "ふっつ",
+            "ぶつう",
+            "ふつう"
+          ],
+          "accepted": [
+            3
+          ],
+          "note": "Cách đọc: ふつう。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-1-066",
+          "n": 66,
+          "prompt": "袋",
+          "options": [
+            "ぶく",
+            "ふくろ",
+            "ぶくろ",
+            "ほくろ"
+          ],
+          "accepted": [
+            1
+          ],
+          "note": "Cách đọc: ふくろ。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-1-067",
+          "n": 67,
+          "prompt": "暗い",
+          "options": [
+            "あい",
+            "くらい",
+            "ぐらい",
+            "あかるい"
+          ],
+          "accepted": [
+            1
+          ],
+          "note": "Cách đọc: くらい。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-1-068",
+          "n": 68,
+          "prompt": "怒る",
+          "options": [
+            "おこつる",
+            "くろる",
+            "おこる",
+            "おころ"
+          ],
+          "accepted": [
+            2
+          ],
+          "note": "Cách đọc: おこる。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-1-069",
+          "n": 69,
+          "prompt": "色",
+          "options": [
+            "いろいろ",
+            "いろうろ",
+            "えろ",
+            "いろ"
+          ],
+          "accepted": [
+            3
+          ],
+          "note": "Cách đọc: いろ。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-1-070",
+          "n": 70,
+          "prompt": "青",
+          "options": [
+            "あお",
+            "あか",
+            "くろ",
+            "しろ"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: あお。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-1-071",
+          "n": 71,
+          "prompt": "女性",
+          "options": [
+            "じょせい",
+            "にょせい",
+            "しせい",
+            "じょぜい"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: じょせい。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-1-072",
+          "n": 72,
+          "prompt": "男性",
+          "options": [
+            "だんせい",
+            "たんせい",
+            "だんぜい",
+            "だんせ"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: だんせい。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-1-073",
+          "n": 73,
+          "prompt": "案内する",
+          "options": [
+            "あんないする",
+            "あんねいする",
+            "あないする",
+            "あんがいする"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: あんないする。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-1-074",
+          "n": 74,
+          "prompt": "急に",
+          "options": [
+            "きゅうに",
+            "きゅに",
+            "きょうに",
+            "ぎゅうに"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: きゅうに。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-1-075",
+          "n": 75,
+          "prompt": "商品",
+          "options": [
+            "しょうひん",
+            "しょん",
+            "しょうびん",
+            "じょうひん"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: しょうひん。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-1-076",
+          "n": 76,
+          "prompt": "値段",
+          "options": [
+            "ねだん",
+            "ねたん",
+            "ねでん",
+            "ただん"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: ねだん。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-1-077",
+          "n": 77,
+          "prompt": "価格",
+          "options": [
+            "かかく",
+            "かがく",
+            "かがわ",
+            "けかく"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: かかく。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-1-078",
+          "n": 78,
+          "prompt": "消費税",
+          "options": [
+            "しょうひぜい",
+            "しょうひでい",
+            "しょうびぜい",
+            "しょうひぜ"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: しょうひぜい。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-1-079",
+          "n": 79,
+          "prompt": "重い",
+          "options": [
+            "おもい",
+            "おも",
+            "おまい",
+            "かるい"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: おもい。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-1-080",
+          "n": 80,
+          "prompt": "軽い",
+          "options": [
+            "かるい",
+            "かる",
+            "おもい",
+            "くるい"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: かるい。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        }
+      ]
+    },
+    {
+      "id": "kanji-2-1-5",
+      "position": 14,
+      "title": "Kanji 2.1 · Đề 5",
+      "questions": [
+        {
+          "id": "jft-k-2-1-081",
+          "n": 81,
+          "prompt": "店員",
+          "options": [
+            "てんいん",
+            "でんいん",
+            "てんえん",
+            "ていいん"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: てんいん。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-1-082",
+          "n": 82,
+          "prompt": "道具",
+          "options": [
+            "どうぐ",
+            "とうぐ",
+            "どうく",
+            "どぅげ"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: どうぐ。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-1-083",
+          "n": 83,
+          "prompt": "図書館",
+          "options": [
+            "とじょかん",
+            "としょうかん",
+            "としょかん",
+            "としょがん"
+          ],
+          "accepted": [
+            2
+          ],
+          "note": "Cách đọc: としょかん。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-1-084",
+          "n": 84,
+          "prompt": "借ります",
+          "options": [
+            "かりる",
+            "かります",
+            "かえす",
+            "かしります"
+          ],
+          "accepted": [
+            1
+          ],
+          "note": "Cách đọc: かります。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-1-085",
+          "n": 85,
+          "prompt": "返す",
+          "options": [
+            "かえす",
+            "かすす",
+            "かす",
+            "かりる"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: かえす。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-1-086",
+          "n": 86,
+          "prompt": "利用する",
+          "options": [
+            "りようする",
+            "りよする",
+            "りょううする",
+            "りょおする"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: りようする。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-1-087",
+          "n": 87,
+          "prompt": "料金",
+          "options": [
+            "りょうきん",
+            "りききん",
+            "りょきん",
+            "りょきぎん"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: りょうきん。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-1-088",
+          "n": 88,
+          "prompt": "情報",
+          "options": [
+            "じょうほう",
+            "しょうほう",
+            "じょうほ",
+            "じょぼう"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: じょうほう。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-1-089",
+          "n": 89,
+          "prompt": "相談",
+          "options": [
+            "そつだん",
+            "そうでん",
+            "そだん",
+            "そうだん"
+          ],
+          "accepted": [
+            3
+          ],
+          "note": "Cách đọc: そうだん。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-1-090",
+          "n": 90,
+          "prompt": "質問",
+          "options": [
+            "しつもん",
+            "しつぶん",
+            "じつもん",
+            "しつもん"
+          ],
+          "accepted": [
+            0,
+            3
+          ],
+          "note": "Cách đọc: しつもん。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-1-091",
+          "n": 91,
+          "prompt": "外国",
+          "options": [
+            "がいこく",
+            "かいこく",
+            "がいごく",
+            "けいこく"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: がいこく。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-1-092",
+          "n": 92,
+          "prompt": "郵便局",
+          "options": [
+            "ゆうびんきょく",
+            "ゆびんきょく",
+            "ゆびんきょうく",
+            "ゆうひんきょく"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: ゆうびんきょく。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-1-093",
+          "n": 93,
+          "prompt": "危険",
+          "options": [
+            "きけん",
+            "きげん",
+            "けけん",
+            "きいけん"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: きけん。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-1-094",
+          "n": 94,
+          "prompt": "種類",
+          "options": [
+            "しゅるい",
+            "しゅる",
+            "じゅるい",
+            "しゅうるい"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: しゅるい。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-1-095",
+          "n": 95,
+          "prompt": "捨てる",
+          "options": [
+            "すてる",
+            "せてる",
+            "してる",
+            "たてる"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: すてる。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-1-096",
+          "n": 96,
+          "prompt": "大切",
+          "options": [
+            "たいせつ",
+            "だいせつ",
+            "たいぜつ",
+            "だいせづ"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: たいせつ。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-1-097",
+          "n": 97,
+          "prompt": "台風",
+          "options": [
+            "だいふう",
+            "たいふう",
+            "だいふう",
+            "たいふ"
+          ],
+          "accepted": [
+            1
+          ],
+          "note": "Cách đọc: たいふう。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-1-098",
+          "n": 98,
+          "prompt": "地震",
+          "options": [
+            "じしん",
+            "じぜん",
+            "ししん",
+            "じじん"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: じしん。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-1-099",
+          "n": 99,
+          "prompt": "卒業する",
+          "options": [
+            "しょつぎょうする",
+            "そつぎょする",
+            "そつぎょうする",
+            "ぞつぎょうする"
+          ],
+          "accepted": [
+            2
+          ],
+          "note": "Cách đọc: そつぎょうする。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-1-100",
+          "n": 100,
+          "prompt": "参加する",
+          "options": [
+            "そつぎょうする",
+            "さんかする",
+            "さんがする",
+            "ぞつぎょうする"
+          ],
+          "accepted": [
+            1
+          ],
+          "note": "Cách đọc: さんかする。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        }
+      ]
+    },
+    {
+      "id": "kanji-2-2-1",
+      "position": 15,
+      "title": "Kanji 2.2 · Đề 1",
+      "questions": [
+        {
+          "id": "jft-k-2-2-001",
+          "n": 1,
+          "prompt": "Chọn cách đọc đúng cho từ sau: 山",
+          "options": [
+            "やま",
+            "かわ",
+            "さん",
+            "うみ"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: やま。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-2-002",
+          "n": 2,
+          "prompt": "Chọn cách đọc đúng cho từ sau: 川",
+          "options": [
+            "やま",
+            "かわ",
+            "がわ",
+            "かん"
+          ],
+          "accepted": [
+            1
+          ],
+          "note": "Cách đọc: かわ。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-2-003",
+          "n": 3,
+          "prompt": "Chọn cách đọc đúng cho từ sau: 着る",
+          "options": [
+            "きる",
+            "ける",
+            "みる",
+            "する"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: きる。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-2-004",
+          "n": 4,
+          "prompt": "Chọn cách đọc đúng cho từ sau: 歌",
+          "options": [
+            "うだ",
+            "うた",
+            "か",
+            "おと"
+          ],
+          "accepted": [
+            1
+          ],
+          "note": "Cách đọc: うた。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-2-005",
+          "n": 5,
+          "prompt": "Chọn cách đọc đúng cho từ sau: 立つ",
+          "options": [
+            "たつ",
+            "だつ",
+            "とつ",
+            "はつ"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: たつ。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-2-006",
+          "n": 6,
+          "prompt": "Chọn cách đọc đúng cho từ sau: 泣く",
+          "options": [
+            "なく",
+            "ぬく",
+            "かく",
+            "きく"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: なく。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-2-007",
+          "n": 7,
+          "prompt": "生",
+          "options": [
+            "なま",
+            "せん",
+            "うまれ",
+            "き"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": ""
+        },
+        {
+          "id": "jft-k-2-2-008",
+          "n": 8,
+          "prompt": "Chọn cách đọc đúng cho từ sau: ご飯",
+          "options": [
+            "ごはん",
+            "こはん",
+            "ごばん",
+            "ごは"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: ごはん。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-2-009",
+          "n": 9,
+          "prompt": "分ける",
+          "options": [
+            "きる",
+            "わける",
+            "とる",
+            "する"
+          ],
+          "accepted": [
+            1
+          ],
+          "note": "わける　Chia ra"
+        },
+        {
+          "id": "jft-k-2-2-010",
+          "n": 10,
+          "prompt": "Chọn cách đọc đúng cho từ sau: 入れる",
+          "options": [
+            "いれる",
+            "はいれる",
+            "だす",
+            "おれる"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: いれる。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-2-011",
+          "n": 11,
+          "prompt": "～方",
+          "options": [
+            "～かった",
+            "～がた",
+            "～ほう",
+            "～ぼう"
+          ],
+          "accepted": [
+            2
+          ],
+          "note": ""
+        },
+        {
+          "id": "jft-k-2-2-012",
+          "n": 12,
+          "prompt": "Chọn cách đọc đúng cho từ sau: 遊ぶ",
+          "options": [
+            "あそぶ",
+            "あそぶこ",
+            "あそむ",
+            "はそぶ"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: あそぶ。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-2-013",
+          "n": 13,
+          "prompt": "Chọn cách đọc đúng cho từ sau: 調べる",
+          "options": [
+            "しらべる",
+            "しらめる",
+            "しらうへ",
+            "じらべる"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: しらべる。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-2-014",
+          "n": 14,
+          "prompt": "Chọn cách đọc đúng cho từ sau: 光る",
+          "options": [
+            "ひかる",
+            "ひかり",
+            "きかる",
+            "ぴかる"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: ひかる。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-2-015",
+          "n": 15,
+          "prompt": "Chọn cách đọc đúng cho từ sau: 絵",
+          "options": [
+            "え",
+            "げ",
+            "い",
+            "め"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: え。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-2-016",
+          "n": 16,
+          "prompt": "Chọn cách đọc đúng cho từ sau: 開く",
+          "options": [
+            "あく",
+            "ひく",
+            "あげる",
+            "おく"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: あく。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-2-017",
+          "n": 17,
+          "prompt": "Chọn cách đọc đúng cho từ sau: 生産する",
+          "options": [
+            "せいさんする",
+            "せさんする",
+            "しょうさんする",
+            "せんさんする"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: せいさんする。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-2-018",
+          "n": 18,
+          "prompt": "Chọn cách đọc đúng cho từ sau: 場合",
+          "options": [
+            "ばあい",
+            "ぱあい",
+            "ばかい",
+            "ぱい"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: ばあい。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-2-019",
+          "n": 19,
+          "prompt": "Chọn cách đọc đúng cho từ sau: 国際交流",
+          "options": [
+            "こくさいこうりゅう",
+            "こくさいこりゅう",
+            "ごくさいこうりゅう",
+            "こくせいこうりゅう"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: こくさいこうりゅう。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-2-020",
+          "n": 20,
+          "prompt": "Chọn cách đọc đúng cho từ sau: 紙",
+          "options": [
+            "かみ",
+            "かひ",
+            "てがみ",
+            "かび"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: かみ。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        }
+      ]
+    },
+    {
+      "id": "kanji-2-2-2",
+      "position": 16,
+      "title": "Kanji 2.2 · Đề 2",
+      "questions": [
+        {
+          "id": "jft-k-2-2-021",
+          "n": 21,
+          "prompt": "Chọn cách đọc đúng cho từ sau: 来年",
+          "options": [
+            "りょうねん",
+            "らいねん",
+            "さいねん",
+            "こねん"
+          ],
+          "accepted": [
+            1
+          ],
+          "note": "Cách đọc: らいねん。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-2-022",
+          "n": 22,
+          "prompt": "Chọn cách đọc đúng cho từ sau: 大人",
+          "options": [
+            "おとな",
+            "だいじん",
+            "たじにん",
+            "めとな"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: おとな。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-2-023",
+          "n": 23,
+          "prompt": "毎年",
+          "options": [
+            "まいとし",
+            "まいねん",
+            "まいしゅう",
+            "まいにち"
+          ],
+          "accepted": [
+            0,
+            1
+          ],
+          "note": "まいとし và  まいねん đều chính xác nhưng まいとし dùng nhiều hơn trong đời sống"
+        },
+        {
+          "id": "jft-k-2-2-024",
+          "n": 24,
+          "prompt": "Chọn cách đọc đúng cho từ sau: 祭り",
+          "options": [
+            "まつり",
+            "ますり",
+            "まつ",
+            "まきり"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: まつり。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-2-025",
+          "n": 25,
+          "prompt": "Chọn cách đọc đúng cho từ sau: ～式",
+          "options": [
+            "～せき",
+            "～しき",
+            "～しよ",
+            "～し"
+          ],
+          "accepted": [
+            1
+          ],
+          "note": "Cách đọc: ～しき。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-2-026",
+          "n": 26,
+          "prompt": "Chọn cách đọc đúng cho từ sau: 米",
+          "options": [
+            "こめ",
+            "こい",
+            "ごめ",
+            "まめ"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: こめ。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-2-027",
+          "n": 27,
+          "prompt": "Chọn cách đọc đúng cho từ sau: 店長",
+          "options": [
+            "てんちょう",
+            "でんちょう",
+            "てんしょう",
+            "てんちょ"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: てんちょう。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-2-028",
+          "n": 28,
+          "prompt": "Chọn cách đọc đúng cho từ sau: 服",
+          "options": [
+            "ふく",
+            "ぶく",
+            "ぶぐ",
+            "ほく"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: ふく。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-2-029",
+          "n": 29,
+          "prompt": "Chọn cách đọc đúng cho từ sau: 赤",
+          "options": [
+            "あか",
+            "あお",
+            "しろ",
+            "くろ"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: あか。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-2-030",
+          "n": 30,
+          "prompt": "Chọn cách đọc đúng cho từ sau: 黒",
+          "options": [
+            "くろ",
+            "くら",
+            "あか",
+            "しろ"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: くろ。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-2-031",
+          "n": 31,
+          "prompt": "Chọn cách đọc đúng cho từ sau: 白",
+          "options": [
+            "しろ",
+            "しお",
+            "おお",
+            "くろ"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: しろ。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-2-032",
+          "n": 32,
+          "prompt": "Chọn cách đọc đúng cho từ sau: 営業する",
+          "options": [
+            "えいぎょうする",
+            "えいしょうする",
+            "えいぎょする",
+            "けいぎょうする"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: えいぎょうする。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-2-033",
+          "n": 33,
+          "prompt": "Chọn cách đọc đúng cho từ sau: 税別",
+          "options": [
+            "ぜいべつ",
+            "ぜいべつつ",
+            "せいべつ",
+            "ぜいべづ"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: ぜいべつ。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-2-034",
+          "n": 34,
+          "prompt": "Chọn cách đọc đúng cho từ sau: 変わる",
+          "options": [
+            "かわる",
+            "かえる",
+            "かわるの",
+            "わわる"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: かわる。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-2-035",
+          "n": 35,
+          "prompt": "Chọn cách đọc đúng cho từ sau: 親切（な）",
+          "options": [
+            "しんせつ",
+            "しんぜつ",
+            "ちんせつ",
+            "しんせつつ"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: しんせつ。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-2-036",
+          "n": 36,
+          "prompt": "Chọn cách đọc đúng cho chữ 市.",
+          "options": [
+            "し",
+            "いち",
+            "じ",
+            "ち"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": ""
+        },
+        {
+          "id": "jft-k-2-2-037",
+          "n": 37,
+          "prompt": "Chọn cách đọc đúng cho mẫu ～点.",
+          "options": [
+            "～てん",
+            "～でん",
+            "～て",
+            "～ねん"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: ～てん。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-2-038",
+          "n": 38,
+          "prompt": "Chọn cách đọc đúng cho động từ 閉まる.",
+          "options": [
+            "しまる",
+            "しめる",
+            "しま",
+            "じまる"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: しまる。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-2-039",
+          "n": 39,
+          "prompt": "Chọn cách đọc đúng cho từ 窓口.",
+          "options": [
+            "まどぐち",
+            "まどくち",
+            "まとぐち",
+            "まとうぐち"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: まどぐち。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-2-040",
+          "n": 40,
+          "prompt": "Chọn cách đọc đúng cho động từ 入力する.",
+          "options": [
+            "にゅうりょくする",
+            "にゅりょくする",
+            "にゅりよくする",
+            "にゅうろくする"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: にゅうりょくする。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        }
+      ]
+    },
+    {
+      "id": "kanji-2-2-3",
+      "position": 17,
+      "title": "Kanji 2.2 · Đề 3",
+      "questions": [
+        {
+          "id": "jft-k-2-2-041",
+          "n": 41,
+          "prompt": "Chọn cách đọc đúng cho danh từ 自動.",
+          "options": [
+            "じどう",
+            "じとう",
+            "じど",
+            "どうどう"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: じどう。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-2-042",
+          "n": 42,
+          "prompt": "Chọn cách đọc đúng cho danh từ 近所.",
+          "options": [
+            "きんじょ",
+            "ぎんじょ",
+            "きんじょう",
+            "けんじょ"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: きんじょ。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-2-043",
+          "n": 43,
+          "prompt": "Chọn cách đọc đúng cho động từ 出す.",
+          "options": [
+            "だす",
+            "です",
+            "でる",
+            "たす"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: だす。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-2-044",
+          "n": 44,
+          "prompt": "Chọn cách đọc đúng cho động từ 設定する.",
+          "options": [
+            "せっていする",
+            "せっていしている",
+            "せている",
+            "ぜっていする"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: せっていする。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-2-045",
+          "n": 45,
+          "prompt": "Chọn cách đọc đúng cho động từ 消す.",
+          "options": [
+            "けす",
+            "きます",
+            "かす",
+            "です"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: けす。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-2-046",
+          "n": 46,
+          "prompt": "Chọn cách đọc đúng cho động từ 燃える.",
+          "options": [
+            "もえる",
+            "めえる",
+            "もれる",
+            "まえる"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: もえる。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-2-047",
+          "n": 47,
+          "prompt": "Chọn cách đọc đúng cho động từ 決める.",
+          "options": [
+            "きめる",
+            "ぎめる",
+            "きろ",
+            "きまる"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: きめる。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-2-048",
+          "n": 48,
+          "prompt": "Chọn cách đọc đúng cho chữ 外.",
+          "options": [
+            "そと",
+            "うち",
+            "ほか",
+            "がい"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": ""
+        },
+        {
+          "id": "jft-k-2-2-049",
+          "n": 49,
+          "prompt": "Chọn cách đọc đúng cho tính từ 危ない.",
+          "options": [
+            "あぶない",
+            "あぶなくて",
+            "あぶな",
+            "あぶないい"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: あぶない。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-2-050",
+          "n": 50,
+          "prompt": "Chọn cách đọc đúng cho danh từ 皿.",
+          "options": [
+            "さら",
+            "こい",
+            "さらい",
+            "こえ"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: さら。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-2-051",
+          "n": 51,
+          "prompt": "Chọn cách đọc đúng cho tính từ 心配（な）.",
+          "options": [
+            "しんぱい",
+            "しんばい",
+            "しんぽい",
+            "じんぱい"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: しんぱい。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-2-052",
+          "n": 52,
+          "prompt": "Chọn cách đọc đúng cho động từ 進む.",
+          "options": [
+            "すすむ",
+            "すすむと",
+            "すすむ",
+            "すずむ"
+          ],
+          "accepted": [
+            0,
+            2
+          ],
+          "note": "Cách đọc: すすむ。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-2-053",
+          "n": 53,
+          "prompt": "Chọn cách đọc đúng cho tính từ 大変（な）.",
+          "options": [
+            "たいへん",
+            "だいへん",
+            "へんたい",
+            "たいぜん"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: たいへん。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-2-054",
+          "n": 54,
+          "prompt": "Chọn cách đọc đúng cho từ 最近.",
+          "options": [
+            "さいきん",
+            "さいぎん",
+            "せいきん",
+            "さいき"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: さいきん。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-2-055",
+          "n": 55,
+          "prompt": "Chọn cách đọc đúng cho động từ 慣れる.",
+          "options": [
+            "なれる",
+            "ぬれる",
+            "はれる",
+            "なれ"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: なれる。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-2-056",
+          "n": 56,
+          "prompt": "Chọn cách đọc đúng cho danh từ 問題.",
+          "options": [
+            "もんだい",
+            "ぼんだい",
+            "もんてい",
+            "もんだ"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: もんだい。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-2-057",
+          "n": 57,
+          "prompt": "Chọn cách đọc đúng cho động từ 困る.",
+          "options": [
+            "こまる",
+            "ごまる",
+            "こまろ",
+            "ほまる"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: こまる。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-2-058",
+          "n": 58,
+          "prompt": "Chọn cách đọc đúng cho động từ 増える.",
+          "options": [
+            "ふえる",
+            "ぶえる",
+            "はえる",
+            "ふえろ"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: ふえる。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-2-059",
+          "n": 59,
+          "prompt": "Chọn cách đọc đúng cho động từ 笑う.",
+          "options": [
+            "わらう",
+            "はらう",
+            "ならう",
+            "あらう"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: わらう。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-2-060",
+          "n": 60,
+          "prompt": "Chọn cách đọc đúng cho động từ 留学する.",
+          "options": [
+            "りゅがくする",
+            "りゅがくする",
+            "りゅうがくする",
+            "りょがくする"
+          ],
+          "accepted": [
+            2
+          ],
+          "note": "Cách đọc: りゅうがくする。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        }
+      ]
+    },
+    {
+      "id": "kanji-2-2-4",
+      "position": 18,
+      "title": "Kanji 2.2 · Đề 4",
+      "questions": [
+        {
+          "id": "jft-k-2-2-061",
+          "n": 61,
+          "prompt": "Chọn cách đọc đúng cho động từ 住む.",
+          "options": [
+            "すむ",
+            "すずむ",
+            "すずむ",
+            "きむ"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: すむ。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-2-062",
+          "n": 62,
+          "prompt": "Chọn cách đọc đúng cho cụm 役に立つ.",
+          "options": [
+            "やくにたつ",
+            "やくにたった",
+            "やくにたつ？",
+            "えくにたつ"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: やくにたつ。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-2-063",
+          "n": 63,
+          "prompt": "Chọn cách đọc đúng cho từ 特に.",
+          "options": [
+            "とくに",
+            "どくに",
+            "とぐに",
+            "ときに"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: とくに。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-2-064",
+          "n": 64,
+          "prompt": "Chọn cách đọc đúng của 募集",
+          "options": [
+            "ぼしゅう",
+            "ほしゅう",
+            "ぼじゅう",
+            "ぼじゅう"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: ぼしゅう。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-2-065",
+          "n": 65,
+          "prompt": "Chọn cách đọc đúng của 希望",
+          "options": [
+            "きぼう",
+            "きぼこ",
+            "ぎぼう",
+            "きぼ"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: きぼう。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-2-066",
+          "n": 66,
+          "prompt": "Chọn cách đọc đúng của 建てる",
+          "options": [
+            "たてる",
+            "だてる",
+            "すてる",
+            "たでる"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: たてる。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-2-067",
+          "n": 67,
+          "prompt": "Chọn cách đọc đúng của 続ける",
+          "options": [
+            "つづける",
+            "つつける",
+            "すずける",
+            "づずける"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: つづける。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-2-068",
+          "n": 68,
+          "prompt": "Chọn cách đọc đúng của 考える",
+          "options": [
+            "かんがえる",
+            "かんがえろ",
+            "かかえる",
+            "がんがえる"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: かんがえる。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-2-069",
+          "n": 69,
+          "prompt": "Chọn cách đọc đúng của 去年",
+          "options": [
+            "きょねん",
+            "きょうねん",
+            "さくねん",
+            "こねん"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: きょねん。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-2-070",
+          "n": 70,
+          "prompt": "Chọn cách đọc đúng của 仕事",
+          "options": [
+            "しごと",
+            "しこと",
+            "じごと",
+            "しんごと"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: しごと。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-2-071",
+          "n": 71,
+          "prompt": "Chọn cách đọc đúng của 英語",
+          "options": [
+            "えいご",
+            "えいこ",
+            "えご",
+            "えいごう"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: えいご。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-2-072",
+          "n": 72,
+          "prompt": "Chọn cách đọc đúng của 家族",
+          "options": [
+            "かぞく",
+            "かぞく",
+            "かぞく",
+            "かじょく"
+          ],
+          "accepted": [
+            0,
+            1,
+            2
+          ],
+          "note": "Cách đọc: かぞく。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-2-073",
+          "n": 73,
+          "prompt": "Chọn cách đọc đúng của 春",
+          "options": [
+            "はる",
+            "なつ",
+            "あき",
+            "ふゆ"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: はる。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-2-074",
+          "n": 74,
+          "prompt": "Chọn cách đọc đúng của 毎日",
+          "options": [
+            "まいにち",
+            "まいねん",
+            "まいしょう",
+            "まいじつ"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: まいにち。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-2-075",
+          "n": 75,
+          "prompt": "Chọn cách đọc đúng của 天気",
+          "options": [
+            "てんき",
+            "てんきょ",
+            "てんぎ",
+            "でんけい"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: てんき。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-2-076",
+          "n": 76,
+          "prompt": "Chọn cách đọc đúng của 有名",
+          "options": [
+            "ゆうめい",
+            "ゆめい",
+            "ゆうめ",
+            "ゆうべい"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: ゆうめい。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-2-077",
+          "n": 77,
+          "prompt": "Chọn cách đọc đúng của 遠い",
+          "options": [
+            "とおい",
+            "とい",
+            "どおい",
+            "とお"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: とおい。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-2-078",
+          "n": 78,
+          "prompt": "Chọn cách đọc đúng của 公園",
+          "options": [
+            "こうえん",
+            "こえん",
+            "ごうえん",
+            "こいん"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: こうえん。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-2-079",
+          "n": 79,
+          "prompt": "Chọn cách đọc đúng của 銀行",
+          "options": [
+            "ぎんこう",
+            "きんこう",
+            "ぎんとん",
+            "げんこう"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: ぎんこう。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-2-080",
+          "n": 80,
+          "prompt": "Chọn cách đọc đúng của 電車",
+          "options": [
+            "でんしゃ",
+            "てんしゃ",
+            "でんさ",
+            "でんじゃ"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: でんしゃ。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        }
+      ]
+    },
+    {
+      "id": "kanji-2-2-5",
+      "position": 19,
+      "title": "Kanji 2.2 · Đề 5",
+      "questions": [
+        {
+          "id": "jft-k-2-2-081",
+          "n": 81,
+          "prompt": "Chọn cách đọc đúng của 時間",
+          "options": [
+            "じかん",
+            "しかん",
+            "じがん",
+            "じげん"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: じかん。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-2-082",
+          "n": 82,
+          "prompt": "Chọn cách đọc đúng của 食事",
+          "options": [
+            "しょくじ",
+            "しょうじ",
+            "じょくじ",
+            "しょくぜ"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: しょくじ。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-2-083",
+          "n": 83,
+          "prompt": "Chọn cách đọc đúng của 練習",
+          "options": [
+            "れんしゅう",
+            "れんしゅ",
+            "れんじゅう",
+            "れんぞく"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: れんしゅう。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-2-084",
+          "n": 84,
+          "prompt": "Chọn cách đọc đúng của 漢字",
+          "options": [
+            "かんじ",
+            "かんぜ",
+            "がんじ",
+            "かんし"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: かんじ。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-2-085",
+          "n": 85,
+          "prompt": "Chọn cách đọc đúng của 先生",
+          "options": [
+            "せんせい",
+            "せんせ",
+            "ぜんせい",
+            "てんせい"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: せんせい。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-2-086",
+          "n": 86,
+          "prompt": "Chọn cách đọc đúng của 料理",
+          "options": [
+            "りょうり",
+            "りょり",
+            "りょうりい",
+            "じょうり"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: りょうり。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-2-087",
+          "n": 87,
+          "prompt": "Chọn cách đọc đúng của 使う",
+          "options": [
+            "つかう",
+            "つこう",
+            "つぎう",
+            "づかう"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: つかう。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-2-088",
+          "n": 88,
+          "prompt": "Chọn cách đọc đúng của 病気",
+          "options": [
+            "びょうき",
+            "びょうぎ",
+            "しょうき",
+            "びょき"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: びょうき。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-2-089",
+          "n": 89,
+          "prompt": "Chọn cách đọc đúng của 病院",
+          "options": [
+            "びょういん",
+            "びょうえん",
+            "びょいん",
+            "びよういん"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: びょういん。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-2-090",
+          "n": 90,
+          "prompt": "Chọn cách đọc đúng của 運動する",
+          "options": [
+            "うんどうする",
+            "うんとうする",
+            "えんどうする",
+            "うんどうしる"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: うんどうする。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-2-091",
+          "n": 91,
+          "prompt": "Chọn cách đọc đúng của 誕生日",
+          "options": [
+            "たんじょうび",
+            "だんじょうび",
+            "たんじょび",
+            "たんしょうひ"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: たんじょうび。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-2-092",
+          "n": 92,
+          "prompt": "Chọn cách đọc đúng của 結婚",
+          "options": [
+            "けっこん",
+            "けこん",
+            "げっこん",
+            "けっこう"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: けっこん。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        },
+        {
+          "id": "jft-k-2-2-093",
+          "n": 93,
+          "prompt": "Chọn cách đọc đúng của 時計",
+          "options": [
+            "とけい",
+            "とけ",
+            "どけい",
+            "とっけい"
+          ],
+          "accepted": [
+            0
+          ],
+          "note": "Cách đọc: とけい。 Đáp án được biên soạn từ nội dung PDF; các lựa chọn trùng cùng cách đọc đều được chấp nhận."
+        }
+      ]
+    }
+  ]
+}

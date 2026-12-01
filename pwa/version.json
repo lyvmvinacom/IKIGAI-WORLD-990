@@ -1,7 +1,7 @@
 {
-  "release": "2026.12.01-arena-hours-1",
+  "release": "2026.12.01-arena-bank-1",
   "pwa": "1.0.2",
   "game": "10.6.0",
   "date": "2026-12-01",
-  "notes": "Đấu trường mở theo giờ Việt Nam cho học viên; giáo viên không giới hạn giờ."
+  "notes": "Đấu trường chỉ dùng từ vựng và kanji; bổ sung Kanji JFT A2 cho N4, mỗi trận 15 câu từ vựng và 15 câu kanji."
 }
