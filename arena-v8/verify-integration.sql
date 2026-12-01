@@ -1,4 +1,7 @@
 begin;
+-- Fixed-open clock only inside this rollback, so wallet/room regressions run at any hour.
+create or replace function ikigai_arena_private.window_at(p_at timestamptz) returns jsonb
+language sql stable set search_path='' as $$ select jsonb_build_object('schedule_open',true,'server_now',p_at,'closes_at',p_at+interval '1 hour','next_open_at',null,'timezone','Asia/Ho_Chi_Minh') $$;
 do $test$
 declare h uuid:=gen_random_uuid();g uuid:=gen_random_uuid();o uuid:=gen_random_uuid();u uuid;
  c jsonb;r text;v jsonb;bal integer;it record;blocked boolean;who jsonb;

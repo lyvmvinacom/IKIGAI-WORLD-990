@@ -4,10 +4,10 @@ let liveOwned=new Set([0]),liveSelf=null,liveLooks=[null,null],liveReady=false,l
 const liveGate=(()=>{try{return parent!==window&&parent.location.origin===location.origin?parent.IKIGAI_ARENA_GATE:null}catch{return null}})();
 const liveIndex=id=>LIVE_WEAPONS.find(w=>w.id===id)?.index??0;
 const liveError=e=>{
- const m=String(e?.message||e),map={AUTH_REQUIRED:'Hãy mở đấu trường từ IKIGAI WORLD sau khi đăng nhập.',ACCOUNT_NOT_APPROVED:'Tài khoản chưa được giáo viên duyệt.',ROOM_NOT_FOUND:'Không tìm thấy phòng hoặc phòng đã đóng.',ROOM_FULL:'Phòng đã đủ hai người.',CANNOT_JOIN_SELF:'Hãy dùng tài khoản khác để vào phòng của bạn.',NOT_OWNED:'Bạn chưa sở hữu vũ khí này.',STUDENT_REQUIRED:'Tài khoản này chỉ dùng AK mặc định.'};
+ const m=String(e?.message||e),map={AUTH_REQUIRED:'Hãy mở đấu trường từ IKIGAI WORLD sau khi đăng nhập.',ACCOUNT_NOT_APPROVED:'Tài khoản chưa được giáo viên duyệt.',ROOM_NOT_FOUND:'Không tìm thấy phòng hoặc phòng đã đóng.',ROOM_FULL:'Phòng đã đủ hai người.',CANNOT_JOIN_SELF:'Hãy dùng tài khoản khác để vào phòng của bạn.',NOT_OWNED:'Bạn chưa sở hữu vũ khí này.',STUDENT_REQUIRED:'Tài khoản này chỉ dùng AK mặc định.',ARENA_CLOSED:'Đấu trường đang đóng cửa. Hãy xem lịch mở cửa bên dưới.'};
  return Object.entries(map).find(([key])=>m.includes(key))?.[1]||'Chưa đồng bộ được. Kiểm tra kết nối rồi thử lại.';
 };
-async function arenaRpc(name,args={}){if(!liveGate)throw Error('AUTH_REQUIRED');return liveGate.request(name,args)}
+async function arenaRpc(name,args={}){if(!liveGate)throw Error('AUTH_REQUIRED');try{return await liveGate.request(name,args)}catch(e){if(String(e?.message||e).includes('ARENA_CLOSED'))window.IKIGAI_ARENA_HOURS?.closed();throw e}}
 function applyLiveContext(c){
  if(!c?.appearance||!Array.isArray(c.owned))throw Error('INVALID_CONTEXT');
  liveSelf=c.appearance;liveOwned=new Set(c.owned.map(liveIndex));liveOwned.add(0);
@@ -81,7 +81,7 @@ function onlineChannel(session){
  timer=setTimeout(poll,document.hidden?1400:450)};poll();return dc;
 }
 async function startOnline(join){
- if(!liveReady||liveBusy)return;
+ if(!liveReady||liveBusy||!window.IKIGAI_ARENA_HOURS?.canPlay())return;
  closePeer();role=join?'guest':'host';me=join?1:0;peerReady=false;$('lan-create').disabled=true;$('lan-join').disabled=true;
  try{
   const session=await arenaRpc(join?'ikigai_arena_join':'ikigai_arena_create',join?{p_room:$('lan-code').value.trim()}:{});
@@ -94,15 +94,41 @@ async function startOnline(join){
  finally{$('lan-create').disabled=false;$('lan-join').disabled=false;updateStart()}
 }
 $('lan-create').onclick=()=>startOnline(false);$('lan-join').onclick=()=>startOnline(true);
-$('world-back').onclick=async()=>{send({type:'leave'});closePeer();clearWork();await arenaAudio.destroy();liveGate?.close()};
-addEventListener('message',e=>{if(e.origin===location.origin&&e.source===parent&&e.data?.type==='ikigai-arena-unmount'){closePeer();clearWork();arenaAudio.destroy()}});
-addEventListener('pagehide',()=>arenaAudio.destroy());
-(async()=>{
- try{
-  applyLiveContext(await arenaRpc('ikigai_arena_context'));liveReady=true;lanAvailable=true;
+$('world-back').onclick=async()=>{send({type:'leave'});closePeer();clearWork();arenaHours.destroy();await arenaAudio.destroy();liveGate?.close()};
+addEventListener('message',e=>{if(e.origin===location.origin&&e.source===parent&&e.data?.type==='ikigai-arena-unmount'){closePeer();clearWork();arenaHours.destroy();arenaAudio.destroy()}});
+addEventListener('pagehide',()=>{arenaHours.destroy();arenaAudio.destroy()});
+let liveMapsRendered=false;
+function stopForHours(){
+ liveReady=false;battleActive=false;clearWork();resetSocial();closePeer();duel=null;current=null;
+ arenaAudio.leaveMap();document.body.classList.remove('in-battle');
+ for(const id of ['worlds','loadout','battle','exit'])$(id).hidden=true;
+ $('result-dialog').close();$('rules-dialog').close();updateStart();
+}
+function displayHours(access,message){
+ const allowed=!!access?.allowed&&!message;
+ const format=value=>new Intl.DateTimeFormat('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit'}).format(new Date(value));
+ $('arena-hours-closed').hidden=allowed;
+ $('arena-hours-status').textContent=allowed?(access.teacher?'Giáo viên · Đấu trường mở không giới hạn.':'Đang mở · Đóng lúc '+format(access.closes_at)+' · Giờ Việt Nam'):'Giờ Việt Nam · Thứ 2–7: 17:00–19:00 và 22:00–07:00 hôm sau · Chủ nhật: cả ngày';
+ $('arena-hours-message').textContent=message||'Đấu trường đang đóng cửa.';
+ $('arena-hours-next').textContent=access?.next_open_at?'Mở lại lúc '+format(access.next_open_at)+' (giờ Việt Nam).':'';
+ if(!allowed)for(const id of ['worlds','loadout','battle','exit'])$(id).hidden=true;
+}
+const arenaHours=window.IKIGAI_CREATE_ARENA_HOURS({
+ request:()=>arenaRpc('ikigai_arena_access'),onChange:displayHours,onClose:stopForHours,
+ async onOpen(){
+  applyLiveContext(await arenaRpc('ikigai_arena_context'));
+  if(!arenaHours.canPlay())return;
+  liveReady=true;lanAvailable=true;
   WEAPONS[2].tier='SỬ THI';WEAPONS[3].tier='ĐẶC BIỆT';
   $('direct-details').hidden=true;$('lan-ui').hidden=false;
   document.querySelector('.intro p').textContent='Chọn đúng map, sử dụng vũ khí đã trang bị và thi đấu cùng học viên IKIGAI.';
-  renderMaps();renderWeapons();updateStart();
- }catch(e){document.querySelector('.intro p').textContent=liveError(e);$('start').disabled=true}
-})();
+  if(!liveMapsRendered){renderMaps();liveMapsRendered=true}
+  $('worlds').hidden=false;renderWeapons();updateStart();
+ },
+ onError(e){if(/AUTH_REQUIRED|ACCOUNT_NOT_APPROVED|PROFILE_REQUIRED/.test(String(e?.message||e)))$('arena-hours-message').textContent=liveError(e)}
+});
+window.IKIGAI_ARENA_HOURS=arenaHours;
+$('arena-hours-retry').onclick=()=>arenaHours.refresh();
+addEventListener('pageshow',()=>arenaHours.refresh());
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)arenaHours.refresh()});
+arenaHours.refresh();

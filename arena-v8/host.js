@@ -1,7 +1,7 @@
 /* The arena reuses the approved World session; no password or token is copied into the iframe. */
 (()=>{'use strict';
  let root=null,frame=null,hooks=null,previous=null,oldInert=false;
- const names=new Set(['ikigai_arena_context','ikigai_arena_create','ikigai_arena_join','ikigai_arena_send','ikigai_arena_poll']);
+ const names=new Set(['ikigai_arena_access','ikigai_arena_context','ikigai_arena_create','ikigai_arena_join','ikigai_arena_send','ikigai_arena_poll']);
  function context(){return hooks?.context?.()}
  function permitted(){const c=context();return !!(root&&c?.client&&c?.user&&!c.user.is_anonymous&&c.approved&&c.profileLoaded)}
  async function request(name,args={}){
@@ -22,7 +22,7 @@
   previous=document.activeElement;const game=document.getElementById('game');oldInert=game?.inert||false;
   root=document.createElement('section');root.id='ikigai-arena-overlay';root.setAttribute('aria-label','Đấu trường IKIGAI');
   root.style.cssText='position:fixed;inset:0;z-index:9998;background:#090e20;width:100%;height:100dvh';
-  frame=document.createElement('iframe');frame.src='arena-v8/index.html?v=arena-audio-20261201-2';frame.title='Đấu trường IKIGAI · N5/N4';frame.allow='autoplay; fullscreen';
+  frame=document.createElement('iframe');frame.src='arena-v8/index.html?v=arena-hours-20261201-1';frame.title='Đấu trường IKIGAI · N5/N4';frame.allow='autoplay; fullscreen';
   frame.style.cssText='display:block;width:100%;height:100%;border:0';
   root.append(frame);document.body.append(root);if(game)game.inert=true;
   document.body.classList.add('ikigai-arena-open');window.IKIGAI_AUDIO?.suspend?.();frame.focus();

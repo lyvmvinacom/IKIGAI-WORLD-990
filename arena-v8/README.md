@@ -37,3 +37,11 @@ Keep existing character/pet inventory and purchases intact. The previous arena i
 `audio.js` owns one shared Web Audio route for the cached 34 MP3 Foley clips and quiet music. Real gestures inside the iframe unlock it; rejected playback falls back to a primed pool of six HTML audio elements. Failed decodes retry on later gestures. Interrupted contexts can be recreated, with a timeout on resume. Music has its own gain and switch, fades in at 0.13, and ducks during attacks. Map loops reuse six existing original IKIGAI audio assets; two decoded music buffers are retained at most. Hidden pages stop voices/music; leaving the arena releases listeners and closes its context before parent music resumes.
 
 `node arena-v8/verify-audio.cjs` covers all 34 bank entries, six maps, one music loop, independent saved mutes, polyphony, background/resume, decode retry, blocked-context fallback and cleanup using audio/media doubles. `verify-client.cjs` exercises the game with the production audio module loaded. This update has no new device/browser audition: executor and browser were unavailable; iPhone playback still needs a real-device check.
+
+## Opening hours (Vietnam time)
+
+Students may play Monday–Saturday at 17:00–19:00 and 22:00–07:00 the next morning. Sunday is open all day, so Saturday 22:00 through Monday 07:00 is continuous. Closing boundaries are exclusive. Teachers are unrestricted, verified against the existing server account-status function and auth app metadata, never profile or user metadata.
+
+Apply `opening-hours.sql`. The private guard shared by all live RPCs rejects closed hours. The access RPC takes no client clock and returns server time, next opening and closing. The client uses a monotonic short lease, refreshes periodically, closes an active match without recording a win/loss at cutoff, and shows the next opening. Map practice, FX previews and two-player entry share the same gate. No cron job is needed.
+
+Validation: `node --test tests/arena-hours.test.mjs`, `node arena-v8/verify-client.cjs`, and the rolled-back `verify-hours.sql` (70 calendar boundaries plus real RPC permissions). The existing integration SQL uses a fixed-open fixture only inside its rollback transaction.
