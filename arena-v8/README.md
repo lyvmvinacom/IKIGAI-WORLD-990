@@ -31,3 +31,9 @@ Authenticated six-digit rooms replace the offline Python relay. RPCs enforce app
 5. Deploy this source, then publish WPN002–WPN005 in the existing catalog.
 
 Keep existing character/pet inventory and purchases intact. The previous arena implementation remains in app.js but is no longer used by the arena map entry; restoring that entry provides a source-only rollback.
+
+## Arena audio update
+
+`audio.js` owns one shared Web Audio route for the cached 34 MP3 Foley clips and quiet music. Real gestures inside the iframe unlock it; rejected playback falls back to a primed pool of six HTML audio elements. Failed decodes retry on later gestures. Interrupted contexts can be recreated, with a timeout on resume. Music has its own gain and switch, fades in at 0.13, and ducks during attacks. Map loops reuse six existing original IKIGAI audio assets; two decoded music buffers are retained at most. Hidden pages stop voices/music; leaving the arena releases listeners and closes its context before parent music resumes.
+
+`node arena-v8/verify-audio.cjs` covers all 34 bank entries, six maps, one music loop, independent saved mutes, polyphony, background/resume, decode retry, blocked-context fallback and cleanup using audio/media doubles. `verify-client.cjs` exercises the game with the production audio module loaded. This update has no new device/browser audition: executor and browser were unavailable; iPhone playback still needs a real-device check.

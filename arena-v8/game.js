@@ -141,7 +141,7 @@ function clearWork(){autoTurn.cancel();document.body.classList.remove('fx-runnin
 function scene(el,i){el.style.backgroundImage='url("'+MAP_IMAGES[i]+'")';el.style.backgroundPosition='center';el.dataset.scene=i}
 function groupBank(i){const m=MAPS[i];return BANK.filter(q=>q.level===m.level&&q.lesson>=m.lo&&q.lesson<=m.hi)}
 function renderMaps(){MAPS.forEach((m,i)=>{const b=document.createElement('button');b.className='map-card';b.dataset.map=i;b.innerHTML='<div class="map-picture"><div class="atlas"></div><span class="map-number">MAP 0'+(i+1)+'</span></div><div class="map-info"><h3>'+m.name+'</h3><p>'+m.level+' · Minna '+m.lo+'–'+m.hi+'<br>'+groupBank(i).length+' câu thử nghiệm</p><span class="arrow">↗</span></div>';scene(b.querySelector('.atlas'),i);b.onclick=()=>selectMap(i);$(m.level==='N5'?'n5-maps':'n4-maps').append(b)})}
-function selectMap(i){selectedMap=i;$('worlds').hidden=true;$('loadout').hidden=false;$('battle').hidden=true;const m=MAPS[i];scene($('preview-scene'),i);$('selected-range').textContent=m.level+' · Minna '+m.lo+'–'+m.hi;$('preview-level').textContent=m.level+' · MAP 0'+(i+1);$('preview-title').textContent=m.name;$('preview-sub').textContent=m.tag;renderWeapons();updateStart();window.scrollTo(0,0)}
+function selectMap(i){selectedMap=i;arenaAudio.setMap(i);$('worlds').hidden=true;$('loadout').hidden=false;$('battle').hidden=true;const m=MAPS[i];scene($('preview-scene'),i);$('selected-range').textContent=m.level+' · Minna '+m.lo+'–'+m.hi;$('preview-level').textContent=m.level+' · MAP 0'+(i+1);$('preview-title').textContent=m.name;$('preview-sub').textContent=m.tag;renderWeapons();updateStart();window.scrollTo(0,0)}
 function renderWeapons(){
  const order=[0,1,3,2,4];
  $('weapons').innerHTML=order.map(i=>{const w=WEAPONS[i],item=LIVE_WEAPONS.find(x=>x.index===i),owned=liveOwned.has(i);return '<button class="weapon-choice '+(i===4?'legendary':'')+'" data-weapon="'+i+'" aria-pressed="'+(i===selectedWeapon)+'" '+(!owned||liveBusy?'disabled':'')+'>'+weaponHTML(i)+'<b>'+w.name+'</b><small>'+(owned?(i===0?'MẶC ĐỊNH':i===selectedWeapon?'ĐANG DÙNG':'ĐÃ SỞ HỮU'):item.price.toLocaleString('vi-VN')+' xu · Shop')+'</small></button>'}).join('');
@@ -152,7 +152,7 @@ function renderWeapons(){
 function ownName(){return liveSelf?.name||'Học viên IKIGAI'}
 function setMode(m){if(channel&&m!==mode)closePeer();mode=m;document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===m));$('peer-box').hidden=m!=='peer';updateStart()}
 function updateStart(){const b=$('start');if(!liveReady||liveBusy){b.disabled=true;b.textContent=liveBusy?'Đang đồng bộ trang bị…':'Đang đồng bộ tài khoản…';return}b.disabled=mode==='peer'&&(!peerReady||role==='guest');b.textContent=mode==='fx'?'Xem hiệu ứng vũ khí':mode==='peer'?(role==='guest'?'Đã sẵn sàng · Chờ chủ phòng':peerReady?'Bắt đầu trận hai máy':'Ghép cặp trước để chiến đấu'):'Vào đấu trường';$('back-maps').disabled=mode==='peer'&&!!pc}
-function sound(kind,power=false){if(!soundOn)return;try{audio??=new(window.AudioContext||window.webkitAudioContext)();audio.resume().catch(()=>{});const notes={fire:[power?360:650,75,.25],hit:[150,40,.4],wrong:[220,140,.15],pow:[330,800,.32],win:[440,1100,.6]};const [a,b,d]=notes[kind]||notes.fire;const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime;o.type=kind==='fire'?'sawtooth':'sine';o.frequency.setValueAtTime(a,t);o.frequency.exponentialRampToValueAtTime(b,t+d);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.045,t+.015);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(audio.destination);o.start(t);o.stop(t+d+.03)}catch{}}
+function sound(kind,power=false){if(!soundOn)return;try{audio=weaponAudioContext();if(!audio||audio.state!=='running')return;const notes={fire:[power?360:650,75,.25],hit:[150,40,.4],wrong:[220,140,.15],pow:[330,800,.32],win:[440,1100,.6]};const [a,b,d]=notes[kind]||notes.fire;const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime;o.type=kind==='fire'?'sawtooth':'sine';o.frequency.setValueAtTime(a,t);o.frequency.exponentialRampToValueAtTime(b,t+d);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.045,t+.015);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(audio.destination);o.start(t);o.stop(t+d+.03)}catch{}}
 function send(data){if(channel?.readyState==='open')channel.send(JSON.stringify(data))}
 function sendLobby(){send({type:'lobby',map:selectedMap,weapon:selectedWeapon,name:ownName(),pet:ownPet()})}
 function setStatus(text,ok=false){$('connection-status').textContent=text;$('connection-status').classList.toggle('connected',ok)}
@@ -196,7 +196,7 @@ function resolveView(v){beginAutoTurn(v);cancelAnimationFrame(frame);cancelAnima
 function showResolved(v){fxPlaying=false;current={...current,...v};$('stage').classList.remove('cinematic');updateHealth(v);$('question-panel').hidden=false;$('timer').textContent=v.phase==='ended'?'K.O.':'Đã chốt';$('options').querySelectorAll('button').forEach(b=>{b.disabled=true;if(+b.dataset.option===v.q.correct)b.classList.add('right-answer')});$('pow').disabled=true;$('pow').setAttribute('aria-pressed','false');renderPowButton(v.players[me].pow);$('fighter-'+me).classList.remove('armed');const r=v.resolution;$('opponent-state').textContent=r?.reason==='hit'?v.names[r.attacker]+' tấn công thành công':'Không có đòn đánh';$('feedback').textContent=r?.reason==='hit'?v.names[r.attacker]+' đúng trước · '+(r.powered?'POW · ':'')+r.damage+' sát thương. Đáp án: '+v.q.options[v.q.correct]:(r?.reason==='timeout'?'Hết giờ. ':'Cả hai chọn sai. ')+'Đáp án: '+v.q.options[v.q.correct];if(v.phase==='ended'){later(()=>renderResult(v),1200);return}$('next').hidden=true;completeAutoTurn(v)}
 function renderResult(v){battleActive=false;cancelAnimationFrame(clockFrame);cancelAnimationFrame(frame);if(v.phase!=='ended'&&duel){duel.finish();v=snapshot();broadcast()}const win=v.winner;$('result-title').textContent=win===null?'HÒA NHAU':win===me?'BẠN CHIẾN THẮNG!':'HẸN TRẬN SAU!';$('result-sub').textContent=win===null?'Hai bên còn cùng lượng máu.':v.names[win]+' còn '+v.players[win].hp+' HP sau '+(v.round+1)+' câu.';$('result-art').src=$('fighter-'+(win??me)).querySelector('img').src;$('result-stats').innerHTML=v.players.map((p,i)=>'<div><small>'+esc(v.names[i])+'</small><b>'+p.hp+' HP</b><small>'+p.hits+' phát trúng · '+p.damage+' sát thương<br>'+p.powUsed+' lượt POW</small></div>').join('');$('replay').hidden=mode==='peer'&&role==='guest';if(!$('result-dialog').open)$('result-dialog').showModal();sound('win')}
 function lostConnection(){clearWork();resetSocial();battleActive=false;$('disconnect-alert').hidden=false;setStatus('Đã mất kết nối. Ghép cặp lại để chơi trận mới.');peerReady=false;updateStart()}
-function returnMaps(){document.body.classList.remove('in-battle');send({type:'leave'});clearWork();battleActive=false;duel=null;current=null;pausedAt=null;resetSocial();closePeer();$('result-dialog').close();$('rules-dialog').close();$('worlds').hidden=false;$('loadout').hidden=true;$('battle').hidden=true;$('exit').hidden=true;$('stage').classList.remove('cinematic');$('disconnect-alert').hidden=true;setMode('bot');window.scrollTo(0,0)}
+function returnMaps(){arenaAudio.leaveMap();document.body.classList.remove('in-battle');send({type:'leave'});clearWork();battleActive=false;duel=null;current=null;pausedAt=null;resetSocial();closePeer();$('result-dialog').close();$('rules-dialog').close();$('worlds').hidden=false;$('loadout').hidden=true;$('battle').hidden=true;$('exit').hidden=true;$('stage').classList.remove('cinematic');$('disconnect-alert').hidden=true;setMode('bot');window.scrollTo(0,0)}
 function renderFxControls(){$('timer').textContent='FX';$('question-tag').textContent='PHÒNG THỬ HIỆU ỨNG';$('lesson-label').textContent=WEAPONS[selectedWeapon].tier;$('question').textContent=WEAPONS[selectedWeapon].name;$('personal-label').textContent='';$('answer-status').textContent='Thử vũ khí · Không tính trận';$('pow').hidden=false;$('pow').disabled=false;$('pow').setAttribute('aria-pressed','false');renderPowButton(2);$('options').innerHTML='<button class="answer mint" id="fx-normal">Bắn thường · 2 × 5</button><span class="fx-pow-hint">Thử POW bằng nút lớn ở góc trái màn hình.</span>';$('fx-normal').onclick=()=>previewAttack(false);$('feedback').textContent=WEAPONS[selectedWeapon].desc;$('next').hidden=false;$('next').textContent='Đổi vũ khí';$('next').onclick=()=>{clearWork();battleActive=false;document.body.classList.remove('in-battle');$('battle').hidden=true;$('loadout').hidden=false;$('exit').hidden=true;$('pow').hidden=false;$('next').onclick=()=>nextRound()};$('opponent-state').textContent='Phòng xem hiệu ứng';cancelAnimationFrame(clockFrame)}
 function previewAttack(powered){if(fxPlaying)return;const v={...current,players:current.players.map((p,i)=>({...p,hp:i===1?(powered?80:90):100})),resolution:{reason:'hit',attacker:0,powered,damage:powered?20:10,shots:powered?[10,10]:[5,5]}};playAttack(v,()=>{$('stage').classList.remove('cinematic');fxPlaying=false;updateHealth(current);$('fighter-1').querySelector('.sprite').classList.remove('ko')})}
 const turnKey=v=>v.match+':'+v.round;
@@ -357,83 +357,40 @@ function thrownWeaponPhase(plan, shot, elapsed) {
   return null;
 }
 
-// Original offline-rendered material Foley. Decode once, play cached buffers.
-let weaponBus=null,weaponCompressor=null,weaponAudioReady=null,weaponAudioSide=0,weaponDecoded=false;
-const weaponAudioNodes=new Set(),weaponBuffers=new Map(),weaponVoices=new Map();
-function weaponAudioContext(){
- if(!soundOn)return null;
- try{
-  if(!audio||audio.state==='closed'){
-   audio=new(window.AudioContext||window.webkitAudioContext)({latencyHint:'interactive'});
-   weaponBus=null;weaponAudioReady=null;weaponDecoded=false;weaponBuffers.clear();
+// Keep SFX and background music on one gesture-unlocked audio route.
+let weaponAudioSide=0;
+const arenaAudio=window.IKIGAI_CREATE_ARENA_AUDIO({
+ clips:WEAPON_SFX,
+ tracks:[{"name":"Thung lũng Sakura","src":"../assets/audio/n5-study.wav"},{"name":"Phố đèn lồng","src":"../assets/audio/login-japan-ambient.wav"},{"name":"Vịnh ngọc xanh","src":"../assets/audio/classroom-focus.wav"},{"name":"Đền lá đỏ","src":"../assets/audio/arena-challenge.wav"},{"name":"Vương quốc băng","src":"../assets/audio/n4-study.wav"},{"name":"Thiên cung tinh tú","src":"../assets/audio/jft-study.wav"}],
+ onState(state){
+  soundOn=state.sfx;
+  const fx=$('sound');if(fx){fx.textContent='Hiệu ứng '+(state.sfx?'bật':'tắt');fx.setAttribute('aria-pressed',String(state.sfx))}
+  const music=$('music');if(music){music.textContent='Nhạc '+(state.music?'bật':'tắt');music.setAttribute('aria-pressed',String(state.music))}
+  const status=$('audio-status');if(status){
+   status.textContent=state.musicError?state.musicError:state.blocked?'Chạm lại vào map hoặc nút âm thanh để tiếp tục phát.':!state.ready?'Chạm vào map để bật âm thanh.':state.decoded<state.total?'Đang chuẩn bị âm thanh vũ khí…':'Âm thanh vũ khí đã sẵn sàng.';
+   status.dataset.loaded=String(state.decoded);status.dataset.total=String(state.total);
   }
-  if(!weaponBus){
-   weaponBus=audio.createGain();weaponBus.gain.value=.62;
-   weaponCompressor=audio.createDynamicsCompressor();
-   weaponCompressor.threshold.value=-10;weaponCompressor.knee.value=8;
-   weaponCompressor.ratio.value=12;weaponCompressor.attack.value=.002;weaponCompressor.release.value=.16;
-   weaponBus.connect(weaponCompressor);weaponCompressor.connect(audio.destination);
-  }
-  return audio;
- }catch{return null}
-}
-function warmWeaponAudio(){
- const ac=weaponAudioContext();if(!ac)return Promise.resolve();
- // Called in a real click/tap/keydown; iOS can suspend/interupt audio after backgrounding.
- if(ac.state!=='running')ac.resume().catch(()=>{});
- if(!weaponAudioReady)weaponAudioReady=Promise.all(Object.entries(WEAPON_SFX).map(async([key,src])=>{
-  try{const bytes=Uint8Array.from(atob(src),c=>c.charCodeAt(0));
-   const decoded=await ac.decodeAudioData(bytes.buffer);weaponBuffers.set(key,decoded);
-  }catch{/* One unavailable clip must not block gameplay or the remaining bank. */}
- })).then(()=>{weaponDecoded=true;const el=$('audio-status');
-  if(el){el.textContent=!soundOn?'Đã tắt âm thanh':weaponBuffers.size===Object.keys(WEAPON_SFX).length?'Âm thanh vũ khí đã sẵn sàng':'Một số âm thanh chưa tải được. Hãy mở lại bản thử.';
-   el.dataset.loaded=String(weaponBuffers.size);el.dataset.total=String(Object.keys(WEAPON_SFX).length)}
- });
- return weaponAudioReady;
-}
-function stopWeaponAudio(){
- for(const voice of [...weaponAudioNodes]){try{voice.source.stop()}catch{}voice.cleanup()}
-}
-function setWeaponAudioEnabled(enabled){
- if(weaponBus&&audio){weaponBus.gain.cancelScheduledValues(audio.currentTime);weaponBus.gain.setTargetAtTime(enabled?.62:0,audio.currentTime,.012)}
- if(enabled)warmWeaponAudio();else stopWeaponAudio();
- const el=$('audio-status');if(el)el.textContent=enabled?'Âm thanh vũ khí đã bật':'Đã tắt âm thanh';
-}
-function playWeaponClip(key,volume=1,pan=0,seconds=0){
- const ac=weaponAudioContext(),buffer=weaponBuffers.get(key);
- if(!ac||!buffer||ac.state!=='running'||document.hidden||!soundOn)return;
- // Bound polyphony; do not allocate filters/noise buffers at the visual impact.
- if(weaponAudioNodes.size>=16)[...weaponAudioNodes][0].source.stop();
- const source=ac.createBufferSource(),gain=ac.createGain();source.buffer=buffer;
- source.playbackRate.value=1+(Math.random()-.5)*.042;
- const length=Math.min(buffer.duration/source.playbackRate.value,seconds||10),t=ac.currentTime;
- gain.gain.setValueAtTime(volume,t);gain.gain.setValueAtTime(volume,t+Math.max(0,length-.045));
- gain.gain.linearRampToValueAtTime(0,t+length);
- source.connect(gain);
- const panner=ac.createStereoPanner?.();
- if(panner){panner.pan.value=pan;gain.connect(panner);panner.connect(weaponBus)}else gain.connect(weaponBus);
- const voice={source,cleanup(){weaponAudioNodes.delete(voice);source.disconnect();gain.disconnect();panner?.disconnect()}};
- source.onended=voice.cleanup;weaponAudioNodes.add(voice);source.start(t);source.stop(t+length+.01);
-}
+ },
+ onMusicError(){const status=$('audio-status');if(status)status.textContent='Chưa tải được nhạc map. Chạm nút Nhạc để thử lại.'}
+});
+function weaponAudioContext(){audio=arenaAudio.context();return soundOn?audio:null}
+function warmWeaponAudio(){return arenaAudio.unlock()}
+function stopWeaponAudio(){arenaAudio.stopSfx()}
+function setWeaponAudioEnabled(value){arenaAudio.setSfx(value)}
+function playWeaponClip(...args){return arenaAudio.playClip(...args)}
 function weaponSound(index,kind,powered=false,duration=0){
  if(!soundOn||document.hidden)return;
- const epoch=generation;
- function play(){
-  if(epoch!==generation||!soundOn||document.hidden)return;
-  const prefix=index+'.'+kind,variants=kind==='launch'||kind==='hit';
-  const variation=weaponVoices.get(prefix)||0;weaponVoices.set(prefix,variation+1);
-  const key=variants?prefix+'.'+variation%2:prefix;
-  const direction=weaponAudioSide===0?-1:1;
-  const pan=(kind==='hit'?-direction:direction)*(kind==='flight'||kind==='return'?.08:.24);
-  const gain=kind==='charge'?.68:kind==='flight'?.32:kind==='return'?.36:kind==='reload'?.48:kind==='launch'?(.82+(index===3?.05:0)):.75;
-  playWeaponClip(key,gain*(powered?1.06:1),pan,duration?Math.max(.10,duration/1000):0);
-  if(powered&&kind==='hit'&&index!==0)playWeaponClip('pow.hit',.33,pan);
- }
- if(weaponDecoded)play();else warmWeaponAudio().then(play);
+ const prefix=index+'.'+kind,variants=kind==='launch'||kind==='hit';
+ const variation=weaponVoices.get(prefix)||0;weaponVoices.set(prefix,variation+1);
+ const key=variants?prefix+'.'+variation%2:prefix;
+ const direction=weaponAudioSide===0?-1:1;
+ const pan=(kind==='hit'?-direction:direction)*(kind==='flight'||kind==='return'?.08:.24);
+ const gain=kind==='charge'?.68:kind==='flight'?.32:kind==='return'?.36:kind==='reload'?.48:kind==='launch'?(.82+(index===3?.05:0)):.75;
+ playWeaponClip(key,gain*(powered?1.06:1),pan,duration?Math.max(.10,duration/1000):0);
+ if(powered&&kind==='hit'&&index!==0)playWeaponClip('pow.hit',.33,pan);
 }
-document.addEventListener('pointerdown',()=>{if(soundOn)warmWeaponAudio()},{capture:true,passive:true});
-document.addEventListener('keydown',()=>{if(soundOn)warmWeaponAudio()},{capture:true});
-document.addEventListener('visibilitychange',()=>{if(document.hidden)stopWeaponAudio()});
+const weaponVoices=new Map();
+$('music').onclick=()=>arenaAudio.setMusic(!arenaAudio.musicEnabled);
 
 // Original illustrated weapons; choreography studied from the supplied reference video.
 const weaponImages=WEAPON_ART.map(src=>{const img=new Image();img.src=src;return img});
@@ -794,7 +751,7 @@ function playPowerAttack(v,onEnd){
 
 
 function playAttack(v,onEnd){
- weaponAudioSide=v.resolution.attacker;
+ weaponAudioSide=v.resolution.attacker;arenaAudio.duck(v.resolution.powered?6500:4500);
  const stage=$('stage');stage.dataset.fxTier=v.resolution.powered?'pow':'normal';stage.dataset.fxWeapon=String(v.weapons[v.resolution.attacker]);
  document.body.classList.add('fx-running');$('pow').disabled=true;
  const finish=()=>{onEnd();document.body.classList.remove('fx-running');if(mode==='fx'&&battleActive){$('pow').disabled=false;renderPowButton(2)}};
@@ -812,7 +769,7 @@ async function startLan(join){if(!lanAvailable)return;closePeer();role=join?'gue
 
 
 $('start').onclick=startMatch;$('back-maps').onclick=returnMaps;$('exit').onclick=returnMaps;$('disconnect-back').onclick=returnMaps;$('back-result').onclick=returnMaps;$('replay').onclick=startMatch;$('next').onclick=()=>nextRound();$('pow').onclick=togglePow;
-$('rules').onclick=()=>{autoTurn.pause();pauseLocal();$('rules-dialog').showModal()};$('close-rules').onclick=()=>{$('rules-dialog').close();resumeLocal()};$('rules-dialog').addEventListener('close',()=>{autoTurn.resume();resumeLocal()});$('result-dialog').addEventListener('cancel',e=>{e.preventDefault();returnMaps()});$('sound').onclick=()=>{soundOn=!soundOn;setWeaponAudioEnabled(soundOn);$('sound').setAttribute('aria-pressed',soundOn);$('sound').textContent='Âm thanh '+(soundOn?'bật':'tắt');if(soundOn)sound('pow')};
+$('rules').onclick=()=>{autoTurn.pause();pauseLocal();$('rules-dialog').showModal()};$('close-rules').onclick=()=>{$('rules-dialog').close();resumeLocal()};$('rules-dialog').addEventListener('close',()=>{autoTurn.resume();resumeLocal()});$('result-dialog').addEventListener('cancel',e=>{e.preventDefault();returnMaps()});$('sound').onclick=()=>{soundOn=!soundOn;setWeaponAudioEnabled(soundOn);$('sound').setAttribute('aria-pressed',soundOn);$('sound').textContent='Hiệu ứng '+(soundOn?'bật':'tắt');if(soundOn)sound('pow')};
 document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));$('create-room').onclick=createRoom;$('join-room').onclick=joinRoom;$('apply-signal').onclick=applySignal;$('disconnect').onclick=()=>{send({type:'leave'});closePeer();setStatus('Đã ngắt kết nối. Bạn có thể tạo hoặc vào phòng mới.')};$('copy-signal').onclick=async()=>{try{await navigator.clipboard.writeText($('signal-out').value);$('copy-signal').textContent='Đã sao chép';setTimeout(()=>$('copy-signal').textContent='Sao chép mã',1500)}catch{$('signal-out').select();setStatus('Hãy nhấn Ctrl+C để sao chép mã đang được chọn.')}};$('player-name').onchange=()=>{if(channel?.readyState==='open'){if(role==='host')sendLobby();else send({type:'ready',name:ownName(),weapon:selectedWeapon,pet:ownPet()})}};
 document.addEventListener('keydown',e=>{if(e.repeat||e.ctrlKey||e.metaKey||e.altKey||!battleActive||$('rules-dialog').open||$('result-dialog').open||['INPUT','TEXTAREA'].includes(e.target.tagName))return;const k=e.key.toLowerCase();if(k==='q'){e.preventDefault();togglePow()}const i=['a','s','d','f'].indexOf(k);if(i>=0){e.preventDefault();submitMine(i)}});document.addEventListener('visibilitychange',()=>{if(document.hidden){if(mode==='bot')autoTurn.pause();pauseLocal()}else if(!$('rules-dialog').open){if(mode==='bot')autoTurn.resume();resumeLocal()}});
 

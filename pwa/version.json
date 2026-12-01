@@ -1,7 +1,7 @@
 {
-  "release": "2026.12.01-launch-2",
+  "release": "2026.12.01-arena-audio-2",
   "pwa": "1.0.2",
   "game": "10.6.0",
   "date": "2026-12-01",
-  "notes": "Sửa khởi động từ icon PWA: thư viện đăng nhập cùng ứng dụng, tự thoát màn mở đầu khi bị kẹt."
+  "notes": "Khôi phục âm thanh vũ khí, tự tiếp tục sau khi để nền; nhạc nền riêng cho 6 map với nút điều khiển độc lập."
 }

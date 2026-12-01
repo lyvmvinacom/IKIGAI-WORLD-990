@@ -94,8 +94,9 @@ async function startOnline(join){
  finally{$('lan-create').disabled=false;$('lan-join').disabled=false;updateStart()}
 }
 $('lan-create').onclick=()=>startOnline(false);$('lan-join').onclick=()=>startOnline(true);
-$('world-back').onclick=()=>{send({type:'leave'});closePeer();clearWork();liveGate?.close()};
-addEventListener('message',e=>{if(e.origin===location.origin&&e.source===parent&&e.data?.type==='ikigai-arena-unmount'){closePeer();clearWork()}});
+$('world-back').onclick=async()=>{send({type:'leave'});closePeer();clearWork();await arenaAudio.destroy();liveGate?.close()};
+addEventListener('message',e=>{if(e.origin===location.origin&&e.source===parent&&e.data?.type==='ikigai-arena-unmount'){closePeer();clearWork();arenaAudio.destroy()}});
+addEventListener('pagehide',()=>arenaAudio.destroy());
 (async()=>{
  try{
   applyLiveContext(await arenaRpc('ikigai_arena_context'));liveReady=true;lanAvailable=true;
