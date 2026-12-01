@@ -39,6 +39,7 @@ window.supabase={createClient(){return {
       const errors=[]; page.on('pageerror',e=>errors.push(e.message));
       await page.route('**/*',route=>{
         const url=new URL(route.request().url());
+        if(url.pathname.endsWith('/vendor/supabase-2.120.0.js'))return route.fulfill({contentType:'application/javascript',body:backend});
         if(url.hostname!=='127.0.0.1')return url.pathname.includes('supabase-js')?route.fulfill({contentType:'application/javascript',body:backend}):route.abort();
         if(process.env.PWA_TEST_BASELINE && /\/input-landscape\.(js|css)$/.test(url.pathname) && (process.env.PWA_TEST_BASELINE!=='js'||url.pathname.endsWith('.js')))return route.fulfill({contentType:mime[path.extname(url.pathname)],body:execFileSync('git',['show','HEAD:'+url.pathname.slice(1)],{cwd:root})});
         return route.continue();

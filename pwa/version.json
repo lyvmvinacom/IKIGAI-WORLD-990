@@ -1,7 +1,7 @@
 {
-  "release": "2026.12.01-arena-1",
-  "pwa": "1.0.1",
+  "release": "2026.12.01-launch-2",
+  "pwa": "1.0.2",
   "game": "10.6.0",
   "date": "2026-12-01",
-  "notes": "Đấu trường N5/N4 sáu map; AK mặc định, vũ khí mua bằng xu; đồng bộ nhân vật, thú cưng, bảng xếp hạng và tự chuyển câu."
+  "notes": "Sửa khởi động từ icon PWA: thư viện đăng nhập cùng ứng dụng, tự thoát màn mở đầu khi bị kẹt."
 }

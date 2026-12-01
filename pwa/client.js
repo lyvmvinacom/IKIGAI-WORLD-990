@@ -2,7 +2,7 @@
 (() => {
   "use strict";
   const ROOT=new URL("../",document.currentScript.src);
-  const CURRENT="2026.12.01-3";
+  const CURRENT="2026.12.01-launch-2";
   const $=id=>document.getElementById(id);
   const standaloneMedia=window.matchMedia("(display-mode: standalone)");
   const installed=()=>standaloneMedia.matches||navigator.standalone===true;
@@ -22,16 +22,26 @@
     const exitAt=changeAt+(reduced?250:850)+hold;
     const finishAt=exitAt+350;
     splash.style.setProperty('--ik-intro-duration',finishAt+'ms');
-    let frame=0,last=null,elapsed=0,closed=false,starting=false;
+    let frame=0,last=null,elapsed=0,closed=false,starting=false,watchdog=null;
+    const openedAt=Date.now();
     const paused=()=>{last=null;splash.classList.toggle("ik-intro-paused",document.hidden)};
     const remove=()=>{
-      closed=true;cancelAnimationFrame(frame);splash.remove();
-      document.removeEventListener("visibilitychange",paused);
+      closed=true;clearTimeout(watchdog);cancelAnimationFrame(frame);splash.remove();
+      document.removeEventListener("visibilitychange",resume);
+      window.removeEventListener("pageshow",resume);
       if(closeIntro===remove)closeIntro=null;
     };
+    const resume=()=>{
+      if(!document.hidden&&Date.now()-openedAt>=12000){remove();return}
+      paused();
+    };
     closeIntro=remove;
+    // Installed iOS apps may restore without delivering animation frames.
+    // Access to login must not depend on the animation loop completing.
+    watchdog=setTimeout(remove,12000);
     splash.querySelector(".ik-intro-skip")?.addEventListener("click",remove);
-    document.addEventListener("visibilitychange",paused);
+    document.addEventListener("visibilitychange",resume);
+    window.addEventListener("pageshow",resume);
     function tick(now){
       if(closed)return;
       if(!document.hidden){
