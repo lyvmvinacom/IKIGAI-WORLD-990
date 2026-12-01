@@ -60,3 +60,15 @@
  position:absolute;top:6px;right:0;margin:0;min-height:30px;
  font-size:clamp(10px,1.2vmax,14px);line-height:1.2;
 }
+
+/* Weapons have explicit opt-in slots: only podium/rank rows, never map or lesson actors. */
+#worldLeaderboard .hall-place .hall-podium-companions[data-weapon-owner]>img.ik-equipped-weapon{
+ position:absolute!important;left:8%!important;right:auto!important;top:49%!important;bottom:auto!important;
+ translate:none!important;transform:rotate(-12deg)!important;margin:0!important;padding:0!important;
+ width:30%!important;height:37%!important;object-fit:contain!important;object-position:center!important;
+ z-index:5;pointer-events:none;animation:none!important;filter:drop-shadow(0 2px 3px #0008)
+}
+#worldLeaderboard .hall-place .hall-podium-companions[data-weapon-owner]>img.ik-equipped-weapon[data-weapon="WPN004"]{top:43%!important}
+#worldLeaderboard .hall-rank-loadout{position:relative;display:inline-block;flex:0 0 46px;width:46px;height:36px;vertical-align:middle}
+#worldLeaderboard .hall-rank-loadout>img[data-cosmetic-user]{position:absolute;left:0;bottom:0;width:32px;height:36px;object-fit:contain}
+#worldLeaderboard .hall-rank-loadout>img.ik-equipped-weapon{position:absolute!important;left:26px!important;bottom:1px!important;width:22px!important;height:22px!important;object-fit:contain!important;border:0!important;border-radius:0!important;pointer-events:none}

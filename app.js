@@ -87,7 +87,7 @@ async function enterWorld(){
  const {data:access,error:accessError}=await client.rpc('ikigai_account_status');if(accessError)throw accessError;
  if(!access?.allowed){const message=access?.status==='rejected'?'Yêu cầu đăng ký chưa được giáo viên chấp nhận. Vui lòng liên hệ giáo viên.':access?.status==='guest_disabled'?'IKIGAI không còn hỗ trợ chế độ khách. Vui lòng đăng ký và chờ phê duyệt.':'Tài khoản đang chờ giáo viên phê duyệt. Bạn chưa thể vào học.';await client.auth.signOut();user=null;throw Error(message)}
  accountApproved=true;role=access.teacher?'teacher':'student';if(access.teacher){nickname=window.IKIGAI_TEACHER_LOGIN.displayName(user);gender='male';avatar=0}
- localStorage.setItem('ikigaiRememberLogin',String(!!$('rememberLogin')?.checked));$('login').hidden=true;$('openQuestionManager').hidden=role!=='teacher';window.IKIGAI_AUDIO?.play('map');$('hudName').textContent=nickname;$('hudRole').textContent=role==='teacher'?'GIÁO VIÊN · '+nickname:role==='guest'?'KHÁCH · PHIÊN TẠM':'HỌC VIÊN IKIGAI';$('hudAvatar').textContent=role==='teacher'?'👨🏻‍🏫':'🌸';await loadPlayerProfile();await window.IKIGAI_COSMETICS?.init({context:()=>({client,user,role,profileLoaded,nickname}),onState:shopStateChanged,onError:toast});save();window.IKIGAI_APPROVALS?.init(()=>({client,user,role}));window.IKIGAI_EXAM_HISTORY?.init(()=>({client,user,role}));window.IKIGAI_DIARY?.init(()=>({client,user,role,place:$('roomScene').hidden?'map':currentPlace}));await connectRealtime();renderMembers();await loadBank();renderActors();try{await window.IKIGAI_TASKS?.init(()=>({client,user,role}),place=>{if(!$('roomScene').hidden)backMap();enterPlace(place);});}catch(taskError){console.warn('Task initialization:',taskError);}toast('🌸 Chào mừng '+nickname+' đến IKIGAI WORLD!')}
+ localStorage.setItem('ikigaiRememberLogin',String(!!$('rememberLogin')?.checked));$('login').hidden=true;$('openQuestionManager').hidden=role!=='teacher';window.IKIGAI_AUDIO?.play('map');$('hudName').textContent=nickname;$('hudRole').textContent=role==='teacher'?'GIÁO VIÊN · '+nickname:role==='guest'?'KHÁCH · PHIÊN TẠM':'HỌC VIÊN IKIGAI';$('hudAvatar').textContent=role==='teacher'?'👨🏻‍🏫':'🌸';await loadPlayerProfile();await window.IKIGAI_COSMETICS?.init({context:()=>({client,user,role,profileLoaded,nickname}),onState:shopStateChanged,onError:toast});save();window.IKIGAI_APPROVALS?.init(()=>({client,user,role}));window.IKIGAI_EXAM_HISTORY?.init(()=>({client,user,role}));window.IKIGAI_DIARY?.init(()=>({client,user,role,place:window.IKIGAI_ARENA?.active?'arena':$('roomScene').hidden?'map':currentPlace}));await connectRealtime();renderMembers();await loadBank();renderActors();try{await window.IKIGAI_TASKS?.init(()=>({client,user,role}),place=>{if(!$('roomScene').hidden)backMap();enterPlace(place);});}catch(taskError){console.warn('Task initialization:',taskError);}toast('🌸 Chào mừng '+nickname+' đến IKIGAI WORLD!')}
 async function connectRealtime(){if(channel){try{await client.removeChannel(channel)}catch(e){}}joined=false;realtimeStatus='CONNECTING';renderMembers();channel=client.channel(ROOM,{config:{private:true,presence:{key:user.id},broadcast:{self:false}}});
 channel.on('presence',{event:'sync'},()=>{const state=channel.presenceState();people=Object.create(null);Object.values(state).flat().forEach(p=>{if(p.user_id&&p.user_id!==user.id)people[p.user_id]=p});renderActors();renderMembers();if(!$('roomScene').hidden){renderRoomPeers();}updateArenaLobby()});
 channel.on('broadcast',{event:'position'},({payload})=>{if(!payload||payload.user_id===user.id)return;const p=people[payload.user_id]||{};Object.assign(p,payload);people[payload.user_id]=p;updateActor(payload);renderMembers()});
@@ -97,7 +97,7 @@ channel.on('broadcast',{event:'arena-match'},({payload})=>handleArenaMatchEvent(
 channel.on('broadcast',{event:'scene'},({payload})=>{if(payload?.user_id!==user.id&&payload?.scene==='room')toast(`${payload.name} đã vào ${placeData[payload.place]?.[0]||'một phòng'}`)});
 const status=await new Promise(resolve=>{const timer=setTimeout(()=>resolve('TIMEOUT'),10000);channel.subscribe(async s=>{if(s==='SUBSCRIBED'){clearTimeout(timer);joined=true;realtimeStatus=s;renderMembers();await channel.track(profile());$('connectionStatus')?.classList.add('connected');resolve(s)}else if(s==='CHANNEL_ERROR'||s==='TIMED_OUT'||s==='CLOSED'){clearTimeout(timer);joined=false;realtimeStatus=s;renderMembers();resolve(s)}})});
 if(status!=='SUBSCRIBED'){joined=false;realtimeStatus=status;renderMembers();}if(status!=='SUBSCRIBED')toast('Chưa kết nối được máy chủ nhiều người chơi. Bạn vẫn có thể học cục bộ.');}
-function profile(){return {user_id:user.id,id:user.id,name:nickname,role:role==='teacher'?'teacher':role==='guest'?'guest':'student',gender,avatar,hair:characterHair,face:characterFace,x:myPos.x,y:myPos.y,moving:!!myPos.moving,direction:myPos.direction||'down',scene:$('roomScene').hidden?'map':'room',place:currentPlace||'map',roomX:roomPos.x,roomY:roomPos.y,xp:Number(xp||0),level:rankLevel(xp),online_at:new Date().toISOString()}}
+function profile(){return {user_id:user.id,id:user.id,name:nickname,role:role==='teacher'?'teacher':role==='guest'?'guest':'student',gender,avatar,hair:characterHair,face:characterFace,x:myPos.x,y:myPos.y,moving:!!myPos.moving,direction:myPos.direction||'down',scene:window.IKIGAI_ARENA?.active?'room':$('roomScene').hidden?'map':'room',place:currentPlace||'map',roomX:roomPos.x,roomY:roomPos.y,xp:Number(xp||0),level:rankLevel(xp),online_at:new Date().toISOString()}}
 async function loadPlayerProfile(){xp=0;coins=0;profileLoaded=false;if(role==='guest'){save();return}try{const {data,error}=await client.rpc('ikigai_ensure_profile',{p_nickname:nickname,p_gender:gender,p_avatar:avatar,p_hair:characterHair,p_face:characterFace});if(error)throw error;const row=Array.isArray(data)?data[0]:data;if(row){nickname=row.nickname||nickname;gender=row.gender||gender;avatar=Number(row.avatar||0);characterHair=Number(row.hair||0);characterFace=Number(row.face||0);characterLocked=!!row.character_locked;updateCharacterBuilder();xp=Number(row.xp||0);coins=Number(row.coins||0)}profileLoaded=true;$('hudName').textContent=nickname;save()}catch(e){console.error('Profile sync:',e);toast('Chưa đồng bộ được hồ sơ/XP. Hãy kiểm tra migration Supabase IKIGAI 10.5.7.');save()}}
 let awardSet=null,awardAttempt=null,lastQuizCoins=0,lastQuizXp=0,quizRewardRoom='',quizRewardGroup='',quizRewardLesson=null;
 window.IKIGAI_REWARDS={rpc:async(name,args)=>{
@@ -259,7 +259,17 @@ function showRankCelebration(player,level){
 }
 function renderClassLeaderboard(){const host=$('classLeaderboard');if(host){host.innerHTML='';host.hidden=true;}}
 
-function enterPlace(p){window.IKIGAI_DIARY?.study(null);closeSettings();closeMembers();roomQuizRequest++;window.IKIGAI_AUDIO?.play(p);currentPlace=p;$('mapScene').hidden=true;$('roomScene').hidden=false;let title='',inside='';
+function openArenaV8(){
+ if(!client||!user||!accountApproved||!profileLoaded){toast('Hãy đăng nhập và đồng bộ tài khoản trước khi vào đấu trường.');return}
+ window.IKIGAI_DIARY?.study(null);closeSettings();closeMembers();roomQuizRequest++;
+ if(!$('roomScene').hidden){backMap();if(!$('roomScene').hidden)return}
+ currentPlace='arena';$('mapScene').hidden=true;
+ window.IKIGAI_ARENA.open({context:()=>({client,user,approved:accountApproved,profileLoaded}),
+  onClose:()=>{currentPlace='';$('mapScene').hidden=false;if(channel&&joined)channel.track(profile()).catch(()=>{});window.IKIGAI_AUDIO?.play('map')}});
+ if(channel&&joined)channel.track(profile()).catch(()=>{});
+}
+
+function enterPlace(p){if(p==='arena'){openArenaV8();return}window.IKIGAI_DIARY?.study(null);closeSettings();closeMembers();roomQuizRequest++;window.IKIGAI_AUDIO?.play(p);currentPlace=p;$('mapScene').hidden=true;$('roomScene').hidden=false;let title='',inside='';
 const decor='<div class="wall"></div><div class="floor"></div><div class="window left"></div><div class="window right"></div>';
 if(p==='class'){
  title='LỚP HỌC IKIGAI';
@@ -1102,7 +1112,7 @@ function renderHallPodium(rows){
   return `<article class="hall-place place-${rank}">
    <div class="hall-place-glow"></div>
    
-   <div class="hall-podium-companions" data-pet-owner="${hallSafe(p.user_id)}"><img src="${hallPortrait(p)}" ${portraitAttrs(p)} alt="Nhân vật ${hallSafe(p.nickname)}"></div>
+   <div class="hall-podium-companions" data-weapon-owner="${hallSafe(p.user_id)}" data-pet-owner="${hallSafe(p.user_id)}"><img src="${hallPortrait(p)}" ${portraitAttrs(p)} alt="Nhân vật ${hallSafe(p.nickname)}"></div>
    <div class="hall-place-step">
     <strong class="hall-medal" aria-label="Hạng ${rank}">${rank}</strong>
     <b class="hall-podium-name" title="${hallSafe(p.nickname)}">${hallSafe(p.nickname)}</b>
@@ -1123,7 +1133,7 @@ function renderHallList(rows){
  const remaining=rows.slice(3,100);
  list.innerHTML=remaining.length?remaining.map((p,i)=>`<article class="hall-rank-row">
   <b class="hall-rank-number">${i+4}</b>
-  <span class="hall-rank-person"><img src="${hallPortrait(p)}" ${portraitAttrs(p)} alt=""><strong title="${hallSafe(p.nickname)}">${hallSafe(p.nickname)}</strong></span>
+  <span class="hall-rank-person"><span class="hall-rank-loadout" data-weapon-owner="${hallSafe(p.user_id)}"><img src="${hallPortrait(p)}" ${portraitAttrs(p)} alt=""></span><strong title="${hallSafe(p.nickname)}">${hallSafe(p.nickname)}</strong></span>
   <b class="hall-level">Lv.${hallLevel(p.xp)}</b>
   <b class="hall-exp">${Number(p.xp||0).toLocaleString('vi-VN')}</b>
   <span class="hall-rank-title" title="${hallSafe(hallTitle(p.xp))}">${hallSafe(hallTitle(p.xp))}</span>

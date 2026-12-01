@@ -5,6 +5,9 @@
  let hooks=null, client=null, self=null, state=null, channel=null, observer=null, timer=null, paintTimer=null, busy=false;
  const isUUID=id=>typeof id==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id);
  const sprite=id=>/^(VIP\d{3}|PET\d{3})$/.test(id||'')?`shop/sprites/${id}.png?v=20261116-hd-1`:null;
+ const weaponItems=[{"id":"WPN001","kind":"weapon","name":"AK47","price":0,"rarity":"R","published":true,"default":true,"index":0,"art":"ak"},{"id":"WPN002","kind":"weapon","name":"Lu gạch","price":3000,"rarity":"R","published":true,"index":1,"art":"jar"},{"id":"WPN003","kind":"weapon","name":"Pháo","price":5000,"rarity":"SR","published":true,"index":3,"art":"cannon"},{"id":"WPN004","kind":"weapon","name":"Rìu chiến","price":8000,"rarity":"SSR","published":true,"index":2,"art":"axe"},{"id":"WPN005","kind":"weapon","name":"Boomerang","price":12000,"rarity":"UR","published":true,"index":4,"art":"boom"}];
+ const weaponFor=id=>weaponItems.find(x=>x.id===(cache.get(id)?.weapon_id||'WPN001'))||weaponItems[0];
+ const weaponSprite=id=>'arena-v8/assets/weapon-'+weaponFor(id).art+'.webp';
  const context=()=>hooks?.context?.()||{};
  function permitted(){const c=context();return !!(c.user&&!c.user.is_anonymous&&c.role==='student'&&c.profileLoaded);}
  function errorMessage(error){const code=String(error?.message||error);const messages={AUTH_REQUIRED:'Hãy đăng nhập bằng tài khoản học viên để dùng Shop.',STUDENT_REQUIRED:'Chỉ tài khoản học viên được mua và trang bị.',PROFILE_REQUIRED:'Hồ sơ chưa đồng bộ. Hãy đăng nhập lại.',SHOP_DISABLED:'Shop đang tạm bảo trì.',ITEM_UNAVAILABLE:'Vật phẩm hiện không được bán.',PRICE_CHANGED:'Giá đã thay đổi. Hãy tải lại Shop trước khi mua.',INSUFFICIENT_COINS:'Bạn chưa đủ xu để mua vật phẩm này.',NOT_OWNED:'Bạn chưa sở hữu vật phẩm này.',INVALID_KIND:'Loại vật phẩm chưa đúng.'};return Object.entries(messages).find(([key])=>code.includes(key))?.[1]||'Chưa kết nối được Shop. Hãy kiểm tra mạng rồi tải lại.';}
@@ -27,18 +30,28 @@
    ensure([id]);
   }
  }
- function schedule(){clearTimeout(paintTimer);paintTimer=setTimeout(paint,60);}
+ function paintWeapons(){
+  for(const actor of document.querySelectorAll('[data-weapon-owner]')){
+   const id=actor.dataset.weaponOwner;if(!isUUID(id))continue;
+   const item=weaponFor(id),src=weaponSprite(id);let img=actor.querySelector(':scope>.ik-equipped-weapon');
+   if(!img){img=document.createElement('img');img.className='ik-equipped-weapon';img.draggable=false;actor.append(img)}
+   if(img.getAttribute('src')!==src)img.setAttribute('src',src);
+   img.alt=item.name;img.title=item.name;img.dataset.weapon=item.id;
+   ensure([id]);
+  }
+ }
+ function schedule(){clearTimeout(paintTimer);paintTimer=setTimeout(()=>{paint();paintWeapons()},60);}
  async function ensure(ids,force=false){
   const now=Date.now(), wanted=[...new Set(ids)].filter(id=>isUUID(id)&&!pending.has(id)&&(force||!queried.has(id)||now-queried.get(id)>15000));
   if(!client||!wanted.length)return;
   wanted.forEach(id=>pending.add(id));
-  try{const {data,error}=await client.from('ikigai_world_cosmetics').select('user_id,character_id,pet_id').in('user_id',wanted.slice(0,200));if(error)throw error;
+  try{const {data,error}=await client.from('ikigai_world_cosmetics').select('user_id,character_id,pet_id,weapon_id').in('user_id',wanted.slice(0,200));if(error)throw error;
    for(const id of wanted.slice(0,200)){cache.set(id,null);queried.set(id,now);}for(const row of data||[])cache.set(row.user_id,row);schedule();
   }catch(error){wanted.forEach(id=>queried.set(id,now-10000));}finally{wanted.forEach(id=>pending.delete(id));}
  }
  function accept(next){
   state=next;const equip=Object.fromEntries((next.equipment||[]).map(x=>[x.kind,x.item_id]));
-  if(self){cache.set(self,{user_id:self,character_id:equip.character||null,pet_id:equip.pet||null});queried.set(self,Date.now());}
+  if(self){cache.set(self,{user_id:self,character_id:equip.character||null,pet_id:equip.pet||null,weapon_id:equip.weapon||null});queried.set(self,Date.now());}
   hooks?.onState?.(next);schedule();return next;
  }
  async function rpc(name,args){if(!permitted())throw new Error('AUTH_REQUIRED');const {data,error}=await client.rpc(name,args);if(error)throw error;return data;}

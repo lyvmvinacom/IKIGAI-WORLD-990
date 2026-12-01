@@ -1,0 +1,32 @@
+# IKIGAI Arena — integrated account equipment
+
+Replaces the old arena entry with the tested six-map renderer (N5 Minna 1–25, N4 26–50). Uses the existing approved World login through a same-origin gate. No auth token is passed to the iframe.
+
+## Equipment
+
+AK47 is a built-in default for every account and every costume, with no inventory insert or coin charge. Paid items: Lu gạch 3,000; Pháo 5,000; Rìu 8,000; Boomerang 12,000 xu. Purchases use the existing transactional shop RPC and ledger. Character, pet and weapon occupy independent equipment slots. Client room messages are decorated with server-verified appearance and weapon IDs.
+
+Weapon overlays are opt-in only on leaderboard podiums/rank rows and in the arena. Map and lesson-room actors receive no weapon slots. Arena images are normalized once from alpha bounds with preserved aspect ratio, and the companion uses the opposite side from the weapon.
+
+## Match flow
+
+Normal correct answer: two 5-HP hits; POW: two 10-HP hits, two charges. The host adjudicates the first received correct answer; this release does not claim network-latency compensation or server-side anti-cheat. No new wallet/XP reward endpoint is added by this renderer.
+
+Authenticated six-digit rooms replace the offline Python relay. RPCs enforce approved accounts and room membership. Chat and completed-turn acknowledgements use the same room. The host advances 1.5 seconds after both clients finish the current effects; wrong/timeout rounds also advance. A missing participant heartbeat closes the room after 45 seconds. Rooms expire after one hour.
+
+## Validation
+
+- `node arena-v8/verify-client.cjs`: pure-JS component test with DOM/transport doubles; covers account boot, owned equipment, matching, names, slow-client barrier, both attack directions, POW, two-way plain-text chat, auto progression, both wrong and leave cleanup. The visual renderer is stubbed in this test.
+- `arena-v8/verify-integration.sql`: transactionally creates synthetic approved users, exercises real shop/arena RPCs and rolls everything back. No real student wallet is charged.
+- Production JS syntax checked and embedded assets extracted from saved prototype version 7 (trial 08).
+- Mobile landscape layout retains the balanced FX budget, large left POW, right chat and independent scrolling for unusually long questions.
+- No new browser/device rendering test was possible in this session; the local executor/browser were unavailable. Earlier prototype visuals were reviewed at desktop and phone-landscape sizes. iPhone 11 hardware FPS is not certified.
+
+## Database rollout order
+
+1. `shop/weapons-sync.sql` (paid catalog initially unpublished).
+2. `arena-v8/online-relay.sql`.
+3. `arena-v8/room-heartbeat.sql`.
+4. Deploy this source, then publish WPN002–WPN005 in the existing catalog.
+
+Keep existing character/pet inventory and purchases intact. The previous arena implementation remains in app.js but is no longer used by the arena map entry; restoring that entry provides a source-only rollback.

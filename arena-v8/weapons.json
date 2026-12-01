@@ -1,0 +1,53 @@
+[
+  {
+    "id": "WPN001",
+    "kind": "weapon",
+    "name": "AK47",
+    "price": 0,
+    "rarity": "R",
+    "published": true,
+    "default": true,
+    "index": 0,
+    "art": "ak"
+  },
+  {
+    "id": "WPN002",
+    "kind": "weapon",
+    "name": "Lu gạch",
+    "price": 3000,
+    "rarity": "R",
+    "published": true,
+    "index": 1,
+    "art": "jar"
+  },
+  {
+    "id": "WPN003",
+    "kind": "weapon",
+    "name": "Pháo",
+    "price": 5000,
+    "rarity": "SR",
+    "published": true,
+    "index": 3,
+    "art": "cannon"
+  },
+  {
+    "id": "WPN004",
+    "kind": "weapon",
+    "name": "Rìu chiến",
+    "price": 8000,
+    "rarity": "SSR",
+    "published": true,
+    "index": 2,
+    "art": "axe"
+  },
+  {
+    "id": "WPN005",
+    "kind": "weapon",
+    "name": "Boomerang",
+    "price": 12000,
+    "rarity": "UR",
+    "published": true,
+    "index": 4,
+    "art": "boom"
+  }
+]

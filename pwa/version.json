@@ -1,7 +1,7 @@
 {
-  "release": "2026.12.01-3",
+  "release": "2026.12.01-arena-1",
   "pwa": "1.0.1",
-  "game": "10.5.10",
+  "game": "10.6.0",
   "date": "2026-12-01",
-  "notes": "Logo trung tâm nền trong suốt nguyên vẹn; mở đầu hai chặng giữ 3 giây mỗi màn, có hoạt ảnh, bỏ qua và xem lại."
+  "notes": "Đấu trường N5/N4 sáu map; AK mặc định, vũ khí mua bằng xu; đồng bộ nhân vật, thú cưng, bảng xếp hạng và tự chuyển câu."
 }

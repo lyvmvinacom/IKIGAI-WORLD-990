@@ -270,5 +270,37 @@
     "price": 3000,
     "rarity": "SR",
     "published": true
+  },
+  {
+    "id": "WPN002",
+    "kind": "weapon",
+    "name": "Lu gạch",
+    "price": 3000,
+    "rarity": "R",
+    "published": true
+  },
+  {
+    "id": "WPN003",
+    "kind": "weapon",
+    "name": "Pháo",
+    "price": 5000,
+    "rarity": "SR",
+    "published": true
+  },
+  {
+    "id": "WPN004",
+    "kind": "weapon",
+    "name": "Rìu chiến",
+    "price": 8000,
+    "rarity": "SSR",
+    "published": true
+  },
+  {
+    "id": "WPN005",
+    "kind": "weapon",
+    "name": "Boomerang",
+    "price": 12000,
+    "rarity": "UR",
+    "published": true
   }
 ]
