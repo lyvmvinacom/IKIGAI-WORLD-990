@@ -73,6 +73,13 @@ begin
  if has_function_privilege('anon','public.ikigai_arena_create()','execute') or has_function_privilege('anon','public.ikigai_arena_poll(text,bigint)','execute') then raise exception 'TEST_ANON_DENIED';end if;
  if not has_function_privilege('authenticated','public.ikigai_arena_send(text,jsonb)','execute') then raise exception 'TEST_AUTH_RPC';end if;
  if has_function_privilege('authenticated','ikigai_arena_private.look(uuid)','execute') then raise exception 'TEST_INTERNAL_HELPER_PRIVATE';end if;
+ perform set_config('request.jwt.claim.sub',h::text,true);
+ perform set_config('request.jwt.claims',jsonb_build_object('sub',h,'role','authenticated')::text,true);
+ update ikigai_arena_private.rooms set guest_seen=clock_timestamp()-interval '46 seconds' where code=r;
+ c:=public.ikigai_arena_poll(r,0);
+ if not (c->>'closed')::boolean then raise exception 'TEST_MISSING_HEARTBEAT';end if;
+ delete from public.ikigai_world_profiles where user_id=h;
+ if exists(select 1 from ikigai_arena_private.rooms where code=r) or exists(select 1 from ikigai_arena_private.events where room=r) then raise exception 'TEST_ACCOUNT_REMOVAL_CLEANUP';end if;
 end $test$;
 rollback;
-select 'passed' as result,'AK default, ownership, prices, wallet locking, duplicate purchase, character/pet/weapon slots, room isolation, verified loadouts, chat, turn acknowledgements and approved-account permissions' as checks;
+select 'passed' as result,'AK default, ownership, prices, wallet locking, duplicate purchase, character/pet/weapon slots, room isolation, verified loadouts, chat, turn acknowledgements approved-account permissions, missing heartbeat and account-removal cleanup' as checks;

@@ -27,6 +27,7 @@ Authenticated six-digit rooms replace the offline Python relay. RPCs enforce app
 1. `shop/weapons-sync.sql` (paid catalog initially unpublished).
 2. `arena-v8/online-relay.sql`.
 3. `arena-v8/room-heartbeat.sql`.
-4. Deploy this source, then publish WPN002–WPN005 in the existing catalog.
+4. `arena-v8/account-cleanup.sql` (temporary rooms cascade when an account is removed).
+5. Deploy this source, then publish WPN002–WPN005 in the existing catalog.
 
 Keep existing character/pet inventory and purchases intact. The previous arena implementation remains in app.js but is no longer used by the arena map entry; restoring that entry provides a source-only rollback.
