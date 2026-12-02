@@ -1025,6 +1025,22 @@ function openN4KanjiMenu(){
  };
 }
 
+function openDevoicingListening(){
+ if(currentPlace!=='class'||$('devoicingOverlay'))return;
+ roomQuizRequest++;
+ window.IKIGAI_DIARY?.study(null);
+ const host=$('game'),previous=document.activeElement,overlay=document.createElement('section');
+ overlay.id='devoicingOverlay';overlay.setAttribute('role','dialog');overlay.setAttribute('aria-modal','true');overlay.setAttribute('aria-label','Luyện nghe vô thanh hóa');
+ overlay.style.cssText='position:absolute;inset:0;z-index:2147483000;display:flex;flex-direction:column;background:#eaf3f4';
+ const frame=document.createElement('iframe');frame.title='IKIGAI — Luyện nghe vô thanh hóa';frame.allow='autoplay';frame.src='listening/devoicing/index.html?v=20261202-1&player='+encodeURIComponent(user?.id||'guest');frame.style.cssText='width:100%;height:100%;flex:1;min-height:0;border:0;display:block';
+ const old=Array.from(host.children).map(node=>[node,node.inert]);old.forEach(([node])=>node.inert=true);
+ const position=host.style.position;if(getComputedStyle(host).position==='static')host.style.position='relative';
+ let closed=false;
+ function leave(){if(closed)return;closed=true;window.removeEventListener('message',onMessage);frame.src='about:blank';overlay.remove();old.forEach(([node,value])=>node.inert=value);host.style.position=position;window.IKIGAI_AUDIO?.resume?.();previous?.focus?.();}
+ function onMessage(event){if(event.origin===location.origin&&event.source===frame.contentWindow&&event.data==='devoicing-close')leave();}
+ window.addEventListener('message',onMessage);overlay.addEventListener('keydown',event=>{event.stopPropagation();if(event.key==='Escape')leave();});
+ overlay.append(frame);host.append(overlay);window.IKIGAI_AUDIO?.suspend?.();frame.focus();
+}
 function openSakuraMenu(){
  const host=$('activity');host.hidden=false;
  host.innerHTML='<button type="button" class="close-activity">×</button><h2>KAIWA</h2><button type="button" class="gold" data-sakura>🌸 Sakura Sensei · Thử nghiệm</button> <button type="button" class="secondary" data-classic>Kaiwa hiện có</button>';
@@ -1048,7 +1064,7 @@ function roomAction(a,trigger){
  if(currentPlace==='jft'&&a==='mock'){openJftPractice(trigger);return}
  if(a==='listening'){
   roomQuizRequest++;
-  if(currentPlace==='class')setClassBoard('NGHE HIỂU','CHƯA CÓ ÂM THANH','Bài nghe sẽ được bổ sung khi có ngân hàng âm thanh.','');
+  if(currentPlace==='class')openDevoicingListening();
   else info('Nghe hiểu','Phòng chưa có ngân hàng âm thanh.');
   return;
  }
