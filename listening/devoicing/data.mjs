@@ -1,0 +1,28 @@
+export const LESSON_ID = 'ikigai-devoicing-01';
+export const PARTS = [
+  {label:'問題 1．質問を聞いて、答えを書きなさい。', ruby:[['問題','もんだい'],['質問','しつもん'],['聞','き'],['答','こた'],['書','か']], vi:'Nghe và viết từ được đọc. Có thể nhập hiragana hoặc katakana.'},
+  {label:'問題 2．質問を聞いて、ことばを書きなさい。', ruby:[['問題','もんだい'],['質問','しつもん'],['聞','き'],['書','か']], vi:'Nghe câu ngắn và viết từ trả lời câu hỏi.'},
+  {label:'問題 3．会話を聞いて、答えを一つ選んでください。', ruby:[['問題','もんだい'],['会話','かいわ'],['聞','き'],['答','こた'],['一','ひと'],['選','えら']], vi:'Nghe hội thoại và chọn một đáp án đúng.'}
+];
+export const DEMOS = [
+  {word:'すき', target:'す', vowel:'u', text:'好き', meaning:'thích'},
+  {word:'くつ', target:'く', vowel:'u', text:'靴', meaning:'giày'},
+  {word:'した', target:'し', vowel:'i', text:'下', meaning:'phía dưới'},
+  {word:'ひと', target:'ひ', vowel:'i', text:'人', meaning:'người'}
+];
+export const QUESTIONS = [
+  {id:'DV01-01',number:1,part:0,prompt:'なんと いいましたか。',ttsPrompt:'何と言いましたか。',turns:[{role:'A',text:'くつ。',tts:'靴。'}],answer:'くつ',accepted:['くつ','靴'],targets:[['くつ','く','u']],meaning:'Giày.',tip:'Chú ý phụ âm k và ts. Nguyên âm u trong く có thể rất khó nghe.'},
+  {id:'DV01-02',number:2,part:0,prompt:'なんと いいましたか。',ttsPrompt:'何と言いましたか。',turns:[{role:'A',text:'あした。',tts:'明日。'}],answer:'あした',accepted:['あした','明日'],targets:[['あした','し','i']],meaning:'Ngày mai.',tip:'Giữ đủ ba nhịp あ・し・た khi nhắc lại; không cố thêm i thật mạnh.'},
+  {id:'DV01-03',number:3,part:0,prompt:'なんと いいましたか。',ttsPrompt:'何と言いましたか。',turns:[{role:'A',text:'ひと。',tts:'人。'}],answer:'ひと',accepted:['ひと','人'],targets:[['ひと','ひ','i']],meaning:'Người.',tip:'Phần hơi ở đầu ひ vẫn là dấu hiệu để nhận diện từ, dù i nghe yếu.'},
+  {id:'DV01-04',number:4,part:0,prompt:'なんと いいましたか。',ttsPrompt:'何と言いましたか。',turns:[{role:'A',text:'すき。',tts:'好き。'}],answer:'すき',accepted:['すき','好き'],targets:[['すき','す','u']],meaning:'Thích.',tip:'Nghe cả cụm phụ âm s–k; đừng chờ một âm u tròn, rõ như khi đánh vần.'},
+  {id:'DV01-05',number:5,part:1,prompt:'はさみは、ひきだしの どこに ありますか。',ttsPrompt:'はさみは、引き出しのどこにありますか。',turns:[{role:'A',text:'はさみは、ひきだしの したに あります。',tts:'はさみは、引き出しの下にあります。'}],answer:'した',accepted:['した','下','したに','下に'],targets:[['した','し','i']],meaning:'Cái kéo ở dưới ngăn kéo.',tip:'Tập trung vào từ chỉ vị trí した. Câu hỏi đã cho biết đồ vật cần tìm.'},
+  {id:'DV01-06',number:6,part:1,prompt:'しょるいは、なにの うえに おきますか。',ttsPrompt:'書類は、何の上に置きますか。',turns:[{role:'A',text:'しょるいを、つくえの うえに おいてください。',tts:'書類を、机の上に置いてください。'}],answer:'つくえ',accepted:['つくえ','机'],targets:[['つくえ','つ','u']],meaning:'Hãy đặt tài liệu lên trên bàn.',tip:'Nguyên âm u của つ có thể vô thanh hóa. Nghe tiếp phần くえ để khôi phục cả từ.'},
+  {id:'DV01-07',number:7,part:1,prompt:'あしたは、なにで いきますか。',ttsPrompt:'明日は、何で行きますか。',turns:[{role:'A',text:'あしたは、ちかてつで いきます。',tts:'明日は、地下鉄で行きます。'}],answer:'ちかてつ',accepted:['ちかてつ','地下鉄','ちかてつで','地下鉄で'],targets:[['ちかてつ','ち','i'],['あした','し','i']],meaning:'Ngày mai tôi đi bằng tàu điện ngầm.',tip:'Câu hỏi hỏi phương tiện. Nghe cả ちかてつ, không dừng lại quá lâu ở âm đầu.'},
+  {id:'DV01-08',number:8,part:1,prompt:'パンを、いくつ かいますか。',ttsPrompt:'パンを、いくつ買いますか。',turns:[{role:'A',text:'このパンを、ふたつ ください。',tts:'このパンを、二つください。'}],answer:'ふたつ',accepted:['ふたつ','二つ','2つ','２つ'],targets:[['ふたつ','ふ','u']],meaning:'Cho tôi hai cái bánh mì này.',tip:'Nghe phần hơi đầu ふ và phần たつ để nhận ra số lượng.'},
+  {id:'DV01-09',number:9,part:2,prompt:'くつは、どこに ありますか。',ttsPrompt:'靴は、どこにありますか。',turns:[{role:'A',text:'すみません。わたしの くつは、どこですか。',tts:'すみません。私の靴は、どこですか。'},{role:'B',text:'いすの したに ありますよ。',tts:'椅子の下にありますよ。'}],choices:['いすの うえ','いすの した','つくえの した'],correct:1,answer:'いすの した',targets:[['くつ','く','u'],['した','し','i']],meaning:'A: Xin lỗi, giày của tôi ở đâu? B: Ở dưới ghế đó.',tip:'Cần nghe đủ đồ vật いす và vị trí した. Chỉ nghe được した vẫn chưa phân biệt được hai lựa chọn.'},
+  {id:'DV01-10',number:10,part:2,prompt:'いつ、なんじに あつまりますか。',ttsPrompt:'いつ、何時に集まりますか。',turns:[{role:'A',text:'あしたは、くじに あつまりますか。',tts:'明日は、九時に集まりますか。'},{role:'B',text:'いいえ、じゅうじです。おくれないでくださいね。',tts:'いいえ、十時です。遅れないでくださいね。'},{role:'A',text:'はい、わかりました。',tts:'はい、分かりました。'}],choices:['あしたの くじ','きょうの じゅうじ','あしたの じゅうじ'],correct:2,answer:'あしたの じゅうじ',targets:[['あした','し','i']],meaning:'A: Ngày mai tập trung lúc 9 giờ à? B: Không, 10 giờ. Đừng đến muộn nhé. A: Vâng, tôi hiểu rồi.',tip:'Nhận ra あした và theo dõi lời đính chính いいえ、じゅうじです. Không chọn giờ xuất hiện đầu tiên.'},
+  {id:'DV01-11',number:11,part:2,prompt:'おきゃくさんは、パンを いくつ かいますか。',ttsPrompt:'お客さんは、パンをいくつ買いますか。',turns:[{role:'A',text:'このパンを、ふたつ ください。',tts:'このパンを、二つください。'},{role:'B',text:'こちらですね。ふたつで、よんひゃくえんです。',tts:'こちらですね。二つで、四百円です。'},{role:'A',text:'はい、おねがいします。',tts:'はい、お願いします。'}],choices:['ふたつ','ひとつ','みっつ'],correct:0,answer:'ふたつ',targets:[['ふたつ','ふ','u']],meaning:'A: Cho tôi hai cái bánh mì này. B: Loại này đúng không? Hai cái là 400 yên. A: Vâng, làm ơn.',tip:'Câu hỏi hỏi số lượng, không hỏi giá. Từ ふたつ được nhắc ở cả hai lượt nói.'},
+  {id:'DV01-12',number:12,part:2,prompt:'しょるいを、どこに いれますか。',ttsPrompt:'書類を、どこに入れますか。',turns:[{role:'A',text:'つくえの うえの しょるいを、あおい はこに いれてください。',tts:'机の上の書類を、青い箱に入れてください。'},{role:'B',text:'この あかい はこですか。',tts:'この赤い箱ですか。'},{role:'A',text:'いいえ、あおい はこです。',tts:'いいえ、青い箱です。'}],choices:['あかい はこ','つくえの した','あおい はこ'],correct:2,answer:'あおい はこ',targets:[['つくえ','つ','u']],meaning:'A: Hãy cho tài liệu trên bàn vào hộp xanh. B: Hộp đỏ này à? A: Không, hộp xanh.',tip:'つくえのうえ là vị trí ban đầu. Nơi phải chuyển tài liệu đến là あおいはこ.'}
+];
+export function normalize(value){return String(value??'').normalize('NFKC').replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60)).replace(/[\s。、！？!?．.]/g,'');}
+export function isCorrect(q,value){if(value===null||value===undefined||value==='')return false;return q.choices?Number(value)===q.correct:q.accepted.some(a=>normalize(a)===normalize(value));}

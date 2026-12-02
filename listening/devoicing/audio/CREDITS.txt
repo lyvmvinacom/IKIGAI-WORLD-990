@@ -1,0 +1,34 @@
+IKIGAI EDUCATION — Luyện nghe vô thanh hóa, bài mẫu 01
+
+Exercises and dialogue: written for IKIGAI EDUCATION, 2026-12-02.
+This is independent practice material, not an official JFT-Basic test.
+
+Audio generated with Open JTalk through pyopenjtalk-plus.
+https://open-jtalk.sourceforge.net/
+https://github.com/tsukumijima/pyopenjtalk-plus
+
+Female voice: HTS voice Mei (normal)
+Copyright MMDAgent Project Team, Nagoya Institute of Technology.
+Creative Commons Attribution 3.0.
+https://creativecommons.org/licenses/by/3.0/
+See LICENSE-Mei.txt for the original notice.
+
+Male voice: HTS voice NIT ATR503 M001 (1.05)
+Copyright 2003–2012 Nagoya Institute of Technology, Department of Computer Science;
+2003–2008 Tokyo Institute of Technology, Interdisciplinary Graduate School
+of Science and Engineering. Released by HTS Working Group.
+Creative Commons Attribution 3.0.
+https://creativecommons.org/licenses/by/3.0/
+https://downloads.sourceforge.net/open-jtalk/hts_voice_nitech_jp_atr503_m001-1.05.tar.gz
+See LICENSE-NIT-ATR503.txt for the original notice.
+
+Adaptations: synthesized Japanese words and sentences; normalized level,
+explicit pauses, and MP3 compression. In the unscored comparison examples,
+the "clear" version voices the high vowels intentionally; the "natural"
+version retains the engine's devoicing labels. No other people's recordings
+were sampled. These institutions do not endorse the exercises.
+
+Rule reference (not a source of copied exercise text or audio):
+Tokyo University of Foreign Studies Language Modules,
+2.11 無声化母音の聞き取り
+https://www.coelang.tufs.ac.jp/mt/ja/pmod/practical/02-11-01.php

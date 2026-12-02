@@ -1,0 +1,774 @@
+{
+  "lesson": "ikigai-devoicing-01",
+  "sampleRate": 48000,
+  "pauses": {
+    "afterNumber": 1,
+    "beforeDialogue": 3,
+    "afterDialogue": 10
+  },
+  "demos": [
+    {
+      "word": "すき",
+      "clear": [
+        "sil",
+        "s",
+        "u",
+        "k",
+        "i",
+        "sil"
+      ],
+      "natural": [
+        "sil",
+        "s",
+        "U",
+        "k",
+        "i",
+        "sil"
+      ]
+    },
+    {
+      "word": "くつ",
+      "clear": [
+        "sil",
+        "k",
+        "u",
+        "ts",
+        "u",
+        "sil"
+      ],
+      "natural": [
+        "sil",
+        "k",
+        "U",
+        "ts",
+        "u",
+        "sil"
+      ]
+    },
+    {
+      "word": "した",
+      "clear": [
+        "sil",
+        "sh",
+        "i",
+        "t",
+        "a",
+        "sil"
+      ],
+      "natural": [
+        "sil",
+        "sh",
+        "I",
+        "t",
+        "a",
+        "sil"
+      ]
+    },
+    {
+      "word": "ひと",
+      "clear": [
+        "sil",
+        "h",
+        "i",
+        "t",
+        "o",
+        "sil"
+      ],
+      "natural": [
+        "sil",
+        "h",
+        "I",
+        "t",
+        "o",
+        "sil"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "DV01-01",
+      "number": 1,
+      "promptStart": 1.5426,
+      "promptEnd": 2.859,
+      "dialogueStart": 5.859,
+      "speechEnd": 6.2482,
+      "duration": 16.2482,
+      "segments": [
+        {
+          "role": "A",
+          "text": "靴。",
+          "phones": [
+            "sil",
+            "k",
+            "U",
+            "ts",
+            "u",
+            "sil"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DV01-02",
+      "number": 2,
+      "promptStart": 1.415,
+      "promptEnd": 2.7314,
+      "dialogueStart": 5.7314,
+      "speechEnd": 6.2413,
+      "duration": 16.2413,
+      "segments": [
+        {
+          "role": "A",
+          "text": "明日。",
+          "phones": [
+            "sil",
+            "a",
+            "sh",
+            "I",
+            "t",
+            "a",
+            "sil"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DV01-03",
+      "number": 3,
+      "promptStart": 1.579,
+      "promptEnd": 2.8954,
+      "dialogueStart": 5.8954,
+      "speechEnd": 6.3793,
+      "duration": 16.3793,
+      "segments": [
+        {
+          "role": "A",
+          "text": "人。",
+          "phones": [
+            "sil",
+            "h",
+            "I",
+            "t",
+            "o",
+            "sil"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DV01-04",
+      "number": 4,
+      "promptStart": 1.5129,
+      "promptEnd": 2.8293,
+      "dialogueStart": 5.8293,
+      "speechEnd": 6.238,
+      "duration": 16.238,
+      "segments": [
+        {
+          "role": "A",
+          "text": "好き。",
+          "phones": [
+            "sil",
+            "s",
+            "U",
+            "k",
+            "i",
+            "sil"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DV01-05",
+      "number": 5,
+      "promptStart": 1.4145,
+      "promptEnd": 4.2074,
+      "dialogueStart": 7.2074,
+      "speechEnd": 9.7646,
+      "duration": 19.7646,
+      "segments": [
+        {
+          "role": "A",
+          "text": "はさみは、引き出しの下にあります。",
+          "phones": [
+            "sil",
+            "h",
+            "a",
+            "s",
+            "a",
+            "m",
+            "i",
+            "w",
+            "a",
+            "pau",
+            "h",
+            "I",
+            "k",
+            "i",
+            "d",
+            "a",
+            "sh",
+            "i",
+            "n",
+            "o",
+            "sh",
+            "I",
+            "t",
+            "a",
+            "n",
+            "i",
+            "a",
+            "r",
+            "i",
+            "m",
+            "a",
+            "s",
+            "U",
+            "sil"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DV01-06",
+      "number": 6,
+      "promptStart": 1.5406,
+      "promptEnd": 3.9633,
+      "dialogueStart": 6.9633,
+      "speechEnd": 9.6405,
+      "duration": 19.6405,
+      "segments": [
+        {
+          "role": "A",
+          "text": "書類を、机の上に置いてください。",
+          "phones": [
+            "sil",
+            "sh",
+            "o",
+            "r",
+            "u",
+            "i",
+            "o",
+            "pau",
+            "ts",
+            "U",
+            "k",
+            "u",
+            "e",
+            "n",
+            "o",
+            "u",
+            "e",
+            "n",
+            "i",
+            "o",
+            "i",
+            "t",
+            "e",
+            "k",
+            "u",
+            "d",
+            "a",
+            "s",
+            "a",
+            "i",
+            "sil"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DV01-07",
+      "number": 7,
+      "promptStart": 1.5294,
+      "promptEnd": 3.5844,
+      "dialogueStart": 6.5844,
+      "speechEnd": 8.8189,
+      "duration": 18.8189,
+      "segments": [
+        {
+          "role": "A",
+          "text": "明日は、地下鉄で行きます。",
+          "phones": [
+            "sil",
+            "a",
+            "sh",
+            "I",
+            "t",
+            "a",
+            "w",
+            "a",
+            "pau",
+            "ch",
+            "I",
+            "k",
+            "a",
+            "t",
+            "e",
+            "ts",
+            "u",
+            "d",
+            "e",
+            "i",
+            "k",
+            "i",
+            "m",
+            "a",
+            "s",
+            "U",
+            "sil"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DV01-08",
+      "number": 8,
+      "promptStart": 1.5829,
+      "promptEnd": 3.5119,
+      "dialogueStart": 6.5119,
+      "speechEnd": 8.6351,
+      "duration": 18.6351,
+      "segments": [
+        {
+          "role": "A",
+          "text": "このパンを、二つください。",
+          "phones": [
+            "sil",
+            "k",
+            "o",
+            "n",
+            "o",
+            "p",
+            "a",
+            "N",
+            "o",
+            "pau",
+            "f",
+            "U",
+            "t",
+            "a",
+            "ts",
+            "u",
+            "k",
+            "u",
+            "d",
+            "a",
+            "s",
+            "a",
+            "i",
+            "sil"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DV01-09",
+      "number": 9,
+      "promptStart": 1.4779,
+      "promptEnd": 3.4794,
+      "dialogueStart": 6.4794,
+      "speechEnd": 12.4502,
+      "duration": 22.4502,
+      "segments": [
+        {
+          "role": "A",
+          "text": "すみません。私の靴は、どこですか。",
+          "phones": [
+            "sil",
+            "s",
+            "u",
+            "m",
+            "i",
+            "m",
+            "a",
+            "s",
+            "e",
+            "N",
+            "pau",
+            "w",
+            "a",
+            "t",
+            "a",
+            "sh",
+            "i",
+            "n",
+            "o",
+            "k",
+            "U",
+            "ts",
+            "u",
+            "w",
+            "a",
+            "pau",
+            "d",
+            "o",
+            "k",
+            "o",
+            "d",
+            "e",
+            "s",
+            "U",
+            "k",
+            "a",
+            "sil"
+          ]
+        },
+        {
+          "role": "B",
+          "text": "椅子の下にありますよ。",
+          "phones": [
+            "sil",
+            "i",
+            "s",
+            "u",
+            "n",
+            "o",
+            "sh",
+            "I",
+            "t",
+            "a",
+            "n",
+            "i",
+            "a",
+            "r",
+            "i",
+            "m",
+            "a",
+            "s",
+            "U",
+            "y",
+            "o",
+            "sil"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DV01-10",
+      "number": 10,
+      "promptStart": 1.5118,
+      "promptEnd": 3.8677,
+      "dialogueStart": 6.8677,
+      "speechEnd": 15.5572,
+      "duration": 25.5572,
+      "segments": [
+        {
+          "role": "A",
+          "text": "明日は、九時に集まりますか。",
+          "phones": [
+            "sil",
+            "a",
+            "sh",
+            "I",
+            "t",
+            "a",
+            "w",
+            "a",
+            "pau",
+            "k",
+            "u",
+            "j",
+            "i",
+            "n",
+            "i",
+            "a",
+            "ts",
+            "u",
+            "m",
+            "a",
+            "r",
+            "i",
+            "m",
+            "a",
+            "s",
+            "U",
+            "k",
+            "a",
+            "sil"
+          ]
+        },
+        {
+          "role": "B",
+          "text": "いいえ、十時です。遅れないでくださいね。",
+          "phones": [
+            "sil",
+            "i",
+            "i",
+            "e",
+            "pau",
+            "j",
+            "u",
+            "u",
+            "j",
+            "i",
+            "d",
+            "e",
+            "s",
+            "U",
+            "pau",
+            "o",
+            "k",
+            "u",
+            "r",
+            "e",
+            "n",
+            "a",
+            "i",
+            "d",
+            "e",
+            "k",
+            "u",
+            "d",
+            "a",
+            "s",
+            "a",
+            "i",
+            "n",
+            "e",
+            "sil"
+          ]
+        },
+        {
+          "role": "A",
+          "text": "はい、分かりました。",
+          "phones": [
+            "sil",
+            "h",
+            "a",
+            "i",
+            "pau",
+            "w",
+            "a",
+            "k",
+            "a",
+            "r",
+            "i",
+            "m",
+            "a",
+            "sh",
+            "I",
+            "t",
+            "a",
+            "sil"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DV01-11",
+      "number": 11,
+      "promptStart": 1.7341,
+      "promptEnd": 4.3706,
+      "dialogueStart": 7.3706,
+      "speechEnd": 15.8898,
+      "duration": 25.8898,
+      "segments": [
+        {
+          "role": "A",
+          "text": "このパンを、二つください。",
+          "phones": [
+            "sil",
+            "k",
+            "o",
+            "n",
+            "o",
+            "p",
+            "a",
+            "N",
+            "o",
+            "pau",
+            "f",
+            "U",
+            "t",
+            "a",
+            "ts",
+            "u",
+            "k",
+            "u",
+            "d",
+            "a",
+            "s",
+            "a",
+            "i",
+            "sil"
+          ]
+        },
+        {
+          "role": "B",
+          "text": "こちらですね。二つで、四百円です。",
+          "phones": [
+            "sil",
+            "k",
+            "o",
+            "ch",
+            "i",
+            "r",
+            "a",
+            "d",
+            "e",
+            "s",
+            "U",
+            "n",
+            "e",
+            "pau",
+            "f",
+            "U",
+            "t",
+            "a",
+            "ts",
+            "u",
+            "d",
+            "e",
+            "pau",
+            "y",
+            "o",
+            "N",
+            "hy",
+            "a",
+            "k",
+            "u",
+            "e",
+            "N",
+            "d",
+            "e",
+            "s",
+            "U",
+            "sil"
+          ]
+        },
+        {
+          "role": "A",
+          "text": "はい、お願いします。",
+          "phones": [
+            "sil",
+            "h",
+            "a",
+            "i",
+            "pau",
+            "o",
+            "n",
+            "e",
+            "g",
+            "a",
+            "i",
+            "sh",
+            "i",
+            "m",
+            "a",
+            "s",
+            "U",
+            "sil"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DV01-12",
+      "number": 12,
+      "promptStart": 1.6294,
+      "promptEnd": 3.7502,
+      "dialogueStart": 6.7502,
+      "speechEnd": 14.8498,
+      "duration": 24.8498,
+      "segments": [
+        {
+          "role": "A",
+          "text": "机の上の書類を、青い箱に入れてください。",
+          "phones": [
+            "sil",
+            "ts",
+            "U",
+            "k",
+            "u",
+            "e",
+            "n",
+            "o",
+            "u",
+            "e",
+            "n",
+            "o",
+            "sh",
+            "o",
+            "r",
+            "u",
+            "i",
+            "o",
+            "pau",
+            "a",
+            "o",
+            "i",
+            "h",
+            "a",
+            "k",
+            "o",
+            "n",
+            "i",
+            "i",
+            "r",
+            "e",
+            "t",
+            "e",
+            "k",
+            "u",
+            "d",
+            "a",
+            "s",
+            "a",
+            "i",
+            "sil"
+          ]
+        },
+        {
+          "role": "B",
+          "text": "この赤い箱ですか。",
+          "phones": [
+            "sil",
+            "k",
+            "o",
+            "n",
+            "o",
+            "a",
+            "k",
+            "a",
+            "i",
+            "h",
+            "a",
+            "k",
+            "o",
+            "d",
+            "e",
+            "s",
+            "U",
+            "k",
+            "a",
+            "sil"
+          ]
+        },
+        {
+          "role": "A",
+          "text": "いいえ、青い箱です。",
+          "phones": [
+            "sil",
+            "i",
+            "i",
+            "e",
+            "pau",
+            "a",
+            "o",
+            "i",
+            "h",
+            "a",
+            "k",
+            "o",
+            "d",
+            "e",
+            "s",
+            "U",
+            "sil"
+          ]
+        }
+      ]
+    }
+  ]
+}
