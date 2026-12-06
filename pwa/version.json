@@ -1,7 +1,7 @@
 {
-  "release": "2026.12.02-listening-devoicing-1",
-  "pwa": "1.0.2",
+  "release": "2026.12.06-passkey-1",
+  "pwa": "1.0.3",
   "game": "10.6.0",
-  "date": "2026-12-02",
-  "notes": "Lớp học: thêm bài Nghe vô thanh hóa với âm so sánh, 12 câu luyện nghe, MP3 hội thoại và lời giải."
+  "date": "2026-12-06",
+  "notes": "Đăng nhập Passkey tùy chọn; cần bật Passkey trên Supabase Auth."
 }

@@ -58,7 +58,7 @@ $('characterHair')?.addEventListener('change',e=>{if(!characterLocked){character
 $('characterFace')?.addEventListener('change',e=>{if(!characterLocked){characterFace=0;updateCharacterBuilder()}});
 updateCharacterBuilder();
 let authStorage=null;
-function setup(){if(!window.supabase){$('loginStatus').textContent='Không tải được thư viện kết nối. Hãy kiểm tra Internet.';return false}const storage=$('rememberLogin')?.checked?localStorage:sessionStorage;if(client&&authStorage===storage)return true;if(client)client.auth.stopAutoRefresh();authStorage=storage;client=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{auth:{persistSession:true,autoRefreshToken:true,storage}});return true}
+function setup(){if(!window.supabase){$('loginStatus').textContent='Không tải được thư viện kết nối. Hãy kiểm tra Internet.';return false}const storage=$('rememberLogin')?.checked?localStorage:sessionStorage;if(client&&authStorage===storage)return true;if(client)client.auth.stopAutoRefresh();authStorage=storage;client=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{auth:{persistSession:true,autoRefreshToken:true,storage,experimental:{passkey:true}}});return true}
 const authKey='sb-vfimwlijbxamudirejiq-auth-token';
 function expiredAuth(e){return /refresh_token_not_found|refresh_token_already_used|session_not_found|bad_jwt|AuthSessionMissingError|invalid refresh token|refresh token.*(not found|already used|expired)|session.*(missing|not found|expired)|jwt expired/i.test([e?.code,e?.name,e?.message].join(' '))}
 function networkAuth(e){return /fetch|network|timeout|timed out|connection|load failed|offline|AuthRetryableFetchError/i.test([e?.name,e?.message].join(' '))||e?.status>=500||navigator.onLine===false}
@@ -79,9 +79,68 @@ async function studentAuth(signup){
  }catch(e){$('loginStatus').textContent=translateError(e)}finally{setBusy(false)}
 }
 function translateError(e){const s=typeof e==='string'?e:e?.message||'Lỗi không xác định';if(networkAuth(e)||/fetch|network|timeout|load failed/i.test(s))return 'Kết nối không ổn định. Kiểm tra Internet rồi thử lại.';if(expiredAuth(e))return 'Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.';if(/Invalid login credentials/i.test(s))return 'Tài khoản hoặc mật khẩu chưa đúng.';if(/already registered/i.test(s))return 'Email này đã có tài khoản. Hãy chọn Đăng nhập.';if(/Email not confirmed/i.test(s))return 'Email chưa được xác nhận. Hãy kiểm tra hộp thư.';return s}
-function setBusy(v){$('studentSignIn').disabled=v;$('studentSignUp').disabled=v;$('teacherSignIn').disabled=v}
+function setBusy(v){$('studentSignIn').disabled=v;$('studentSignUp').disabled=v;$('teacherSignIn').disabled=v;if($('passkeySignIn'))$('passkeySignIn').disabled=v}
 async function teacherAuth(){const email=window.IKIGAI_TEACHER_LOGIN.email($('teacherEmail').value),password=$('teacherPassword').value;if(!email||!password){$('loginStatus').textContent='Nhập ID hoặc email và mật khẩu giáo viên.';return}if(!setup())return;setBusy(true);try{const {data,error}=await client.auth.signInWithPassword({email,password});if(error)throw error;if(data.user.app_metadata?.role!=='teacher'){await client.auth.signOut();throw new Error('Tài khoản chưa được cấp quyền teacher trong Supabase.')}user=data.user;role='teacher';nickname=window.IKIGAI_TEACHER_LOGIN.displayName(user);gender='male';avatar=0;await enterWorld()}catch(e){$('loginStatus').textContent=translateError(e);setBusy(false)}}
 $('studentSignIn').onclick=()=>studentAuth(false);$('studentSignUp').onclick=()=>studentAuth(true);$('teacherSignIn').onclick=teacherAuth;
+
+/* Passkeys use the existing Supabase Auth client and the same account approval gate. */
+const pkSupported=()=>window.isSecureContext&&!!window.PublicKeyCredential&&!!navigator.credentials?.get&&!!navigator.credentials?.create;
+let pkBusy=false;
+function pkMessage(e){
+ const c=e?.code||e?.name||'',m=e?.message||'';
+ if(c==='passkey_disabled'||/passkey.*disabled/i.test(m))return 'Đăng nhập Passkey chưa được bật trên máy chủ. Bạn vẫn có thể dùng mật khẩu.';
+ if(c==='webauthn_credential_not_found')return 'Không tìm thấy Passkey đã đăng ký. Hãy đăng nhập bằng mật khẩu và tạo Passkey trong Cài đặt.';
+ if(c==='webauthn_credential_exists')return 'Passkey này đã được đăng ký.';
+ if(c==='NotAllowedError'||/cancel|abort|notallowed/i.test(c+' '+m))return 'Xác thực đã hủy hoặc hết thời gian. Bạn có thể thử lại.';
+ return translateError(e);
+}
+async function passkeyLogin(){
+ if(pkBusy||$('studentSignIn').disabled||!pkSupported()||!setup())return;
+ pkBusy=true;setBusy(true);$('loginStatus').textContent='Đang xác thực bằng Passkey…';
+ let authenticated=false;
+ try{
+  if(typeof client.auth.signInWithPasskey!=='function')throw Error('Thiết bị hoặc thư viện chưa hỗ trợ Passkey.');
+  const {data,error}=await client.auth.signInWithPasskey();if(error)throw error;
+  authenticated=!!data?.session;
+  if(!authenticated||!data.user||data.user.is_anonymous)throw Error('Không nhận được phiên đăng nhập hợp lệ.');
+  user=data.user;role=user.app_metadata?.role==='teacher'?'teacher':'student';
+  nickname=role==='teacher'?window.IKIGAI_TEACHER_LOGIN.displayName(user):user.user_metadata?.nickname||'Học viên';
+  gender=user.user_metadata?.gender||'male';avatar=Number(user.user_metadata?.avatar||0);characterHair=Number(user.user_metadata?.hair||0);characterFace=Number(user.user_metadata?.face||0);
+  await enterWorld();
+  $('loginStatus').textContent='';
+ }catch(e){
+  if(authenticated&&!accountApproved){try{await client.auth.signOut()}catch(_){}user=null;$('login').hidden=false;}
+  $('loginStatus').textContent=pkMessage(e);
+ }finally{pkBusy=false;setBusy(false)}
+}
+function pkSettingsStatus(s){$('passkeyStatus').textContent=s}
+function pkAllowed(){return pkSupported()&&!!client&&!!user&&!user.is_anonymous&&accountApproved}
+async function managePasskeys(action){
+ if(pkBusy||!pkAllowed())return;
+ pkBusy=true;const list=$('passkeyList');$('passkeyRegister').disabled=true;$('passkeyManage').disabled=true;
+ try{
+  if(action==='register'){
+   if(!confirm('Chỉ tạo Passkey trên thiết bị cá nhân hoặc thiết bị bạn tin cậy. Passkey có thể được đồng bộ qua trình quản lý mật khẩu. Tiếp tục?'))return;
+   const {error}=await client.auth.registerPasskey();if(error)throw error;pkSettingsStatus('Đã tạo Passkey. Lần sau có thể đăng nhập không cần mật khẩu.');
+  }
+  const {data,error}=await client.auth.passkey.list();if(error)throw error;
+  list.replaceChildren();
+  const rows=Array.isArray(data)?data:[];
+  for(const item of rows){
+   const row=document.createElement('div');row.className='ik-passkey-row';
+   const label=document.createElement('span');label.textContent=item.friendly_name||'Passkey';
+   const remove=document.createElement('button');remove.type='button';remove.textContent='Xóa';remove.setAttribute('aria-label','Xóa '+label.textContent);
+   remove.onclick=async()=>{if(pkBusy||!pkAllowed()||!confirm('Thu hồi Passkey này? Bạn vẫn có thể đăng nhập bằng mật khẩu.'))return;pkBusy=true;remove.disabled=true;try{const {error}=await client.auth.passkey.delete({passkeyId:item.id});if(error)throw error;row.remove();pkSettingsStatus('Đã thu hồi Passkey trên máy chủ.')}catch(e){pkSettingsStatus(pkMessage(e));remove.disabled=false}finally{pkBusy=false}};
+   row.append(label,remove);list.append(row);
+  }
+  if(action!=='register')pkSettingsStatus(rows.length?'Chọn Passkey cần thu hồi.':'Chưa có Passkey. Hãy tạo mới.');
+ }catch(e){pkSettingsStatus(pkMessage(e))}finally{pkBusy=false;$('passkeyRegister').disabled=false;$('passkeyManage').disabled=false}
+}
+$('passkeySignIn')?.addEventListener('click',passkeyLogin);
+$('passkeyRegister')?.addEventListener('click',()=>managePasskeys('register'));
+$('passkeyManage')?.addEventListener('click',()=>managePasskeys('list'));
+if(!pkSupported()){if($('passkeySignIn'))$('passkeySignIn').hidden=true;if($('passkeySettings'))$('passkeySettings').hidden=true;}
+
 async function enterWorld(){
  if(!user)throw Error('Chưa xác thực tài khoản');
  accountApproved=false;
