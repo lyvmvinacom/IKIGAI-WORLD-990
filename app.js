@@ -4,7 +4,9 @@
 const SUPABASE_URL='https://vfimwlijbxamudirejiq.supabase.co';
 const SUPABASE_ANON_KEY='sb_publishable_IETjbMWeJthqXscH9fkrXg_x2QZiL8D';
 const ROOM='ikigai-world-members-v2';
-const directJft=new URLSearchParams(location.search).get('portal')==='jft-a2';
+const portal=new URLSearchParams(location.search).get('portal');
+const directJft=portal==='jft-a2';
+const teacherPortal=portal==='teacher';
 let accountApproved=false;
 window.IKIGAI_MEMBER_ACCESS=Object.freeze({isApproved:()=>accountApproved&&!!user&&!user.is_anonymous});
 const $=id=>document.getElementById(id),safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -50,7 +52,7 @@ function updateCharacterBuilder(){
 
 function avatarMarkup(p,isMe=false){const img=playerImage(p);return `<div data-pet-owner="${safe(playerId(p))}" class="actor ${isMe?'me':''} ${p.role==='teacher'?'teacher':''}" data-id="${safe(p.id)}" style="left:${p.x??50}%;top:${p.y??70}%" data-direction="${safe(p.direction||'down')}"><div class="speech"></div><img src="${img}" ${portraitAttrs(p)} alt=""><div class="name">${safe(p.name||'Học viên')}</div></div>`}
 function setLoginTab(tab){document.querySelectorAll('.login-tabs button').forEach(b=>b.classList.toggle('selected',b.dataset.tab===tab));$('studentForm').hidden=tab!=='student';$('teacherForm').hidden=tab!=='teacher'}
-document.querySelectorAll('.login-tabs button').forEach(b=>b.onclick=()=>setLoginTab(b.dataset.tab));
+setLoginTab(teacherPortal?'teacher':'student');
 document.querySelectorAll('[data-gender]').forEach(b=>b.onclick=()=>{gender=b.dataset.gender;document.querySelectorAll('[data-gender]').forEach(x=>x.classList.toggle('selected',x===b));updateAvatar()});
 function updateAvatar(){updateCharacterBuilder()}
 $('avatarPrev').onclick=()=>{avatar=(avatar+1)%5;updateAvatar()};$('avatarNext').onclick=()=>{avatar=(avatar+1)%5;updateAvatar()};
@@ -65,6 +67,7 @@ function networkAuth(e){return /fetch|network|timeout|timed out|connection|load 
 function clearExpiredAuth(){try{authStorage?.removeItem(authKey)}catch(_){} }
 
 async function studentAuth(signup){
+ if(teacherPortal)return;
  const email=$('studentEmail').value.trim(),password=$('studentPassword').value;nickname=$('studentName').value.trim();
  if((signup&&!nickname)||!email||password.length<6){$('loginStatus').textContent='Nhập tên, email và mật khẩu từ 6 ký tự trở lên.';return}
  if(!setup())return;setBusy(true);
@@ -80,13 +83,14 @@ async function studentAuth(signup){
 }
 function translateError(e){const s=typeof e==='string'?e:e?.message||'Lỗi không xác định';if(networkAuth(e)||/fetch|network|timeout|load failed/i.test(s))return 'Kết nối không ổn định. Kiểm tra Internet rồi thử lại.';if(expiredAuth(e))return 'Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.';if(/Invalid login credentials/i.test(s))return 'Tài khoản hoặc mật khẩu chưa đúng.';if(/already registered/i.test(s))return 'Email này đã có tài khoản. Hãy chọn Đăng nhập.';if(/Email not confirmed/i.test(s))return 'Email chưa được xác nhận. Hãy kiểm tra hộp thư.';return s}
 function setBusy(v){$('studentSignIn').disabled=v;$('studentSignUp').disabled=v;$('teacherSignIn').disabled=v}
-async function teacherAuth(){const email=window.IKIGAI_TEACHER_LOGIN.email($('teacherEmail').value),password=$('teacherPassword').value;if(!email||!password){$('loginStatus').textContent='Nhập ID hoặc email và mật khẩu giáo viên.';return}if(!setup())return;setBusy(true);try{const {data,error}=await client.auth.signInWithPassword({email,password});if(error)throw error;if(data.user.app_metadata?.role!=='teacher'){await client.auth.signOut();throw new Error('Tài khoản chưa được cấp quyền teacher trong Supabase.')}user=data.user;role='teacher';nickname=window.IKIGAI_TEACHER_LOGIN.displayName(user);gender='male';avatar=0;await enterWorld()}catch(e){$('loginStatus').textContent=translateError(e);setBusy(false)}}
+async function teacherAuth(){if(!teacherPortal)return;const email=window.IKIGAI_TEACHER_LOGIN.email($('teacherEmail').value),password=$('teacherPassword').value;if(!email||!password){$('loginStatus').textContent='Nhập ID hoặc email và mật khẩu giáo viên.';return}if(!setup())return;setBusy(true);try{const {data,error}=await client.auth.signInWithPassword({email,password});if(error)throw error;if(data.user.app_metadata?.role!=='teacher'){await client.auth.signOut();throw new Error('Tài khoản chưa được cấp quyền teacher trong Supabase.')}user=data.user;role='teacher';nickname=window.IKIGAI_TEACHER_LOGIN.displayName(user);gender='male';avatar=0;await enterWorld()}catch(e){$('loginStatus').textContent=translateError(e);setBusy(false)}}
 $('studentSignIn').onclick=()=>studentAuth(false);$('studentSignUp').onclick=()=>studentAuth(true);$('teacherSignIn').onclick=teacherAuth;
 async function enterWorld(){
  if(!user)throw Error('Chưa xác thực tài khoản');
  accountApproved=false;
  const {data:access,error:accessError}=await client.rpc('ikigai_account_status');if(accessError)throw accessError;
  if(!access?.allowed){const message=access?.status==='rejected'?'Yêu cầu đăng ký chưa được giáo viên chấp nhận. Vui lòng liên hệ giáo viên.':access?.status==='guest_disabled'?'IKIGAI không còn hỗ trợ chế độ khách. Vui lòng đăng ký và chờ phê duyệt.':'Tài khoản đang chờ giáo viên phê duyệt. Bạn chưa thể vào học.';await client.auth.signOut();user=null;throw Error(message)}
+ if(Boolean(access.teacher)!==teacherPortal){await client.auth.signOut();user=null;accountApproved=false;throw Error(teacherPortal?'Cổng này chỉ dành cho tài khoản giáo viên.':'Vui lòng sử dụng cổng đăng nhập phù hợp với tài khoản của bạn.');}
  accountApproved=true;role=access.teacher?'teacher':'student';if(access.teacher){nickname=window.IKIGAI_TEACHER_LOGIN.displayName(user);gender='male';avatar=0}
  localStorage.setItem('ikigaiRememberLogin',String(!!$('rememberLogin')?.checked));$('login').hidden=true;$('openQuestionManager').hidden=role!=='teacher';window.IKIGAI_AUDIO?.play('map');$('hudName').textContent=nickname;$('hudRole').textContent=role==='teacher'?'GIÁO VIÊN · '+nickname:role==='guest'?'KHÁCH · PHIÊN TẠM':'HỌC VIÊN IKIGAI';$('hudAvatar').textContent=role==='teacher'?'👨🏻‍🏫':'🌸';await loadPlayerProfile();await window.IKIGAI_COSMETICS?.init({context:()=>({client,user,role,profileLoaded,nickname}),onState:shopStateChanged,onError:toast});save();window.IKIGAI_APPROVALS?.init(()=>({client,user,role}));window.IKIGAI_EXAM_HISTORY?.init(()=>({client,user,role}));window.IKIGAI_DIARY?.init(()=>({client,user,role,place:window.IKIGAI_ARENA?.active?'arena':$('roomScene').hidden?'map':currentPlace}));await connectRealtime();renderMembers();await loadBank();renderActors();try{await window.IKIGAI_TASKS?.init(()=>({client,user,role}),place=>{if(!$('roomScene').hidden)backMap();enterPlace(place);});}catch(taskError){console.warn('Task initialization:',taskError);}toast('🌸 Chào mừng '+nickname+' đến IKIGAI WORLD!');if(directJft){enterPlace('jft');openJftPractice($('jftRoomLaunch'));}}
 async function connectRealtime(){if(channel){try{await client.removeChannel(channel)}catch(e){}}joined=false;realtimeStatus='CONNECTING';renderMembers();channel=client.channel(ROOM,{config:{private:true,presence:{key:user.id},broadcast:{self:false}}});
@@ -1379,6 +1383,7 @@ function openQuestionManager(room,trigger){
 }
 $('openQuestionManager').onclick=e=>openQuestionManager('class',e.currentTarget);
 
+if(teacherPortal){const card=$('login').querySelector('.login-card');card.querySelector('.eyebrow').textContent='IKIGAI EDUCATION · MANAGEMENT PORTAL';card.querySelector('h1').textContent='IKIGAI ADMIN';card.querySelector('h1+p').textContent='Cổng đăng nhập dành cho giáo viên được cấp quyền.';card.querySelector('.ik-pwa-login')?.setAttribute('hidden','');document.title='IKIGAI ADMIN';}
 if(directJft){const card=$('login').querySelector('.login-card');card.querySelector('.eyebrow').textContent='IKIGAI EDUCATION · JFT-BASIC A2';card.querySelector('h1').textContent='PHÒNG THI JFT A2';card.querySelector('h1+p').textContent='Đăng nhập bằng tài khoản IKIGAI WORLD để luyện tập và thi thử.';for(const el of card.querySelectorAll('.ik-pwa-login,.gender-pick,.avatar-pick,.character-creator,.registration-note,#studentSignUp'))el.style.display='none';$('studentName').style.display='none';$('studentName').previousElementSibling.style.display='none';document.title='IKIGAI EDUCATION · JFT A2';}
 $('rememberLogin').checked=localStorage.getItem('ikigaiRememberLogin')==='true';
 async function restoreRememberedLogin(){
