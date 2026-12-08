@@ -6,7 +6,7 @@ import { mountImporter } from './importer.js?v=20261127-jft-bulk';
 
 export async function mountJftPractice(host, {classLink, jftAccount, signal, onSkillPractice}) {
   const view = host.shadowRoot ?? host.attachShadow({mode:'open'});
-  const stylesheet = new URL('./styles.css?v=question-editor-20261126', import.meta.url).href;
+  const stylesheet = new URL('./styles.css?v=20261208-shared-listening', import.meta.url).href;
   view.innerHTML = `<link rel="stylesheet" href="${stylesheet}">
     <link rel="stylesheet" href="${new URL('./simulation.css?v=3', import.meta.url).href}"><link rel="stylesheet" href="${new URL('./practice.css?v=20261201-image-fit-2', import.meta.url).href}"><main id="main" tabindex="-1"><p>Đang mở phòng luyện thi…</p></main>
     <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
@@ -68,7 +68,7 @@ export async function mountJftPractice(host, {classLink, jftAccount, signal, onS
       for(const node of Array.from(body.children))if(node!==figure)details.append(node);
       body.append(details);
     }
-    question.classList.toggle('practice-listening-question',!!body.querySelector('.listen'));
+    question.classList.toggle('practice-listening-question',!!body.querySelector('.listen')&&!body.querySelector('.shared-listening-grid'));
     question.classList.toggle('practice-listening-picture',!!figure&&!!body.querySelector('.listen'));
     question.classList.toggle('practice-passage-question',!!body.querySelector(':scope > .passage')&&!figure);
   }
@@ -577,7 +577,7 @@ export async function mountJftPractice(host, {classLink, jftAccount, signal, onS
     const prevIndex = sim ? test.questions.slice(0,first).map(item=>item.section).lastIndexOf(record.section) : first-1;
     main.innerHTML = `${sim?`<header class="sim-header"><div>Question: ${record.index+1}<br>Section: ${sectionName}</div><div class="sim-clock">Test Time Remaining</div><button class="sim-finish" id="sim-finish">Finish Section</button></header><div class="sim-band">Test: Japan Foundation Test for Basic Japanese <span>Candidate: IKIGAI</span></div>`:''}<div class="exam-head"><h1>${esc(test.title)}</h1><p class="muted">${esc(test.source)}</p></div>
       <div class="exam-top"><button class="ghost" id="leave">${icon('back')} Danh sách đề</button><div class="exam-tools"><div class="timer" id="timer" aria-label="Thời gian còn lại">${icon('clock')}<span id="clock-value"></span></div><button class="btn" id="submit">Nộp bài</button></div></div>
-      <div class="exam-grid"><article class="panel question${q.section===3&&q.figure&&q.passage ? ' poster-question' : ''}"><div class="q-top"><div><span class="badge">${sections[q.section]}</span><h2 id="q-heading" class="q-heading" tabindex="-1">Câu ${shared ? (first+1)+'–'+(last+1) : record.index+1} / ${total}</h2></div>
+      <div class="exam-grid"><article class="panel question${shared?' shared-listening-question':''}${q.section===3&&q.figure&&q.passage ? ' poster-question' : ''}"><div class="q-top"><div><span class="badge">${sections[q.section]}</span><h2 id="q-heading" class="q-heading" tabindex="-1">Câu ${shared ? (first+1)+'–'+(last+1) : record.index+1} / ${total}</h2></div>
       <button class="ghost ${record.flags[record.index] ? 'flagged' : ''}" id="flag" aria-pressed="${!!record.flags[record.index]}">${icon('flag')} <span>${record.flags[record.index] ? 'Đã đánh dấu' : 'Đánh dấu'}</span></button></div>
       ${jftAccount?.canManage && classExam(test.id) ? '<button class="ghost furigana-open" id="edit-question" type="button">Sửa câu hỏi</button>' : ''}
       ${shared ? '' : questionBody(q)}
