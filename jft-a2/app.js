@@ -1171,6 +1171,25 @@ export async function mountJftPractice(host, {classLink, jftAccount, signal, onS
         return {section,instruction,prompt,passage,underlined,figure,sourceView,options,correct,explanation,
           listen,editRevision:Number.isSafeInteger(q.editRevision)?q.editRevision:0,...(q.furigana ? {furigana} : {})};
       });
+      // Recover metadata stripped by older importers, only for exam 23 and later.
+      const examNumber=Number((test.title.match(/(?:Đề|DE|Test)\s*(?:số\s*)?(\d+)\s*$/i)||test.id.match(/(?:^|[-_])(\d+)$/)||[])[1]);
+      if(examNumber>=23 && questions.length===50){
+        const counts=new Map();
+        for(const q of questions){
+          if(q.section!==2 || !q.listen?.mp3)continue;
+          const key=q.listen.mp3;
+          counts.set(key,(counts.get(key)||0)+1);
+        }
+        for(let j=0;j<questions.length-1;j++){
+          const a=questions[j],b=questions[j+1];
+          if(a.section!==2 || b.section!==2 || !a.listen?.mp3 || a.listen.audioGroup || b.listen?.audioGroup ||
+            counts.get(a.listen.mp3)!==2 || a.listen.mp3!==b.listen?.mp3 ||
+            JSON.stringify(a.listen.turns)!==JSON.stringify(b.listen.turns) || a.listen.question===b.listen.question)continue;
+          a.listen.audioGroup=b.listen.audioGroup='recovered-pair-'+(j+1);
+          a.listen.maxPlays=b.listen.maxPlays=2;
+          j++;
+        }
+      }
       const groups=new Map();
       questions.forEach((q,i)=>{
         const key=q.listen?.audioGroup;
