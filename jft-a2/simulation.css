@@ -85,3 +85,10 @@
 .simulation.sim-compact #flag{min-width:32px;width:32px}
 .simulation.sim-compact #flag .icon{width:17px;height:17px}
 .simulation.sim-compact .sim-tool{font-size:23px;min-height:28px}
+
+/* Only grouped listening questions */
+.simulation .shared-listening-question .shared-listening-grid .choices{width:100%;margin:8px 0;gap:8px}
+.simulation .shared-listening-question .shared-listening-card .figure{max-width:100%;width:100%}
+.simulation .shared-listening-question .shared-listening-card .figure img{max-height:160px;object-fit:contain}
+.simulation.sim-compact .shared-listening-question .shared-listening-card .figure img{max-height:105px}
+.simulation.sim-compact .shared-listening-question .shared-listening-grid .choices{gap:4px;margin:4px 0}

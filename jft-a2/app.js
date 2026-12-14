@@ -6,9 +6,9 @@ import { mountImporter } from './importer.js?v=20261127-jft-bulk';
 
 export async function mountJftPractice(host, {classLink, jftAccount, signal, onSkillPractice}) {
   const view = host.shadowRoot ?? host.attachShadow({mode:'open'});
-  const stylesheet = new URL('./styles.css?v=question-editor-20261126', import.meta.url).href;
+  const stylesheet = new URL('./styles.css?v=20261208-shared-listening', import.meta.url).href;
   view.innerHTML = `<link rel="stylesheet" href="${stylesheet}">
-    <link rel="stylesheet" href="${new URL('./simulation.css?v=3', import.meta.url).href}"><link rel="stylesheet" href="${new URL('./practice.css?v=20261201-image-fit-2', import.meta.url).href}"><main id="main" tabindex="-1"><p>Đang mở phòng luyện thi…</p></main>
+    <link rel="stylesheet" href="${new URL('./simulation.css?v=20261208-shared-listening', import.meta.url).href}"><link rel="stylesheet" href="${new URL('./practice.css?v=20261201-image-fit-2', import.meta.url).href}"><main id="main" tabindex="-1"><p>Đang mở phòng luyện thi…</p></main>
     <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
     <div class="toast" id="toast" role="status" hidden></div>`;
   const $ = (id) => view.getElementById(id);
@@ -68,7 +68,7 @@ export async function mountJftPractice(host, {classLink, jftAccount, signal, onS
       for(const node of Array.from(body.children))if(node!==figure)details.append(node);
       body.append(details);
     }
-    question.classList.toggle('practice-listening-question',!!body.querySelector('.listen'));
+    question.classList.toggle('practice-listening-question',!!body.querySelector('.listen')&&!body.querySelector('.shared-listening-grid'));
     question.classList.toggle('practice-listening-picture',!!figure&&!!body.querySelector('.listen'));
     question.classList.toggle('practice-passage-question',!!body.querySelector(':scope > .passage')&&!figure);
   }
@@ -548,34 +548,45 @@ export async function mountJftPractice(host, {classLink, jftAccount, signal, onS
     if (source) source.onclick = () => showFigure(q.sourceView);
   }
 
+  function listeningGroup(test,index) {
+    const group=test.questions[index]?.section===2 && test.questions[index]?.listen?.audioGroup;
+    if(!group) return [index];
+    let first=index,last=index;
+    while(first>0 && test.questions[first-1]?.listen?.audioGroup===group) first--;
+    while(last+1<test.questions.length && test.questions[last+1]?.listen?.audioGroup===group) last++;
+    return last-first===1 ? [first,last] : [index];
+  }
+
   function exam() {
     dismissPracticeImage?.(false);
     window.IKIGAI_DIARY?.study('Thi thử JFT · '+active.test.title,host);
     screen = 'exam';
     const {test, record} = active;
+    const group=listeningGroup(test,record.index);
+    const shared=group.length>1, first=group[0], last=group[group.length-1];
     const q = test.questions[record.index];
     const total = test.questions.length;
-    const audioName = q.listen && audioKey(test, record.index + 1);
+    const audioName = q.listen && audioKey(test, first + 1);
     const sim = record.mode === 'simulation';
     main.classList.toggle('simulation',sim);
     main.classList.toggle('practice',!sim);
     syncMobileSimulation();
     const sectionNames = ['Scri…','Co…','List…','Rea…'];
     const sectionName = ['Script and Vocabulary','Conversation and Expression','Listening Comprehension','Reading Comprehension'][q.section];
-    const nextIndex = sim ? test.questions.findIndex((item,j)=>j>record.index&&item.section===record.section) : record.index+1<total?record.index+1:-1;
-    const prevIndex = sim ? test.questions.slice(0,record.index).map(item=>item.section).lastIndexOf(record.section) : record.index-1;
+    const nextIndex = sim ? test.questions.findIndex((item,j)=>j>last&&item.section===record.section) : last+1<total?last+1:-1;
+    const prevIndex = sim ? test.questions.slice(0,first).map(item=>item.section).lastIndexOf(record.section) : first-1;
     main.innerHTML = `${sim?`<header class="sim-header"><div>Question: ${record.index+1}<br>Section: ${sectionName}</div><div class="sim-clock">Test Time Remaining</div><button class="sim-finish" id="sim-finish">Finish Section</button></header><div class="sim-band">Test: Japan Foundation Test for Basic Japanese <span>Candidate: IKIGAI</span></div>`:''}<div class="exam-head"><h1>${esc(test.title)}</h1><p class="muted">${esc(test.source)}</p></div>
       <div class="exam-top"><button class="ghost" id="leave">${icon('back')} Danh sách đề</button><div class="exam-tools"><div class="timer" id="timer" aria-label="Thời gian còn lại">${icon('clock')}<span id="clock-value"></span></div><button class="btn" id="submit">Nộp bài</button></div></div>
-      <div class="exam-grid"><article class="panel question${q.section===3&&q.figure&&q.passage ? ' poster-question' : ''}"><div class="q-top"><div><span class="badge">${sections[q.section]}</span><h2 id="q-heading" class="q-heading" tabindex="-1">Câu ${record.index + 1} / ${total}</h2></div>
+      <div class="exam-grid"><article class="panel question${shared?' shared-listening-question':''}${q.section===3&&q.figure&&q.passage ? ' poster-question' : ''}"><div class="q-top"><div><span class="badge">${sections[q.section]}</span><h2 id="q-heading" class="q-heading" tabindex="-1">Câu ${shared ? (first+1)+'–'+(last+1) : record.index+1} / ${total}</h2></div>
       <button class="ghost ${record.flags[record.index] ? 'flagged' : ''}" id="flag" aria-pressed="${!!record.flags[record.index]}">${icon('flag')} <span>${record.flags[record.index] ? 'Đã đánh dấu' : 'Đánh dấu'}</span></button></div>
       ${jftAccount?.canManage && classExam(test.id) ? '<button class="ghost furigana-open" id="edit-question" type="button">Sửa câu hỏi</button>' : ''}
-      ${questionBody(q)}
-      ${q.listen ? `<section class="listen" aria-label="Phần nghe"><div class="listen-question"><span class="listen-label">CÂU HỎI TIẾNG VIỆT</span><p>${esc(q.listen.questionVi ?? 'Hãy nhập bản đề mới để xem câu hỏi tiếng Việt.')}</p></div><div class="listen-head"><button class="btn" id="play" disabled>${icon('play')} Phát đoạn nghe</button><button class="ghost" id="stop" hidden>${icon('stop')} Dừng</button><span class="badge listen-count" id="listen-count" role="status"></span></div><p class="muted" id="listen-status" role="status">Mỗi câu có tối đa 2 lượt phát trong một lần làm đề.</p></section>` : ''}
-      <div class="choices" role="group" aria-label="Phương án trả lời">${q.options.map((option,i) => `<button class="choice" data-answer="${i}" aria-pressed="${record.answers[record.index] === i}"><span class="choice-letter">${letter(i)}</span><span class="ja" lang="ja">${renderFurigana(q, 'options.'+i)}</span></button>`).join('')}</div>
+      ${shared ? '' : questionBody(q)}
+      ${q.listen ? `<section class="listen" aria-label="Phần nghe">${shared ? `<strong>Nghe chung · Câu ${first+1}–${last+1}</strong>` : `<div class="listen-question"><span class="listen-label">CÂU HỎI TIẾNG VIỆT</span><p>${esc(q.listen.questionVi ?? 'Hãy nhập bản đề mới để xem câu hỏi tiếng Việt.')}</p></div>`}<div class="listen-head"><button class="btn" id="play" disabled>${icon('play')} Phát đoạn nghe</button><button class="ghost" id="stop" hidden>${icon('stop')} Dừng</button><span class="badge listen-count" id="listen-count" role="status"></span></div><p class="muted" id="listen-status" role="status">${shared ? 'Cả nhóm dùng chung tối đa 2 lượt nghe.' : 'Mỗi câu có tối đa 2 lượt phát trong một lần làm đề.'}</p></section>` : ''}
+      ${shared ? `<div class="${shared?'shared-listening-grid':''}">${group.map(j=>{const item=test.questions[j];return `<section data-question-panel="${j}" class="${shared?'shared-listening-card':''}">${shared?`<h3>Câu ${j+1}</h3><div class="listen-question"><span class="listen-label">CÂU HỎI TIẾNG VIỆT</span><p>${esc(item.listen.questionVi ?? item.listen.question)}</p></div>${questionBody(item)}`:''}<div class="choices" role="group" aria-label="Phương án câu ${j+1}">${item.options.map((option,i)=>`<button class="choice" data-question="${j}" data-answer="${i}" aria-pressed="${record.answers[j]===i}"><span class="choice-letter">${letter(i)}</span><span class="ja" lang="ja">${renderFurigana(item,'options.'+i)}</span></button>`).join('')}</div></section>`;}).join('')}</div>` : `<div class="choices" role="group" aria-label="Phương án trả lời">${q.options.map((option,i) => `<button class="choice" data-question="${record.index}" data-answer="${i}" aria-pressed="${record.answers[record.index] === i}"><span class="choice-letter">${letter(i)}</span><span class="ja" lang="ja">${renderFurigana(q, 'options.'+i)}</span></button>`).join('')}</div>`}
       <div class="q-bottom"><button class="ghost" id="previous" ${prevIndex < 0 ? 'disabled' : ''}>${icon('back')} Câu trước</button><button class="btn" id="next">${sim ? (nextIndex<0?'Finish Section':'Next') : record.index + 1 === total ? 'Nộp bài' : 'Câu tiếp theo'} ${icon('arrow')}</button></div></article>
       <aside class="panel palette"><details id="palette" ${paletteOpen ? 'open' : ''}><summary><span>Phiếu trả lời</span><span class="muted" id="answer-count">${answered()}/${total} đã làm</span></summary>
       <progress class="progress" id="exam-progress" value="${answered()}" max="${total}" aria-label="Tiến độ trả lời"></progress>
-      ${sections.map((title,i) => `<h3>${title}</h3><div class="numbers">${test.questions.map((question,j) => question.section === i && (!sim || i===record.section) ? `<button class="num ${record.index === j ? 'current' : ''} ${record.answers[j] !== null ? 'answered' : ''} ${record.flags[j] ? 'flagged' : ''}" data-jump="${j}" ${record.index === j ? 'aria-current="step"' : ''} aria-label="Câu ${j+1}${record.answers[j] !== null ? ', đã trả lời' : ''}${record.flags[j] ? ', đánh dấu' : ''}">${j+1}</button>` : '').join('')}</div>`).join('')}
+      ${sections.map((title,i) => `<h3>${title}</h3><div class="numbers">${test.questions.map((question,j) => question.section === i && (!sim || i===record.section) ? `<button class="num ${group.includes(j) ? 'current' : ''} ${record.answers[j] !== null ? 'answered' : ''} ${record.flags[j] ? 'flagged' : ''}" data-jump="${j}" ${group.includes(j) ? 'aria-current="step"' : ''} aria-label="Câu ${j+1}${record.answers[j] !== null ? ', đã trả lời' : ''}${record.flags[j] ? ', đánh dấu' : ''}">${j+1}</button>` : '').join('')}</div>`).join('')}
       <div class="legend"><span>Đang xem</span><span>· Đã trả lời</span><span>· Đánh dấu</span></div><button class="btn" id="submit-side">Kiểm tra và nộp bài</button></details></aside></div>`;
 
     if ($('edit-question')) $('edit-question').onclick = () => {
@@ -627,24 +638,26 @@ export async function mountJftPractice(host, {classLink, jftAccount, signal, onS
       button.onclick = () => {
         if(syncSimulationState())return;
         if (remaining() === 0) { finish(true); return; }
-        record.answers[record.index] = Number(button.dataset.answer);
-        main.querySelectorAll('[data-answer]').forEach((choice) => choice.setAttribute('aria-pressed', String(choice === button)));
-        updateAnswerCount();
+        const j=Number(button.dataset.question);
+        record.answers[j] = Number(button.dataset.answer);
+        main.querySelectorAll(`[data-question="${j}"][data-answer]`).forEach(choice=>choice.setAttribute('aria-pressed',String(choice===button)));
+        updateAnswerCount(j);
       };
     });
-    bindFigures(main, q);
+    if(shared) group.forEach(j=>bindFigures(main.querySelector(`[data-question-panel="${j}"]`),test.questions[j]));
+    else bindFigures(main,q);
     if (q.listen) {
-      setupListening(q.listen, audioName, record.index);
+      setupListening(test.questions[first].listen, audioName, first);
     }
     updateClock();
   }
 
-  function updateAnswerCount() {
+  function updateAnswerCount(index=active.record.index) {
     const {record, test} = active;
-    const button = main.querySelector(`[data-jump="${record.index}"]`);
-    button.classList.toggle('answered', record.answers[record.index] !== null);
-    button.classList.toggle('flagged', !!record.flags[record.index]);
-    button.setAttribute('aria-label', `Câu ${record.index + 1}${record.answers[record.index] !== null ? ', đã trả lời' : ''}${record.flags[record.index] ? ', đánh dấu' : ''}`);
+    const button = main.querySelector(`[data-jump="${index}"]`);
+    if(button) button.classList.toggle('answered', record.answers[index] !== null);
+    if(button) button.classList.toggle('flagged', !!record.flags[index]);
+    if(button) button.setAttribute('aria-label', `Câu ${index + 1}${record.answers[index] !== null ? ', đã trả lời' : ''}${record.flags[index] ? ', đánh dấu' : ''}`);
     $('answer-count').textContent = `${answered()}/${test.questions.length} đã làm`;
     $('exam-progress').value = answered();
     save();
@@ -978,11 +991,14 @@ export async function mountJftPractice(host, {classLink, jftAccount, signal, onS
   window.speechSynthesis?.getVoices();
 
   function listensLeft(index) {
+    index=listeningGroup(active.test,index)[0];
     const saved = readLocal(active.test.id);
     if (saved?.start === active.record.start) {
       active.record.listens[index] = Math.max(active.record.listens[index] ?? 0, saved.listens?.[index] ?? 0);
     }
-    return Math.max(0, listenLimit - (active.record.listens[index] ?? 0));
+    const group=listeningGroup(active.test,index);
+    const used=group.reduce((sum,j)=>sum+Math.max(active.record.listens[j]??0,saved?.start===active.record.start?(saved.listens?.[j]??0):0),0);
+    return Math.max(0, listenLimit - used);
   }
 
   function updateListenControls() {
@@ -1047,7 +1063,7 @@ export async function mountJftPractice(host, {classLink, jftAccount, signal, onS
       dbGet('audio:' + audioName).then((blob) => { file = blob; }).catch(() => {}).finally(() => {
         if ($('play') !== play) return;
         delete play.dataset.loading;
-        status.textContent = 'Mỗi câu có tối đa 2 lượt phát trong một lần làm đề.';
+        status.textContent = listeningGroup(active.test,index).length>1 ? 'Cả nhóm dùng chung tối đa 2 lượt nghe.' : 'Mỗi câu có tối đa 2 lượt phát trong một lần làm đề.';
         updateListenControls();
       });
     }
@@ -1070,7 +1086,8 @@ export async function mountJftPractice(host, {classLink, jftAccount, signal, onS
         return;
       }
       started = true;
-      active.record.listens[index] = (active.record.listens[index] ?? 0) + 1;
+      const key=listeningGroup(active.test,index)[0];
+      active.record.listens[key] = (active.record.listens[key] ?? 0) + 1;
       save();
       updateListenControls();
       status.textContent = 'Đang phát đoạn nghe tiếng Nhật…';
@@ -1148,12 +1165,28 @@ export async function mountJftPractice(host, {classLink, jftAccount, signal, onS
         }
         const {section,instruction,prompt,passage,underlined,figure,sourceView,options,correct,explanation} = q;
         const listen = q.section === 2 ? {
-          question:q.listen.question, questionVi:q.listen.questionVi, turns:q.listen.turns, mp3:q.listen.mp3, ...(q.listen.audioUpdated ? {audioUpdated:true} : {})
+          question:q.listen.question, questionVi:q.listen.questionVi, turns:q.listen.turns, mp3:q.listen.mp3, ...(typeof q.listen.audioGroup==='string' && /^[a-zA-Z0-9_-]{1,80}$/.test(q.listen.audioGroup) ? {audioGroup:q.listen.audioGroup,maxPlays:2} : {}), ...(q.listen.audioUpdated ? {audioUpdated:true} : {})
         } : undefined;
         const furigana = {fields:normalizeFields(q,q.furigana?.fields),revision:Number.isSafeInteger(q.furigana?.revision)?q.furigana.revision:0};
         return {section,instruction,prompt,passage,underlined,figure,sourceView,options,correct,explanation,
           listen,editRevision:Number.isSafeInteger(q.editRevision)?q.editRevision:0,...(q.furigana ? {furigana} : {})};
       });
+      const groups=new Map();
+      questions.forEach((q,i)=>{
+        const key=q.listen?.audioGroup;
+        if(!key)return;
+        if(!groups.has(key))groups.set(key,[]);
+        groups.get(key).push(i);
+      });
+      for(const [key,indices] of groups){
+        if(indices.length===1)continue;
+        const first=questions[indices[0]].listen;
+        if(indices.length!==2 || indices[1]!==indices[0]+1 ||
+          indices.some(i=>questions[i].listen.mp3!==first.mp3 ||
+            JSON.stringify(questions[i].listen.turns)!==JSON.stringify(first.turns))){
+          throw new Error(label+' có nhóm nghe không hợp lệ: '+key);
+        }
+      }
       return {id:test.id,title:test.title,minutes:test.minutes,questions,questionRevision:Number.isSafeInteger(test.questionRevision)?test.questionRevision:0,source:data.source,...(test.teacherControlled===true?{teacherControlled:true}:{})};
     });
   }
